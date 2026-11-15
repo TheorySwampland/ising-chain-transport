@@ -122,6 +122,8 @@ $$
 
 This necessity result does not make the converse valid. It does show that the certified upper bounds below address a genuine necessary condition of the exact target, without adding a Green–Kubo premise.
 
+The subsequent [Euler-limit theorem](euler-limit.md) strengthens the interpretation: the Euler profile always exists and is the spectral measure of $P_0(\partial_kL_k)P_0$ in the energy vector. Its velocity variance is exactly $W_0$, and it is a point mass at zero precisely when $w_0=0$. That note also gives a finite-parameter memory inequality and a shorter variational proof of the necessity above. The effective invariant-space operator is not evaluated for the chain.
+
 ## Exact finite-prefix bound
 
 For any polynomial $q$ satisfying $q(0)=1$,

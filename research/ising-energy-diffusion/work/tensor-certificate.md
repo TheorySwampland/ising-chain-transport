@@ -141,3 +141,22 @@ Recompute the support-ten result from [its exact archive](tensor-two-core-optimi
 ```sh
 uv run research/ising-energy-diffusion/work/tensor_certificate.py --verify research/ising-energy-diffusion/work/tensor-two-core-optimizer-span-ten-cap-thirty-two-certificate.trial.json.gz
 ```
+
+## Support continuation
+
+The [quarter-momentum support continuation](tensor-support-continuation.md) extends the selected support-eight, bond-32 pair first to support ten and then to support twelve, keeping $t=1/4$, $z=1$, and the bond cap fixed. All rows use the fixed-$q$ memory normalization, source $u=ZY$, and factor $4g^2/\chi$. Thus $k=2\arctan(1/4)$ and $\eta=4/17$ throughout.
+
+| Support | Maximum input bond | Certified memory interval | Exact contraction time |
+| --- | --- | --- | --- |
+| [10](tensor-support-continuation-quarter-span-ten-certificate.json) | 32 | $[0.5439924731,\ 1.3560715930]$ | 46.60 s |
+| [12](tensor-support-continuation-quarter-span-twelve-certificate.json) | 32 | $[0.5496010307,\ 1.3447985954]$ | 91.52 s |
+
+Both rows improve both endpoints of the complete-support-eight enclosure $[0.534018339467,1.382288782892]$ used in the [support/rank comparison](tensor-rank-bound.md). The second continuation improves the selected support-ten pair further, although the resulting interval remains broad. These computations demonstrate additional support benefit at this fixed scaled frequency and do not establish a limit as momentum vanishes.
+
+Both selected pairs were rounded to 28-bit cores; the full residual spaces have support eleven and thirteen, respectively. Their exact archives passed readback. The maximum absolute floating-versus-exact objective difference in this continuation batch is $8.55\times10^{-11}$. Times above measure the first exact contraction with other research work active, excluding the separate readback. The [support-continuation index](tensor-support-physical-certificate.json) records the two new result and archive paths; all earlier indices remain unchanged.
+
+Recompute the support-twelve result from [its exact archive](tensor-support-continuation-quarter-span-twelve-certificate.trial.json.gz) with:
+
+```sh
+uv run research/ising-energy-diffusion/work/tensor_certificate.py --verify research/ising-energy-diffusion/work/tensor-support-continuation-quarter-span-twelve-certificate.trial.json.gz
+```

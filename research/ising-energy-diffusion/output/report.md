@@ -1,6 +1,6 @@
 # Ising energy diffusion exploration
 
-Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. Two-core tensor updates with rank growth now give a stronger finite-momentum enclosure, and exact optimization bounds prove a genuine benefit from added support. An explicit support construction supplies uniformly vanishing joint-scale defects; its common finite positive limiting value and efficient tensor rank remain unproved. Quantitative charge elimination now excludes some rapidly decaying infinite-support conserved vectors, while ordinary exponential quasilocality remains open.
+Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The Euler-scale energy limit is now expressed unconditionally through the full invariant subspace; its velocity variance equals the invariant-current weight divided by susceptibility. That subspace remains unknown. A conditional critical-corrector bound reaches times below $|k|^{-3/2}$, and an explicit analytic comparison family proves that exponent sharp under the source-only assumptions. The smaller-momentum tensor enclosure also improves with support, but remains broad.
 
 ## Target
 
@@ -63,6 +63,28 @@ $$
 
 Its absolute value is at most $(g^2+h^2)\sin^2(k/2)$, uniformly at every time. At zero momentum the two Abel current responses differ by a nonnegative quantity bounded by $\eta(g^2+h^2)/(4\chi^2)$. Thus a finite limiting Abel response is the same in both current gauges, with an explicit error. This does not replace the joint momentum estimate.
 
+## Euler limit
+
+The [Euler theorem](../work/euler-limit.md) uses the bounded expansion $L_k=L_0+kV+O(k^2)$ in the common fluctuation Hilbert space. If $P_0$ is the full invariant projection, then for every $p\in P_0\mathcal H$,
+
+$$
+e^{isL_k/k}p\longrightarrow e^{isA}p,
+\qquad A=P_0VP_0|_{P_0\mathcal H},
+$$
+
+strongly and uniformly on compact $s$ intervals. The proof uses strong convergence of the free resolvent to $P_0/z$, a bounded Neumann expansion, and tightness of the energy spectral measures. It needs no gap at zero.
+
+For the normalized energy vector $p=q/\sqrt\chi$, this gives an unconditional velocity law $\nu$ supported on $[-2,2]$:
+
+$$
+\frac{S(\varepsilon\kappa,t/\varepsilon)}\chi
+\longrightarrow\int e^{i\kappa tv}\,d\nu(v),
+\qquad
+\int v^2d\nu(v)=\frac{2g^2}{\chi}w_0.
+$$
+
+Thus the Euler profile is trivial exactly when the current atom vanishes. The formula identifies what must be determined; it does not compute $P_0$ or $\nu$ for this chain. Any nonzero velocity mass escapes the narrower diffusive spectral window. In particular, a nonzero atom forces at least $g^2w_0/(2\chi)$ of that mass to escape. The note also proves a finite-parameter inequality converting a memory upper bound into an atom upper bound; the currently retained finite-momentum intervals do not improve the direct current bound.
+
 ## Joint-scale certificate
 
 The [finite-momentum theorem](../work/finite-momentum-certificate.md) gives a necessary-and-sufficient local-trial formulation of the target. In the fixed-density projected bath, the primal value must approach one common $D>0$, while both first-order defects are $o(|k|)$ at $\eta=4\sin^2(k/2)z$, uniformly for $z$ in every positive compact interval. The theorem includes exact projection contacts, exterior support, and interpolation over scaled frequency. Existence of local approximants at each fixed parameter does not provide the required uniform rate.
@@ -113,6 +135,14 @@ $$
 $$
 
 Both endpoints improve over the complete support-eight reference. The width is 21.03% smaller than the certified best possible support-eight width under these primal-dual formulas, so improved optimization within the old support cannot account for the gain. The selected pair stores 81,584 real/imaginary core integers, while retaining the complete support-eleven exterior residual through tensor contractions. At $t=1/4$, the support-eight cap-32 pair gives $[0.51115562,1.42811887]$, still broader than the complete same-support result. All four new exact archives passed readback. Truncation is accepted against the full objective, and incomplete CG proposals are not treated as physical evidence or as fixed-rank optima.
+
+The subsequent [smaller-momentum continuation](../work/tensor-support-continuation.md) extends that $t=1/4,z=1$ pair to support ten and then twelve, retaining raw bond 32. The final exact enclosure is
+
+$$
+M_q(k,4/17)\in[0.549601030769,\ 1.344798595369].
+$$
+
+Its width is 6.26% below the complete support-eight minimum and 2.08% below the selected support-ten width. Both new archives passed exact readback. Many block solves reached their iteration caps, so the smaller second gain is not a proof of physical saturation or a rank limit. The remaining width, about $0.7952$, still gives no small-momentum limiting value.
 
 An independent [adaptive sparse search](../work/adaptive-current-pair.md) adds directions from the full normal residual. Its largest run reaches span fourteen using 102209 primal and 102336 dual coordinates and certifies $F_J(0.1)\in[0.39511522920170,2.868906722256]$. This is slightly wider than the previous complete span-ten interval, despite the larger maximum span. The spaces are not nested. The retained experiment therefore does not improve the best physical bound and does not establish convergence of the selection rule.
 
@@ -265,6 +295,18 @@ $$
 
 This improves the $0.3946732408787138$ bound obtained from the 28 exact Lanczos coefficients. The primitive is saved and its exact residual was reproduced from the stored artifact. The bound still permits a nonzero atom; neither its decrease with support nor exclusion of finite-support charges proves $w_0=0$. Even a zero-atom theorem would leave finite positive diffusivity and the full joint limit unresolved.
 
+A separate [current-source tensor search](../work/tensor-current-atom.md) uses $j=YZ-ZY$ directly at $k=0$, with a small numerical regularizer and the exact residual bound $w_0\le\|j-\delta a\|^2/2$. Its raw-bond-64 support-ten and support-twelve primitives certify $0.280047802499$ and $0.268457312164$. The continuation improves its tensor seed by 4.14% but does not beat the retained complete-space bound above. Both exact archives passed readback, with all exterior terms retained. These atom certificates use a different source and normalization from the fixed-$q$ memory intervals.
+
+The subsequent [symmetry projection](../work/tensor-current-atom-symmetry.md) does improve that bound. Exact contractions on output spans nine, ten, and eleven certify removable reflection-even derivative norm squared of at least $0.006156087492$. Subtracting this lower bound from the verified full derivative norm, then rescaling the projected primitive, gives
+
+$$
+\boxed{w_0\le0.265367016383,\qquad \|a\|^2\le1.30800805958.}
+$$
+
+Both the residual bound and the norm upper bound improve over the previous complete support-ten primitive. The certificate does not assume the full floating projection gain: it uses only the three exactly contracted orthogonal sectors, whose archive readback passed. The explicit projected recipe has at most 26 lazy tensor terms of per-term bond at most 64; it is not a single bond-64 train. This remains a finite upper bound well above zero.
+
+The same exact scalar data permit a separate frequency-specific rescaling, giving $F_J(1/10)\le2.8205810656989447$ without another tensor contraction. Together with the retained dual bound, the strongest displayed interval there becomes $[0.40665502,2.82058107]$. This remains a broad positive-frequency enclosure, not a zero-frequency limit.
+
 The same correctors bound finite frequency windows. An all-scale construction with primitive norm $O(\eta^{-1/2})$ and residual $O(\eta^{1/2})$ would give a uniform Abel-response upper bound. Such a construction has not been obtained from the finite data.
 
 The [quantitative charge-tail argument](../work/quasilocal-charge-tail.md) extends exact local-charge elimination to a specified infinite-support class. In the reflection-odd sector, it proves coefficient coercivity with $K_R=O(512^R[(R+2)!]^6)$. For a conserved vector $v$, the exact shell coupling then bounds any fixed coefficient by $\sqrt2K_R(\|E_Rv\|^2+\|E_{R+1}v\|^2)^{1/2}$. Gaussian support tails, or bounds $CA^R/(R!)^{6+\zeta}$, force every coefficient to vanish. The proof retains and cancels the arbitrary lower-shell coefficients before estimating residuals; it does not assume a uniform singular gap. Ordinary exponential tails are outside the conclusion. Applying it to $v=P_0j$ would prove zero current atom only if the required rapid tail estimate were established, which it has not been.
@@ -282,7 +324,7 @@ f(\eta)\to c\in(0,\infty)
 \quad\Longleftrightarrow\quad A E(A)\to c/2.
 $$
 
-The exact primal-dual gap is a sum of two defect norms. This provides a precise constructive target, but the saved support-limited samples are only upper bounds on $E(A)$, not its graph. [Independent regularized optimization](../work/regularized-current-pair.md) now gives $F_J(0.3)\in[0.73039083,1.09866972]$ and $F_J(1)\in[0.55217461,0.55475388]$ at support ten. Both full defects and the saved trial pair were checked exactly. At $\eta=0.1$ the interval remains $[0.40665502,2.82478650]$, so the calculation does not identify the zero-frequency response.
+The exact primal-dual gap is a sum of two defect norms. This provides a precise constructive target, but the saved support-limited samples are only upper bounds on $E(A)$, not its graph. [Independent regularized optimization](../work/regularized-current-pair.md) gives $F_J(0.3)\in[0.73039083,1.09866972]$ and $F_J(1)\in[0.55217461,0.55475388]$ at support ten. Both full defects and the saved trial pair were checked exactly. At $\eta=0.1$, the later projected-current recipe improves the upper endpoint as recorded above, but the interval still does not identify the zero-frequency response.
 
 The [ansatz analysis](../work/corrector-ansatz.md) closes two simple constructions: arbitrary two-spin primitives at any separation cannot improve beyond the exact residual fraction $g^2/(g^2+h^2)$, and inverse expansion around the diagonal Hamiltonian encounters an exact resonant component at its first correction. The projected inverse is also unbounded with support. The [finite tensor diagnostic](../work/corrector-structure.md) shows moderate compressibility of the saved multi-spin primitive: rank 128 before symmetry projection nearly retains its certificate, while small ranks lose much of it. This motivates a regularized tensor variational search, not a claim of a fixed-bond or all-support construction.
 
@@ -306,6 +348,17 @@ The [growing-degree theorem](../work/growing-energy-degree.md) makes that condit
 
 ## Transfer limitation
 
+The [critical-corrector transfer estimate](../work/critical-corrector-transfer.md) makes the source-only limitation quantitative. With $d=4\sin^2(k/2)$ and $\eta_*=2/T+2\sqrt d$, it proves
+
+$$
+\|e^{iTL_k}p-p\|^2
+\le4M_q(0,\eta_*)[dT+d^{3/2}T^2].
+$$
+
+If the zero-momentum response were uniformly bounded near zero, energy would therefore remain frozen for $T=o(|k|^{-3/2})$. That boundedness is not proved here. A general corrector residual rate $E(A)=O(A^{-\gamma})$ gives the corresponding exponent $2-1/(\gamma+1)$; the finite positive Abel-response class has the critical exponent $\gamma=1$.
+
+The [sharp comparison family](../work/critical-transfer-counterexample.md) has Gaussian zero-momentum source correlation, zero source atom, and a bounded analytic perturbation, yet develops a normalized cosine limit at the $|k|^{-3/2}$ scale along a sequence. A source-visible bath band of weight $O(k)$ becomes exactly resonant; the remaining inverse-square spectral integral is only $O(k^{-1})$, allowing an explicit proof that the two resulting energy modes carry asymptotically all the weight. Even-momentum and periodic nilpotent variants retain the obstruction. These are abstract families, not Ising generators. They show that the critical source approximation by itself cannot reach the required diffusive time scale.
+
 Rapid zero-momentum current decay alone remains insufficient. An [exact abstract operator-family example](../work/gaussian-current-counterexample.md) has Gaussian current correlation $e^{-t^2/4}$, a positive Green–Kubo value $\sqrt\pi$, and bounded analytic momentum dependence, yet its joint diffusive scaling limit is unrelaxed. Its bath perturbation opens a gap on scale $|k|$. Two intervening bath perturbations undo the Gaussian phase mixing and create a nonintegrable multitime amplitude. This is a counterexample to an abstract inference, not to the Ising proposition.
 
 The [transport-criterion note](../work/transport-criterion-literature.md) proves a more discriminating sufficient condition: absolute integrals of all current-endpoint amplitudes with $n$ bath-perturbation insertions, over their $n+1$ time gaps, must be bounded by $CR^n$ uniformly in the actual small-momentum perturbation. A geometric Dyson bound then gives joint momentum/frequency convergence. Strict positivity of the limiting current integral remains an additional condition. This estimate concerns current-accessible amplitudes rather than the entire bath operator norm, so the full-bath obstruction does not automatically rule it out.
@@ -316,6 +369,6 @@ The same note proves that nontrivial strictly local Lindblad jumps cannot simult
 
 A sufficient route is to prove an integrable bound on the projected current correlation uniform for small $k$, together with a strictly positive integral at $k=0$. Another is to prove a finite positive projected-current spectral density near zero, uniformly as $k\to0$. Neither condition is currently established for this Hamiltonian in the work or the inspected sources.
 
-The constructive target still requires a common finite positive limiting primal value. Uniformly vanishing defects have an explicit unrestricted support construction, but its support and generic rank cost are impractical. Two-core rank growth now gives a practical support benefit at one point. The next focused numerical test is a support-ten continuation of the selected $t=1/4$, cap-32 pair: the exact support-eight minimum is already broad, so further same-support coefficient refinement cannot substantially narrow it. The support-cost example explains why an actual-source argument is needed to improve on generic locality. Analytically, the charge-tail result still needs control of the invariant projection's decay, while the Ward route needs the propagated current-energy sum and the higher-order remainder. Neither has been established.
+The constructive target still requires a common finite positive limiting primal value. Uniformly vanishing defects have an explicit unrestricted support construction, but its support and generic rank cost are impractical. The smaller-momentum tensor continuation through support twelve is complete and remains broad; coupled solves and graph-norm truncation need to be separated from further rank or support growth. Analytically, the Euler reduction leaves the full invariant projection to be controlled, while the sharp $3/2$ example shows why a zero-momentum source estimate alone is insufficient. The charge-tail result still needs decay of that invariant projection, and the Ward route still needs the propagated current-energy sum and higher-order remainder. None of these missing estimates has been established.
 
 The partial derivations are recorded with their arguments and computational checks; the target proposition is not being claimed solved. No independent full proof review has been performed.

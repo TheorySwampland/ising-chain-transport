@@ -1,6 +1,6 @@
 # Local corrector bound on persistent current
 
-The normalized zero-frequency atom of the specified current is at most $0.2655927718460583$, certified by one explicitly retained local corrector of support ten. The residual uses the full infinite-volume commutator, including support eleven. This improves the bound obtained from the 28 exact Lanczos coefficients, but still permits a nonzero persistent current component. No extrapolation to zero atom or to diffusion is made.
+The normalized zero-frequency atom of the specified current is at most $0.2655927718460583$, certified here by one explicitly retained local corrector of support ten. The residual uses the full infinite-volume commutator, including support eleven. This improves the bound obtained from the 28 exact Lanczos coefficients, but still permits a nonzero persistent current component. A subsequent [symmetry-projected tensor recipe](tensor-current-atom-symmetry.md) slightly improves the atom bound to $0.265367016383$ and reduces the primitive norm upper bound. Neither result establishes zero atom or diffusion.
 
 ## Spectral target
 

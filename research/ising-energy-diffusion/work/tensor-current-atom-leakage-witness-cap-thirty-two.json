@@ -1,0 +1,23 @@
+{
+  "source": "/Users/Reiko/Project/Research/Topic/ising-chain-transport/research/ising-energy-diffusion/work/tensor-current-atom-span-twelve-cap-sixty-four.npz",
+  "raw_witness_bond_cap": 32,
+  "raw_witness_bond": 32,
+  "projected_witness_recipe": "psi_even=(psi_raw+canonical_reflection(psi_raw))/2",
+  "lazy_target_terms": 72,
+  "largest_zip_matrix_entries": 687488,
+  "raw_norm_squared": 4.9421324469713975e-06,
+  "reflection_inner": -4.119536496795339e-08,
+  "even_norm_squared": 2.4504685410017222e-06,
+  "even_derivative_overlap": [
+    4.94213244697063e-06,
+    0.0
+  ],
+  "captured_leakage_numeric": 9.967348168205986e-06,
+  "total_leakage_numeric": 0.009951985112164774,
+  "capture_fraction": 0.0010015437177475712,
+  "required_leakage": 0.00572908,
+  "sufficient_numeric": false,
+  "elapsed_seconds": 2.1742522912099957,
+  "peak_rss_platform_units": 580845568,
+  "scope": "One floating compression witness, no optimizer and no exact certificate; no raw bond claim for its reflected lazy sum."
+}

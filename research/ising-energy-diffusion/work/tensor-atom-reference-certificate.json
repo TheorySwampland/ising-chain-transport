@@ -1,0 +1,42 @@
+{
+  "physical_reference": {
+    "analytic_normalized_atom_upper_exact": "7840000/11112481",
+    "certificate": {
+      "source": "YZ-ZY",
+      "source_word": [
+        14,
+        11
+      ],
+      "source_coefficient": [
+        1,
+        -1
+      ],
+      "source_norm_squared_exact": "2",
+      "momentum_parameter_exact": "0",
+      "primitive_norm_squared_exact": "6544962000000/123487233975361",
+      "derivative_norm_squared_exact": "6544962/11112481",
+      "source_derivative_overlap_exact": [
+        "6544962/11112481",
+        "0"
+      ],
+      "residual_norm_squared_exact": "15680000/11112481",
+      "normalized_atom_upper_exact": "7840000/11112481",
+      "normalized_atom_upper": 0.7055130173000972,
+      "input_span": 2,
+      "full_residual_span_bound": 3,
+      "tt_pair_contractions": 24,
+      "exact": true,
+      "real_rescaling": {
+        "scalar_exact": "1",
+        "primitive_norm_squared_exact": "6544962000000/123487233975361",
+        "normalized_atom_upper_exact": "7840000/11112481",
+        "normalized_atom_upper": 0.7055130173000972
+      }
+    },
+    "saved_trial_verification": {
+      "archive": "research/ising-energy-diffusion/work/tensor-atom-reference-certificate.trial.json.gz",
+      "exact": true,
+      "elapsed_seconds": 0.0044729579240083694
+    }
+  }
+}
