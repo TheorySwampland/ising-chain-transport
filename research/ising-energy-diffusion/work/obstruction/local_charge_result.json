@@ -1,0 +1,72 @@
+{
+  "prime": 1000003,
+  "scaled_hamiltonian": {
+    "ZZ": 2000,
+    "X": 2800,
+    "Z": 1809
+  },
+  "current_over_g": {
+    "YZ": 1,
+    "ZY": -1
+  },
+  "commutator_scaled_h_current_over_2ig": {
+    "XZ": -1809,
+    "ZX": 1809
+  },
+  "range": [
+    {
+      "maximum_support": 1,
+      "domain_dimension": 3,
+      "codomain_dimension": 12,
+      "rank_mod_prime": 3,
+      "nullity_mod_prime": 0,
+      "max_pivot_entries": 4,
+      "elapsed_seconds": 3.1e-05
+    },
+    {
+      "maximum_support": 2,
+      "domain_dimension": 12,
+      "codomain_dimension": 48,
+      "rank_mod_prime": 11,
+      "nullity_mod_prime": 1,
+      "max_pivot_entries": 6,
+      "elapsed_seconds": 0.000119
+    },
+    {
+      "maximum_support": 3,
+      "domain_dimension": 48,
+      "codomain_dimension": 192,
+      "rank_mod_prime": 47,
+      "nullity_mod_prime": 1,
+      "max_pivot_entries": 27,
+      "elapsed_seconds": 0.000822
+    },
+    {
+      "maximum_support": 4,
+      "domain_dimension": 192,
+      "codomain_dimension": 768,
+      "rank_mod_prime": 191,
+      "nullity_mod_prime": 1,
+      "max_pivot_entries": 107,
+      "elapsed_seconds": 0.027448
+    },
+    {
+      "maximum_support": 5,
+      "domain_dimension": 768,
+      "codomain_dimension": 3072,
+      "rank_mod_prime": 767,
+      "nullity_mod_prime": 1,
+      "max_pivot_entries": 427,
+      "elapsed_seconds": 1.875913
+    },
+    {
+      "maximum_support": 6,
+      "domain_dimension": 3072,
+      "codomain_dimension": 12288,
+      "rank_mod_prime": 3071,
+      "nullity_mod_prime": 1,
+      "max_pivot_entries": 1687,
+      "elapsed_seconds": 132.707457
+    }
+  ]
+}
