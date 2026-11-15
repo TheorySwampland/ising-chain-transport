@@ -1,6 +1,6 @@
 # Ising energy diffusion exploration
 
-Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The Euler-scale energy limit is now expressed unconditionally through the full invariant subspace; its velocity variance equals the invariant-current weight divided by susceptibility. That subspace remains unknown. A conditional critical-corrector bound reaches times below $|k|^{-3/2}$, and an explicit analytic comparison family proves that exponent sharp under the source-only assumptions. The smaller-momentum tensor enclosure also improves with support, but remains broad.
+Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The Euler-scale energy law is expressed unconditionally through the unknown full invariant subspace. A sharp source perturbation estimate gives conditional compactness at the $|k|^{-3/2}$ time scale, and an additional vertex-source condition would extend freezing to times below $|k|^{-7/4}$. Neither dynamical assumption has been proved for this chain. Repairing tensor truncations in the residual metric improves the smaller-momentum enclosure at unchanged support and rank, but the interval remains broad.
 
 ## Target
 
@@ -136,13 +136,21 @@ $$
 
 Both endpoints improve over the complete support-eight reference. The width is 21.03% smaller than the certified best possible support-eight width under these primal-dual formulas, so improved optimization within the old support cannot account for the gain. The selected pair stores 81,584 real/imaginary core integers, while retaining the complete support-eleven exterior residual through tensor contractions. At $t=1/4$, the support-eight cap-32 pair gives $[0.51115562,1.42811887]$, still broader than the complete same-support result. All four new exact archives passed readback. Truncation is accepted against the full objective, and incomplete CG proposals are not treated as physical evidence or as fixed-rank optima.
 
-The subsequent [smaller-momentum continuation](../work/tensor-support-continuation.md) extends that $t=1/4,z=1$ pair to support ten and then twelve, retaining raw bond 32. The final exact enclosure is
+The subsequent [smaller-momentum continuation](../work/tensor-support-continuation.md) extends that $t=1/4,z=1$ pair to support ten and then twelve, retaining raw bond 32. Its exact enclosure is
 
 $$
 M_q(k,4/17)\in[0.549601030769,\ 1.344798595369].
 $$
 
 Its width is 6.26% below the complete support-eight minimum and 2.08% below the selected support-ten width. Both new archives passed exact readback. Many block solves reached their iteration caps, so the smaller second gain is not a proof of physical saturation or a rank limit. The remaining width, about $0.7952$, still gives no small-momentum limiting value.
+
+A controlled [graph-metric repair](../work/tensor-metric-truncation.md) now isolates one loss in these updates. At a central two-core block, ordinary coefficient SVD worsens both trial costs after an accurately solved merged proposal. Alternating factor solves in the actual residual objective reduce graph loss by about 27%, even while increasing coefficient error, and make both proposals useful. One subsequent repaired sweep at unchanged support twelve and raw bond 32 gives
+
+$$
+\boxed{M_q(k,4/17)\in[0.554846175406,\ 1.335276866024].}
+$$
+
+This interval is 1.86% narrower than the preceding same-support pair. Both the central probe and final sweep were rounded, exactly certified with full support-thirteen residuals, and read back from their archives. Twenty fixed-density tensor memory pairs are now retained. The controlled comparison identifies a truncation-metric loss; the sweep does not certify a fixed-rank optimum, and several of its local solves still reached iteration caps.
 
 An independent [adaptive sparse search](../work/adaptive-current-pair.md) adds directions from the full normal residual. Its largest run reaches span fourteen using 102209 primal and 102336 dual coordinates and certifies $F_J(0.1)\in[0.39511522920170,2.868906722256]$. This is slightly wider than the previous complete span-ten interval, despite the larger maximum span. The spaces are not nested. The retained experiment therefore does not improve the best physical bound and does not establish convergence of the selection rule.
 
@@ -359,6 +367,24 @@ If the zero-momentum response were uniformly bounded near zero, energy would the
 
 The [sharp comparison family](../work/critical-transfer-counterexample.md) has Gaussian zero-momentum source correlation, zero source atom, and a bounded analytic perturbation, yet develops a normalized cosine limit at the $|k|^{-3/2}$ scale along a sequence. A source-visible bath band of weight $O(k)$ becomes exactly resonant; the remaining inverse-square spectral integral is only $O(k^{-1})$, allowing an explicit proof that the two resulting energy modes carry asymptotically all the weight. Even-momentum and periodic nilpotent variants retain the obstruction. These are abstract families, not Ising generators. They show that the critical source approximation by itself cannot reach the required diffusive time scale.
 
+The [sharp Abel perturbation estimate](../work/abel-perturbation-bound.md) describes that loss directly. If $m_0(\rho)\le C$ for every $\rho>0$, then $|\langle u,v\rangle|^2\le2C\|v\|\|K_0v\|$. Consequently every selfadjoint perturbation of norm at most $\Delta$ satisfies
+
+$$
+m_k(\eta)\le C\left[\sqrt{1+(\Delta/\eta)^2}+\Delta/\eta\right],
+\qquad
+\|\mathbf1_{[-r,r]}(K_k)u\|^2\le2C(r+\Delta).
+$$
+
+The Abel constant is attained by a two-level example. For the actual chain, $\Delta\le2s$, $s=\sqrt d$. Under the unproved global bound $M_q(0,\rho)\le D_+$, the normalized energy measures rescaled by $s^{3/2}$ are asymptotically tight, and every limiting probability measure has second moment at most $4D_+$. This describes the borderline scale without identifying its profile. The allowed $O(|k|)$ source resonance weight remains too large to control the diffusive frequency window.
+
+A [second source corrector](../work/vertex-corrector-transfer.md) specifies additional information sufficient to go further. Suppose selected first correctors satisfy $\eta\|a_\eta\|^2+\eta^{-1}\|u-iL_0a_\eta\|^2\le C_1$. For the fixed derivative $V=\partial_kL_k|_0$, impose the source-family estimate
+
+$$
+\eta\left\langle Va_\eta,\frac{\rho}{\rho^2+L_0^2}Va_\eta\right\rangle\le C_2
+$$
+
+uniformly for small $\eta,\rho$. Equivalently up to constants, the descendant spectral mass obeys $\eta\|\mathbf1_{[-r,r]}(L_0)Va_\eta\|^2\le Cr$. Two exact integrated identities then give uniform energy freezing for $T=o(|k|^{-7/4})$. The analytic difference between the full momentum vertex and $\operatorname{sgn}(k)V$ contributes a smaller explicit remainder. Canonical first correctors remove the known energy component by parity; other invariant components must remain in the condition. The Gaussian dyadic example has descendant cost of order $\eta^{-2}$ at $\rho=\eta$, violating the required $O(\eta^{-1})$ bound even though its initial source is regular. Thus the new hypothesis isolates a real obstruction. It is unproved for the Ising chain and would still stop short of diffusion.
+
 Rapid zero-momentum current decay alone remains insufficient. An [exact abstract operator-family example](../work/gaussian-current-counterexample.md) has Gaussian current correlation $e^{-t^2/4}$, a positive Green–Kubo value $\sqrt\pi$, and bounded analytic momentum dependence, yet its joint diffusive scaling limit is unrelaxed. Its bath perturbation opens a gap on scale $|k|$. Two intervening bath perturbations undo the Gaussian phase mixing and create a nonintegrable multitime amplitude. This is a counterexample to an abstract inference, not to the Ising proposition.
 
 The [transport-criterion note](../work/transport-criterion-literature.md) proves a more discriminating sufficient condition: absolute integrals of all current-endpoint amplitudes with $n$ bath-perturbation insertions, over their $n+1$ time gaps, must be bounded by $CR^n$ uniformly in the actual small-momentum perturbation. A geometric Dyson bound then gives joint momentum/frequency convergence. Strict positivity of the limiting current integral remains an additional condition. This estimate concerns current-accessible amplitudes rather than the entire bath operator norm, so the full-bath obstruction does not automatically rule it out.
@@ -369,6 +395,6 @@ The same note proves that nontrivial strictly local Lindblad jumps cannot simult
 
 A sufficient route is to prove an integrable bound on the projected current correlation uniform for small $k$, together with a strictly positive integral at $k=0$. Another is to prove a finite positive projected-current spectral density near zero, uniformly as $k\to0$. Neither condition is currently established for this Hamiltonian in the work or the inspected sources.
 
-The constructive target still requires a common finite positive limiting primal value. Uniformly vanishing defects have an explicit unrestricted support construction, but its support and generic rank cost are impractical. The smaller-momentum tensor continuation through support twelve is complete and remains broad; coupled solves and graph-norm truncation need to be separated from further rank or support growth. Analytically, the Euler reduction leaves the full invariant projection to be controlled, while the sharp $3/2$ example shows why a zero-momentum source estimate alone is insufficient. The charge-tail result still needs decay of that invariant projection, and the Ward route still needs the propagated current-energy sum and higher-order remainder. None of these missing estimates has been established.
+The constructive target still requires a common finite positive limiting primal value. Uniformly vanishing defects have an explicit unrestricted support construction, but its support and generic rank cost are impractical. Graph-metric repair improves the support-twelve tensor pair without increasing rank; its remaining width cannot yet be apportioned between representation and optimization. Analytically, the Euler reduction leaves the full invariant projection unknown. The next source-specific target is the weighted spectral-window bound for $Va_\eta$; the sharp $3/2$ example shows why the initial source estimate alone cannot supply it. Even two controlled corrector levels would need further information to reach the diffusive scale. The charge-tail result still needs decay of the invariant projection, and the Ward route still needs the propagated current-energy sum and higher-order remainder. None of these missing estimates has been established.
 
 The partial derivations are recorded with their arguments and computational checks; the target proposition is not being claimed solved. No independent full proof review has been performed.

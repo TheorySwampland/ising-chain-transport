@@ -1,0 +1,372 @@
+{
+  "t": "1/4",
+  "z": "1",
+  "span": 12,
+  "bond": 32,
+  "max_bond": 32,
+  "eta": 0.23529411764705882,
+  "final_primal": 0.6477435824904686,
+  "final_dual": 0.26500671640146967,
+  "memory_lower_numeric": 0.5499170272803049,
+  "memory_upper_numeric": 1.3441365945737895,
+  "mode": "probe",
+  "probe_site": 5,
+  "proposal_maxiter": 640,
+  "factor_maxiter": 160,
+  "repair_rounds": 3,
+  "ridge": 1e-10,
+  "seconds_per_role": 120.0,
+  "seed_npz": "research/ising-energy-diffusion/work/tensor-support-continuation-quarter-span-twelve.npz",
+  "seed_metadata": "research/ising-energy-diffusion/work/tensor-support-continuation-quarter-span-twelve.json",
+  "floating_core_archive": "research/ising-energy-diffusion/work/tensor-metric-truncation-probe.npz",
+  "optimization": {
+    "primal": {
+      "initial_objective": 0.6480626026358853,
+      "final_objective": 0.6477435824904686,
+      "improvement": 0.0003190201454167374,
+      "completed_blocks": 1,
+      "timed_out": false,
+      "elapsed_seconds": 16.057
+    },
+    "dual": {
+      "initial_objective": -0.2648544367449521,
+      "final_objective": -0.26500671640146967,
+      "improvement": 0.00015227965651753994,
+      "completed_blocks": 1,
+      "timed_out": false,
+      "elapsed_seconds": 12.781
+    }
+  },
+  "history": [
+    {
+      "before": 0.648062602635874,
+      "after": 0.6477435824904686,
+      "accepted": true,
+      "timed_out": false,
+      "embedding_objective_error": 2.8754776337791554e-14,
+      "proposal_stages": [
+        {
+          "stage": "legacy_budget",
+          "before": 0.6480626026359028,
+          "after": 0.6460109458741952,
+          "accepted": true,
+          "cg_status": 0,
+          "cg_iterations": 125,
+          "hessian_products": 126,
+          "gradient_before": 1.1422163765030067,
+          "gradient_predicted_after": 1.1359041460170158e-08,
+          "step_scale": 1.0,
+          "check": null
+        },
+        {
+          "stage": "refine_same_quadratic",
+          "before": 0.6460109458741952,
+          "after": 0.6460109458741807,
+          "accepted": true,
+          "cg_status": 0,
+          "cg_iterations": 61,
+          "hessian_products": 62,
+          "gradient_before": 1.1359040659321419e-08,
+          "gradient_predicted_after": 8.870781959207078e-13,
+          "step_scale": 1.0,
+          "check": null
+        }
+      ],
+      "untruncated_proposal_objective": 0.6460109458741807,
+      "untruncated_fresh_gradient_norm": 8.872012976471175e-13,
+      "svd": {
+        "objective": 0.6483793262125432,
+        "frobenius_error_squared": 1.9889786023558042e-05,
+        "projected_error_squared": 1.9889785858896223e-05,
+        "derivative_error_squared": 0.000556164797356841,
+        "graph_error_squared": 0.0023683803383804324,
+        "proposal_residual_linear_term": -2.1859892023167086e-18,
+        "quadratic_closure_error": 1.7922278007197038e-14
+      },
+      "svd_split": {
+        "retained_bond": 32,
+        "discarded_norm_squared": 1.9889786023558062e-05,
+        "merged_norm_squared": 0.30064715208631826
+      },
+      "repaired": {
+        "objective": 0.6477435824904686,
+        "frobenius_error_squared": 2.791081680699156e-05,
+        "projected_error_squared": 2.7892208287352663e-05,
+        "derivative_error_squared": 0.00040613499853424585,
+        "graph_error_squared": 0.0017326366163087454,
+        "proposal_residual_linear_term": 2.1680707843482562e-17,
+        "quadratic_closure_error": 2.0903414549914298e-14
+      },
+      "repaired_split": {
+        "retained_bond": 32,
+        "discarded_norm_squared": 2.7244332266165556e-31,
+        "merged_norm_squared": 0.2999387303234291
+      },
+      "factor_history": [
+        {
+          "before": 0.6483793262125428,
+          "after": 0.6479163128885744,
+          "accepted": true,
+          "cg_status": 0,
+          "cg_iterations": 94,
+          "hessian_products": 97,
+          "gradient_before": 0.5538417914550836,
+          "gradient_predicted_after": 5.53730512980406e-10,
+          "step_scale": 1.0,
+          "check": {
+            "hessian_symmetry_error": 1.9984014443252818e-15,
+            "quadratic_model_error": 2.5091040356528538e-14,
+            "mixed_gauge_norm_error": 5.551115123125783e-16
+          },
+          "round": 1,
+          "active_site": 6
+        },
+        {
+          "before": 0.6479163128885703,
+          "after": 0.6477584169590042,
+          "accepted": true,
+          "cg_status": 0,
+          "cg_iterations": 102,
+          "hessian_products": 103,
+          "gradient_before": 0.34293519062025396,
+          "gradient_predicted_after": 3.3783521585309487e-10,
+          "step_scale": 1.0,
+          "check": null,
+          "round": 1,
+          "active_site": 5
+        },
+        {
+          "before": 0.647758416959014,
+          "after": 0.6477470995748807,
+          "accepted": true,
+          "cg_status": 0,
+          "cg_iterations": 94,
+          "hessian_products": 95,
+          "gradient_before": 0.07655048721163128,
+          "gradient_predicted_after": 6.279135900273428e-11,
+          "step_scale": 1.0,
+          "check": null,
+          "round": 2,
+          "active_site": 6
+        },
+        {
+          "before": 0.6477470995748811,
+          "after": 0.6477447393507556,
+          "accepted": true,
+          "cg_status": 0,
+          "cg_iterations": 102,
+          "hessian_products": 103,
+          "gradient_before": 0.03535345716024953,
+          "gradient_predicted_after": 3.314301382990823e-11,
+          "step_scale": 1.0,
+          "check": null,
+          "round": 2,
+          "active_site": 5
+        },
+        {
+          "before": 0.6477447393507424,
+          "after": 0.6477439282312182,
+          "accepted": true,
+          "cg_status": 0,
+          "cg_iterations": 93,
+          "hessian_products": 94,
+          "gradient_before": 0.01947358494496233,
+          "gradient_predicted_after": 1.8125171094492383e-11,
+          "step_scale": 1.0,
+          "check": null,
+          "round": 3,
+          "active_site": 6
+        },
+        {
+          "before": 0.6477439282312221,
+          "after": 0.6477435824904938,
+          "accepted": true,
+          "cg_status": 0,
+          "cg_iterations": 102,
+          "hessian_products": 103,
+          "gradient_before": 0.01309507665322205,
+          "gradient_predicted_after": 1.187851440836079e-11,
+          "step_scale": 1.0,
+          "check": null,
+          "round": 3,
+          "active_site": 5
+        }
+      ],
+      "repair_gain_over_svd": 0.0006357437220746442,
+      "graph_error_reduction": 0.000635743722071687,
+      "residual_linear_term_reduction": -2.386669704579927e-17,
+      "fraction_svd_lost_gain_recovered": 0.26842974153137744,
+      "selected_gain_over_old": 0.0003190201454054131,
+      "role": "primal",
+      "direction": "right",
+      "site": 5,
+      "elapsed_seconds": 16.044
+    },
+    {
+      "before": -0.26485443674496373,
+      "after": -0.26500671640146944,
+      "accepted": true,
+      "timed_out": false,
+      "embedding_objective_error": 4.9404924595819466e-15,
+      "proposal_stages": [
+        {
+          "stage": "legacy_budget",
+          "before": -0.26485443674496867,
+          "after": -0.2658894149402567,
+          "accepted": true,
+          "cg_status": 0,
+          "cg_iterations": 133,
+          "hessian_products": 134,
+          "gradient_before": 0.8144510911289911,
+          "gradient_predicted_after": 7.3995372430936555e-09,
+          "step_scale": 1.0,
+          "check": null
+        },
+        {
+          "stage": "refine_same_quadratic",
+          "before": -0.2658894149402567,
+          "after": -0.2658894149402744,
+          "accepted": true,
+          "cg_status": 0,
+          "cg_iterations": 54,
+          "hessian_products": 55,
+          "gradient_before": 7.3995369631818854e-09,
+          "gradient_predicted_after": 9.157094526865587e-13,
+          "step_scale": 1.0,
+          "check": null
+        }
+      ],
+      "untruncated_proposal_objective": -0.2658894149402744,
+      "untruncated_fresh_gradient_norm": 9.182208904690941e-13,
+      "svd": {
+        "objective": -0.2646680866826011,
+        "frobenius_error_squared": 9.888356723993902e-06,
+        "projected_error_squared": 9.888356723993935e-06,
+        "derivative_error_squared": 0.000286823902467786,
+        "graph_error_squared": 0.001221328257658442,
+        "proposal_residual_linear_term": 2.1916380351376966e-18,
+        "quadratic_closure_error": 1.4848992880236806e-14
+      },
+      "svd_split": {
+        "retained_bond": 32,
+        "discarded_norm_squared": 9.888356723993919e-06,
+        "merged_norm_squared": 0.2542508739900718
+      },
+      "repaired": {
+        "objective": -0.26500671640146944,
+        "frobenius_error_squared": 1.7020497193576745e-05,
+        "projected_error_squared": 1.7020497193576816e-05,
+        "derivative_error_squared": 0.00020675146256892454,
+        "graph_error_squared": 0.0008826985387870061,
+        "proposal_residual_linear_term": 2.44045057770233e-16,
+        "quadratic_closure_error": 1.7710017657937975e-14
+      },
+      "repaired_split": {
+        "retained_bond": 32,
+        "discarded_norm_squared": 2.3401926544799317e-31,
+        "merged_norm_squared": 0.2523630204176619
+      },
+      "factor_history": [
+        {
+          "before": -0.2646680866826011,
+          "after": -0.26492011378772373,
+          "accepted": true,
+          "cg_status": 0,
+          "cg_iterations": 100,
+          "hessian_products": 103,
+          "gradient_before": 0.4174176322280177,
+          "gradient_predicted_after": 3.2083518867503e-10,
+          "step_scale": 1.0,
+          "check": {
+            "hessian_symmetry_error": 6.217248937900877e-15,
+            "quadratic_model_error": 8.659739592076221e-15,
+            "mixed_gauge_norm_error": 1.1102230246251565e-16
+          },
+          "round": 1,
+          "active_site": 6
+        },
+        {
+          "before": -0.2649201137877244,
+          "after": -0.2649989418180728,
+          "accepted": true,
+          "cg_status": 0,
+          "cg_iterations": 108,
+          "hessian_products": 109,
+          "gradient_before": 0.2397565346597506,
+          "gradient_predicted_after": 2.036009944621434e-10,
+          "step_scale": 0.9999999999952456,
+          "check": null,
+          "round": 1,
+          "active_site": 5
+        },
+        {
+          "before": -0.26499894181806266,
+          "after": -0.26500486462539663,
+          "accepted": true,
+          "cg_status": 0,
+          "cg_iterations": 99,
+          "hessian_products": 100,
+          "gradient_before": 0.05783458067828624,
+          "gradient_predicted_after": 4.308697438803321e-11,
+          "step_scale": 1.0,
+          "check": null,
+          "round": 2,
+          "active_site": 6
+        },
+        {
+          "before": -0.2650048646253999,
+          "after": -0.2650061126164307,
+          "accepted": true,
+          "cg_status": 0,
+          "cg_iterations": 106,
+          "hessian_products": 107,
+          "gradient_before": 0.025774873555291792,
+          "gradient_predicted_after": 2.2960707616335288e-11,
+          "step_scale": 1.0,
+          "check": null,
+          "round": 2,
+          "active_site": 5
+        },
+        {
+          "before": -0.2650061126164298,
+          "after": -0.2650065363381354,
+          "accepted": true,
+          "cg_status": 0,
+          "cg_iterations": 98,
+          "hessian_products": 99,
+          "gradient_before": 0.01467044572027574,
+          "gradient_predicted_after": 1.2533546764233707e-11,
+          "step_scale": 1.0,
+          "check": null,
+          "round": 3,
+          "active_site": 6
+        },
+        {
+          "before": -0.26500653633813387,
+          "after": -0.26500671640146467,
+          "accepted": true,
+          "cg_status": 0,
+          "cg_iterations": 107,
+          "hessian_products": 108,
+          "gradient_before": 0.009518316220721084,
+          "gradient_predicted_after": 7.561408209104675e-12,
+          "step_scale": 1.0,
+          "check": null,
+          "round": 3,
+          "active_site": 5
+        }
+      ],
+      "repair_gain_over_svd": 0.00033862971886833293,
+      "graph_error_reduction": 0.0003386297188714358,
+      "residual_linear_term_reduction": -2.4185341973509533e-16,
+      "fraction_svd_lost_gain_recovered": 0.27726347666223966,
+      "selected_gain_over_old": 0.00015227965650571607,
+      "role": "dual",
+      "direction": "right",
+      "site": 5,
+      "elapsed_seconds": 28.823
+    }
+  ],
+  "elapsed_seconds": 28.88,
+  "scope": "Fixed-parameter raw-rank-capped graph-metric truncation repair; actual full objective selects trials, exact certification required; no fixed-rank globality claim."
+}

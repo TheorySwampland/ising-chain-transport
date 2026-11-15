@@ -160,3 +160,22 @@ Recompute the support-twelve result from [its exact archive](tensor-support-cont
 ```sh
 uv run research/ising-energy-diffusion/work/tensor_certificate.py --verify research/ising-energy-diffusion/work/tensor-support-continuation-quarter-span-twelve-certificate.trial.json.gz
 ```
+
+## Metric repair
+
+The [graph-metric truncation repair](tensor-metric-truncation.md) next selected two further pairs at the unchanged $t=1/4$, $z=1$, support twelve, and raw bond cap 32. The first updates one central block in each trial; the second applies the single subsequent sweep. Both were rounded to 28-bit cores, certified with full residual support thirteen, and saved and read back exactly.
+
+| Selected pair | Certified memory interval | Exact contraction time |
+| --- | --- | --- |
+| [One block](tensor-metric-truncation-probe-certificate.json) | $[0.5499170273,\ 1.3441365950]$ | 84.12 s |
+| [One sweep](tensor-metric-truncation-sweep-certificate.json) | $[0.5548461754,\ 1.3352768661]$ | 75.52 s |
+
+These are fixed-$q$ memory enclosures at $\eta=4/17$, with displayed endpoints rounded outward. Both selected pairs improve both endpoints of the earlier support-twelve pair. The two-case maximum absolute floating-versus-exact objective difference is $1.72\times10^{-10}$, attained by the first primal objective; for the final sweep it is below $2.87\times10^{-11}$. The [metric-repair index](tensor-metric-physical-certificate.json) records the exact outputs and archives, preserving every previous index and trial.
+
+The narrower interval comes from changing the selected cores at fixed support and rank cap. The certificate verifies those chosen vectors; it does not establish a fixed-rank optimum or a uniform small-momentum estimate. The final interval remains broad.
+
+Recompute the final pair from [its exact archive](tensor-metric-truncation-sweep-certificate.trial.json.gz) with:
+
+```sh
+uv run research/ising-energy-diffusion/work/tensor_certificate.py --verify research/ising-energy-diffusion/work/tensor-metric-truncation-sweep-certificate.trial.json.gz
+```
