@@ -288,6 +288,8 @@ This contact does not create a difficulty on frequency curves with \(\eta/\rho\t
 
 In particular it vanishes as \(O(\eta^{1/3})\) on the [transfer curve](joint-transfer-curve.md) \(\rho=\eta^{2/3}\). This observation concerns only the forced bounded contact. It does not bound the orthogonal remainder of \(z_\eta\).
 
+The later [three-site inverse](local-source-inverse.md) proves \(v=\delta a_v\), sharpening this particular bounded-coefficient contribution to \(\eta m_{\beta_\eta v}(\rho)\le\eta\rho|\beta_\eta|^2\|a_v\|^2=O(\eta^{5/3})\) on the curve. It also controls a finite local block without assuming bounded coefficients. The broader source remains unresolved.
+
 ## Remaining issue
 
 Each fixed actual relative-current source now has an unconditional bounded Abel response, explicit local critical correctors, and a spectral-window bound. Packet gradients and the forced bounded contact also have precise control.

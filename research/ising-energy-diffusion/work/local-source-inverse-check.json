@@ -1,0 +1,34 @@
+{
+  "g": "7/5",
+  "h": "1809/2000",
+  "check": {
+    "delta_a_v_equals_XY_plus_YX": true,
+    "delta_a_z_equals_ZYZ": true,
+    "contact_reduction_matches": true,
+    "delta_a_y_equals_Y": true,
+    "delta_a_yz_equals_YZ_plus_ZY": true
+  },
+  "a_v": {
+    "Z": "25/147",
+    "XZ": "5/42",
+    "YY": "2000/5427",
+    "ZX": "5/42",
+    "ZZ": "3650827/14182560",
+    "ZXZ": "-10000/37989"
+  },
+  "a_z": {
+    "Z": "-5/21",
+    "XZ": "-1/6",
+    "YY": "1400/5427",
+    "ZX": "-1/6",
+    "ZZ": "189173/10130400",
+    "ZXZ": "-1000/5427"
+  },
+  "a_v_norm_squared_exact": "594931438135361/1810305073382400",
+  "a_v_norm_squared": 0.32863601106955004,
+  "a_z_norm_squared_exact": "196819875895361/923625037440000",
+  "a_z_norm_squared": 0.2130949984215285,
+  "four_source_right_inverse_norm_squared_upper_exact": "5719955915903267/10057250407680000",
+  "four_source_right_inverse_norm_squared_upper": 0.5687395345685484,
+  "scope": "Exact finite Pauli algebra, with all exterior commutator terms retained. No spectral or transport assumption."
+}

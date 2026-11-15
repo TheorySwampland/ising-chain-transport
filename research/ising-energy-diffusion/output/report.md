@@ -1,6 +1,6 @@
 # Ising energy diffusion exploration
 
-Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. Retaining finite contacts now gives exact local primitives for every fixed relative-current source. The actual first-corrector equation also separates controlled derivative and residual terms from an explicit remaining stress source. Exact projections of six saved descendants show that the completed relative-current channel captures only about 8–10% of their squared norms, with a substantial orthogonal remainder. These finite decompositions do not determine the low-frequency limit. The joint-corrector route remains conditional and reaches only the $7/4$ time scale.
+Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. Explicit three-site inverses now control the previously unresolved local sources $XY+YX$ and $ZYZ$. The remaining source after the relative-current projection has certified finite-frequency responses at two saved points, with its infinite tail retained. A grading theorem shows that every fixed Pauli-weight subtraction leaves a slow bath, while the actual corrector equation restricts the forcing into that bath. These results still do not provide the uniform selected-source bound, and the joint-corrector route reaches only a conditional $7/4$ time scale.
 
 ## Target
 
@@ -472,7 +472,7 @@ $$
 
 Exact static Gram bounds control the two packet maps by $\chi$ and $2g\sqrt\chi$. Applying a discrete trace inequality to $\langle\mathcal D_{r+n},w\rangle$ yields the homogeneous source inequality needed for the displayed Abel bound. Each fixed $\mathcal D_r$ therefore has zero invariant weight, linearly bounded low-frequency spectral mass, and integrated norm squared at most $10g\chi^{3/2}T$. A triangular sum of the local $P_r$ gives explicit critical correctors with support of order $1/\rho$. No transport or mixing assumption enters these results.
 
-The same bound controls packets by $2g\chi^{3/2}\|f\|_1^2$, and a zero-sum packet is an exact time derivative with Abel cost at most $\rho\chi^2\|F\|_2^2$, where $F$ is its discrete primitive. The forced bounded local $XY+YX$ component of $Ca_\eta$ contributes only $O(\eta^{1/3})$ to the weighted cost on the single curve, without any assumption on its invariant part. What remains is a uniform decomposition of the actual descendant into these controlled pieces and a controlled remainder. Neither an $\ell^1$ coefficient estimate nor that remainder bound has been proved.
+The same bound controls packets by $2g\chi^{3/2}\|f\|_1^2$, and a zero-sum packet is an exact time derivative with Abel cost at most $\rho\chi^2\|F\|_2^2$, where $F$ is its discrete primitive. The new local inverse described below improves the forced bounded $XY+YX$ component's weighted cost to $O(\eta^{5/3})$ on the single curve. Uniform estimates for the larger descendant remain missing.
 
 The [contact completion](../work/relative-current-contact.md) substantially strengthens the fixed-source conclusion. Define centered Jordan products $P_r=\{e_0,e_r\}/2$ at overlapping separations and use the same Hermitian convention for $\mathcal D_r$. Then $\mathcal D_{-1}=-\mathcal D_0$ closes the relative continuity equation at its finite boundary, giving
 
@@ -503,9 +503,47 @@ $$
 +\delta\mathcal A a+\mathcal E r.
 $$
 
-Here $G=\mathcal D^\dagger\mathcal D$ and the stress packet $\mathcal H$, primitive map $\mathcal A$, and residual map $\mathcal E$ are explicit and bounded. The half-line Gram commutator produces a rank-one boundary term; its local contact primitive is retained. Under a first critical bound, the derivative and residual terms change the weighted Abel square root by only $O(\eta^{1/3})+O(\eta^{2/3})$ on the transfer curve. Adding the four contact directions also gives a bounded primitive map and an $O(\eta^{1/3})$ error. Removing the forced bounded local vector gives one combined stress-plus-complement source whose weighted square root differs from the full descendant's by $O(\eta^{1/6})$. Its response remains unknown; it is not necessary to bound the two remaining parts separately if their dynamic cross term can be retained.
+Here $G=\mathcal D^\dagger\mathcal D$ and the stress packet $\mathcal H$, primitive map $\mathcal A$, and residual map $\mathcal E$ are explicit and bounded. The half-line Gram commutator produces a rank-one boundary term; its local contact primitive is retained. Under a first critical bound, the derivative and residual terms change the weighted Abel square root by only $O(\eta^{1/3})+O(\eta^{2/3})$ on the transfer curve. Adding the four contact directions also gives a bounded primitive map. The exact local inverse below removes the forced vector without a fixed-source error, yielding a bounded self-adjoint map $W$ with $C=W+\delta Q-Q^\dagger\delta$ and $Q^\dagger j=0$. Thus $Ca=Wa+\delta Qa+Q^\dagger r$, with an $O(\eta^{1/3})$ weighted square-root error. The remaining response is unknown; its stress and complement parts need not be bounded separately if their dynamic cross term is retained.
 
 The [saved-source decomposition](../work/relative-current-projection.md) now evaluates both the separated and contact-completed orthogonal projections for all six selected first correctors. It uses the exact quadratic-field half-line inverse, including its alternating geometric tail, and a rank-four contact Schur complement. The separated channel captures only 0.67–5.84 parts per million of the selected squared norms; completion raises that to about 8.1–9.7%. The forced $XY+YX$ component accounts for about 44–49% at unit parameters and 29–30% at the curve point. After removing both pieces, roughly 42–47% and 60–61%, respectively, remain. Primitive bounds control the projected sources, but combining all pieces by valid Abel triangle inequalities does not improve the existing direct descendant certificates. These are static finite-trial diagnostics, not evidence that a particular component dominates the limiting response.
+
+The local question left by that decomposition is now resolved by an [explicit inverse](../work/local-source-inverse.md). For $v=XY+YX$,
+
+$$
+\boxed{\delta a_v=v,\qquad
+a_v=\frac{Z}{3g^2}+\frac{XZ+ZX}{6g}+\frac{YY}{3h}
++\frac{2g^2+h^2-2}{6g^2h}ZZ-\frac{ZXZ}{3gh}.}
+$$
+
+The known relation between $v$ and $ZYZ$ then gives an exact span-three primitive for the latter as well. Their primitive norm squares are about $0.328636011070$ and $0.213094998422$. Both sources have zero invariant weight, Abel response $O(\rho)$, and bounded integrated evolution. The identities hold algebraically for nonzero $g,h$; five rational checks retain every exterior term, and a six-word elimination proves that span two cannot suffice. Together with the elementary inverses of $Y$ and $YZ+ZY$, this gives a bounded right inverse on a four-dimensional local block. Its projected descendant cost is $O(\rho)$ under the first critical norm bound, even when the contact coefficients grow.
+
+The [fixed-source remainder calculation](../work/relative-remainder-response.md) addresses spectral response directly. For the saved joint first trials, let $w=(I-\Pi_{\rm all}-P_v)Ca$. Complete support-eight response trials give
+
+| Fixed first trial | Certified $\eta m_w(\rho)$ |
+| --- | --- |
+| Unit point | $[0.0307544195074011,0.0328112435088977]$ |
+| Curve point $(8/27,4/9)$ | $[0.0308968976085820,0.0555871429080468]$ |
+
+The source is nonlocal: its geometric tail has nonzero norm beyond the numerical right-side support. The exact certificate uses its full quadratic-field norm and an inner-product oracle, so no source cutoff or derivative of the source is needed. Four response pairs, including a variant retaining $v$, passed self-contained source-oracle and trial readback. The original first trials were unchanged. These are two fixed-source responses, not a bound for their small-frequency family. The newly controlled local block can still occupy part of this specifically defined $w$.
+
+The [Pauli-weight theorem](../work/remainder-weight-obstruction.md) distinguishes this remaining problem from a uniform bath estimate. All modifications in $W-C$ act at weight at most four, so $W=C$ on every word with at least five occupied sites. Separated slow packets can be placed entirely above any fixed weight cutoff, including after applying the generator. They preserve the $c_*^2/\rho$ operator-norm obstruction for every modification confined below that cutoff, both in the full bath and its high-weight compression. Actual current correctors obey a stricter equation,
+
+$$
+\delta_{>4}a_{\rm high}=-r_{\rm high}-J_{45}a_{\rm low},
+\qquad \|J_{45}\|\le4\sqrt{20},\qquad J_{45}Q=0.
+$$
+
+Their high-weight source must therefore arise from a particular bounded interface. The escaping bath vectors have not been shown to arise from that forcing. Moreover, the saved $w$ has only about 7% and 16% of its squared norm above weight four at the two points; high weight is not the only part left to control. These static fractions do not split its Abel response.
+
+Finally, [spectral-window localization](../work/corrector-frequency-window.md) extracts another consequence of the first equation. Under an all-scale first critical bound $C_J$,
+
+$$
+\|(I-P_\lambda)a_\eta\|
+\le\sqrt{C_J}\left(\sqrt{2/\lambda}+\sqrt\eta/\lambda\right),
+\qquad P_\lambda=\mathbf1_{[-\lambda,\lambda]}(L_0).
+$$
+
+For any fixed bounded source map $T$, including $W$, this permits replacement of $Ta_\eta$ by $P_\lambda TP_\lambda a_\eta$ in the weighted response, with vanishing square-root error on the transfer curve whenever $\lambda\to0$ and $\eta^{1/3}=o(\lambda)$. The assertion concerns the selected corrector, not the norm of the whole compressed operator. Pauli weight and Liouvillian frequency remain distinct decompositions, and the first critical assumption itself remains unproved.
 
 The $7/4$ exponent is itself sharp under the abstract second-source hypotheses. A [two-channel Gaussian construction](../work/second-vertex-counterexample.md) obeys both critical corrector bounds for every positive pair $(\eta,\rho)$, including the full invariant component. Its perturbation first transfers the source corrector into higher target frequencies with just enough suppression to satisfy the descendant estimate. Its next action shifts the target channel into resonance, producing bath source mass $w_n\sim c_*k_n^{3/2}$ at zero. An explicit bound on the entire complementary response then proves
 
@@ -528,6 +566,6 @@ The same note proves that nontrivial strictly local Lindblad jumps cannot simult
 
 A sufficient route is to prove an integrable bound on the projected current correlation uniform for small $k$, together with a strictly positive integral at $k=0$. Another is to prove a finite positive projected-current spectral density near zero, uniformly as $k\to0$. Neither condition is currently established for this Hamiltonian in the work or the inspected sources.
 
-The constructive diffusion target still requires a common finite positive limiting primal value. Its unrestricted defect construction has impractical support and generic rank cost. The narrower current-corrector target requires uniform joint cost only on $\rho=\eta^{2/3}$, and three finite certificates do not establish it. Exact contact primitives and the endpoint normal form remove several source contributions, but the combined stress-plus-complement response remains unknown. The saved projections identify that complement without determining its spectral behavior. Slow-vector and kernel obstructions show why the selected source equations cannot be discarded. Even a bounded joint cost would stop at the conditional $7/4$ scale. The invariant-current, charge-tail, and propagated Ward remainder estimates also remain unresolved.
+The constructive diffusion target still requires a common finite positive limiting primal value. Its unrestricted defect construction has impractical support and generic rank cost. The narrower current-corrector target requires uniform joint cost only on $\rho=\eta^{2/3}$; neither the joint certificates nor two fixed remainder-response intervals establish it. Exact local and relative-current primitives remove controlled source pieces, but the selected combined response remains unknown. The high-weight interface equation and double-frequency-window reduction specify where source information can matter beyond the failed uniform bath estimates. Even a bounded joint cost would stop at the conditional $7/4$ scale. The invariant-current, charge-tail, and propagated Ward remainder estimates also remain unresolved.
 
 The partial derivations are recorded with their arguments and computational checks; the target proposition is not being claimed solved. No independent full proof review has been performed.

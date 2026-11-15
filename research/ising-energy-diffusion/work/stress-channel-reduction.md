@@ -408,71 +408,64 @@ The stress and the complement need not be bounded separately. Let \(v=XY+YX\), l
 \mathcal V_{\mathrm{rem}}=\mathcal S+\Omega C.
 \]
 
-The map \(\mathcal V_{\mathrm{rem}}\) is bounded but need not be self-adjoint; only its action as a source map is used below. Replacing \(C\) by this map in a variational optimization would require its actual adjoint in the dual formulas.
+The map \(\mathcal V_{\mathrm{rem}}\) is bounded but need not be self-adjoint. The [contact calculation](relative-current-contact.md) proves \(v\perp\operatorname{ran}\Pi_{\mathrm{full}}\), so \(\Omega\) is an orthogonal projection.
 
-The [contact calculation](relative-current-contact.md) proves \(v\perp\operatorname{ran}\Pi_{\mathrm{full}}\), so \(\Omega\) is an orthogonal projection. The exact local identity \(\delta j=2hCv\) gives
-
-\[
-P_vCa=-\frac{g^2}{2h}v+\frac{\langle j,r\rangle}{4h}v.
-\]
-
-Consequently the entire source has the affine normal form
+The [exact three-site inverse](local-source-inverse.md) supplies \(a_v\) with \(\delta a_v=v\). Hence the bounded finite-rank map
 
 \[
-\boxed{
-Ca=\mathcal V_{\mathrm{rem}}a
-+\delta\mathcal A_*a+\mathcal E_*r+b_*,}
-\tag{33}
-\]
-
-where
-
-\[
-\mathcal A_*=\mathcal A+\mathcal A_{\mathrm{contact}},
+\mathcal A_v a=\frac12a_v\langle v,Ca\rangle,
 \qquad
-\mathcal E_*=\mathcal E+\frac{|v\rangle\langle j|}{4h},
-\qquad b_*=-\frac{g^2}{2h}v.
+\delta\mathcal A_v=P_vC,
+\qquad \|\mathcal A_v\|\le\frac g{\sqrt2}\|a_v\|
+\]
+
+removes the entire local projection, including coefficients that grow with the first-corrector norm. The full source therefore has the linear normal form
+
+\[
+\boxed{Ca=\mathcal V_{\mathrm{rem}}a
++\delta\mathcal A_*a+\mathcal E r,
+\qquad
+\mathcal A_*=\mathcal A+\mathcal A_{\mathrm{contact}}+\mathcal A_v.}
+\tag{33}
 \]
 
 All maps are fixed and bounded, and \(\delta\mathcal A_*\) is bounded. Under (2),
 
 \[
-\boxed{\begin{aligned}
+\boxed{
 \left|\sqrt{\eta m_{Ca_\eta}(\rho)}
 -\sqrt{\eta m_{\mathcal V_{\mathrm{rem}}a_\eta}(\rho)}\right|
-\le{}&\sqrt{C_J}\|\mathcal A_*\|\sqrt\rho
-+\sqrt{C_J}\|\mathcal E_*\|\frac\eta{\sqrt\rho}\\
-&+\|b_*\|\sqrt{\eta/\rho}.
-\end{aligned}}
+\le\sqrt{C_J}\left(
+\|\mathcal A_*\|\sqrt\rho
++\|\mathcal E\|\frac\eta{\sqrt\rho}\right).}
 \tag{34}
 \]
 
-On \(\rho=\eta^{2/3}\), these three errors are respectively \(O(\eta^{1/3})\), \(O(\eta^{2/3})\), and \(O(\eta^{1/6})\). Thus for a selected first-critical family, boundedness of the full weighted descendant response is equivalent to boundedness of the single combined remaining source \(\mathcal V_{\mathrm{rem}}a_\eta\). This formulation retains any Abel cross term between its stress and complement parts. Bounding them separately would be sufficient, but is not imposed as a necessary condition.
+On \(\rho=\eta^{2/3}\), the errors are \(O(\eta^{1/3})+O(\eta^{2/3})\). This improves the earlier norm-only treatment of the forced contact, which had left an \(O(\eta^{1/6})\) error. For a selected first-critical family, boundedness of the full weighted descendant response is equivalent to boundedness for the single combined remaining source. This retains any Abel cross term between its stress and complement parts; separate bounds would be sufficient but are not imposed as necessary.
 
-If a self-adjoint remaining source map is preferred, it is available without another estimate. Since \(\mathcal E_*j+b_*=0\), equation (33) is the operator identity \(C=\mathcal V_{\rm rem}+\delta\mathcal A_*-\mathcal E_*\delta\) on \(D(\delta)\). Its other three terms are bounded, so \(\mathcal E_*\delta\) extends boundedly; consequently \(\mathcal E_*^\dagger\) maps into \(D(\delta)\) with bounded derivative. Set
+An equivalent self-adjoint source map is also available. Since \(\mathcal E j=0\), equation (33) is the operator identity \(C=\mathcal V_{\rm rem}+\delta\mathcal A_*-\mathcal E\delta\) on \(D(\delta)\). Its other three terms are bounded, so \(\mathcal E\delta\) extends boundedly; consequently \(\mathcal E^\dagger\) maps into \(D(\delta)\) with bounded derivative. Set
 
 \[
 W=\frac{\mathcal V_{\rm rem}+\mathcal V_{\rm rem}^\dagger}{2},
-\qquad Q=\frac{\mathcal A_*+\mathcal E_*^\dagger}{2}.
+\qquad Q=\frac{\mathcal A_*+\mathcal E^\dagger}{2}.
 \]
 
-Taking the adjoint and averaging gives
+The range of \(\mathcal A_*\) has even \(Y\) parity, so \(\mathcal A_*^\dagger j=0\). Together with \(\mathcal E j=0\), this gives \(Q^\dagger j=0\). Taking the adjoint of the operator identity and averaging yields
 
 \[
 \boxed{C=W+\delta Q-Q^\dagger\delta,
-\qquad Ca=Wa+\delta Qa+Q^\dagger r-Q^\dagger j.}
+\qquad Ca=Wa+\delta Qa+Q^\dagger r.}
 \tag{35}
 \]
 
-Both \(Q\) and \(\delta Q\) are bounded. The same positive-norm argument bounds the weighted square-root difference between \(Ca_\eta\) and \(Wa_\eta\) by
+Both \(Q\) and \(\delta Q\) are bounded. The weighted square-root difference between \(Ca_\eta\) and \(Wa_\eta\) is therefore at most
 
 \[
-\sqrt{C_J}\|Q\|\left(\sqrt\rho+\frac\eta{\sqrt\rho}\right)
-+\|Q^\dagger j\|\sqrt{\eta/\rho}.
+\sqrt{C_J}\|Q\|\left(\sqrt\rho+\frac\eta{\sqrt\rho}\right).
 \tag{36}
 \]
 
-Thus the full descendant condition is also equivalent on the transfer curve to the one for this bounded self-adjoint \(W\). This is a source-map reduction; it does not assert a new physical momentum generator or a uniform bound for \(W\) on the bath.
+Thus the full descendant condition is also equivalent on the transfer curve to the one for this bounded self-adjoint \(W\), with an \(O(\eta^{1/3})\) error. The operator \(W\) itself is unchanged by discovering the shorter local primitive; the improved representation changes \(Q\) and removes the fixed contact error. This is a source-map reduction, not a new physical momentum generator or a uniform bound for \(W\) on the bath.
 
 ## Scope
 

@@ -1,6 +1,6 @@
 # Contact primitive for the relative energy current
 
-Date: 2026-11-15. Status: exact contact identities and unconditional spectral bounds for every fixed relative-current source. The additional local source $XY+YX$ reduces to one explicit unresolved three-site source. No transport assumption or finite-ring spectral simplicity is used.
+Date: 2026-11-15. Status: exact contact identities and unconditional spectral bounds for every fixed relative-current source. The additional reduction from $XY+YX$ to $ZYZ$ is retained; both local sources are now resolved by the linked three-site inverse. No transport assumption or finite-ring spectral simplicity is used.
 
 ## Result
 
@@ -45,7 +45,7 @@ B_v=\frac{Z}{g^2}+\frac{XZ+ZX}{2g}+\frac{hZZ}{2g^2}.}
 \tag{4}
 $$
 
-Consequently a zero-atom or bounded-Abel theorem for $v$ is equivalent to the corresponding theorem for $ZYZ$, up to this local coboundary. Neither source bound is established here.
+Consequently a zero-atom or bounded-Abel theorem for $v$ is equivalent to the corresponding theorem for $ZYZ$, up to this local coboundary. The subsequent [three-site inverse](local-source-inverse.md) resolves both local questions: each source is an exact finite-local derivative with Abel response $O(\rho)$. Formula (4) remains the relation between their two primitives.
 
 ## Hermitian contact convention
 
@@ -280,7 +280,7 @@ $$
 \tag{21}
 $$
 
-The corresponding spectral-window difference is at most $\epsilon\|B_v\|$. Therefore bounded Abel response near zero for one of $v,ZYZ$ implies it for the other, and their invariant projections vanish together. This is an exact reduction, not a spectral bound for either remaining source. Conservation of energy and the relative-pair trace estimate used above do not supply such a bound in the present argument.
+The corresponding spectral-window difference is at most $\epsilon\|B_v\|$. Therefore bounded Abel response near zero for one of $v,ZYZ$ implies it for the other, and their invariant projections vanish together. The additional local cancellation in [local-source-inverse.md](local-source-inverse.md) now proves that both invariant projections vanish and both Abel responses are $O(\rho)$, with explicit finite constants.
 
 For the actual joint transfer curve, the earlier bounded-coefficient estimate $\eta m_{\beta_\eta v}(\rho)\le2|\beta_\eta|^2\eta/\rho$ already controls the forced contact whenever $\rho=\eta^{2/3}$ and $\beta_\eta$ stays bounded. That observation does not require (20) or (21), and neither observation controls an arbitrary parameter-dependent component orthogonal to the relative-current channel.
 
@@ -294,4 +294,4 @@ Reproduce from the repository root:
 uv run --no-project python -B research/ising-energy-diffusion/work/check_relative_contact.py --output research/ising-energy-diffusion/work/relative-contact-check.json
 ```
 
-The new exact primitives close the finite contact boundary of the relative-current channel and strengthen its fixed-source spectral behavior. The remaining issue for the balanced descendant is a source-controlled decomposition and coefficient estimate. Extending an unweighted bounded-Abel theorem to the additional vector $v$ would require information equivalent to that for $ZYZ$; controlling its forced bounded-coefficient contribution on the actual transfer curve does not require this extra theorem.
+The exact primitives close the finite contact boundary of the relative-current channel and strengthen its fixed-source spectral behavior. The later three-site inverse also controls the additional local block containing $v$ and $ZYZ$. The unresolved issue is the larger balanced descendant beyond these controlled local and relative-current sources.

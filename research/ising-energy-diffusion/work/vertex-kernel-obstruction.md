@@ -185,3 +185,5 @@ $$
 Thus a family with vanishing physical-current residual must have $\liminf\|Ca\|\ge g^2/(\sqrt2h)$, approximately $1.53226$. The exact squared constant and both sides of (7) are included in the same rational contraction record. Formula (9) uses the physical current, whereas (6) uses the unit source $ZY$; the numerical constants must not be interchanged.
 
 Even the minimal centered descendant therefore needs dynamical spectral control. Its nonzero norm cannot by itself violate the weighted Abel estimate: mass away from zero costs little at small frequency. The obstruction closes the vertex-kernel shortcut in the physical gauge without claiming that the descendant condition itself fails.
+
+The [exact local inverse](local-source-inverse.md) makes the distinction concrete: the test source $v=XY+YX$ in (7) is itself a finite-local derivative with Abel response $O(\rho)$. Its forced form factor in $Ca$ is not an obstruction to the weighted descendant bound.
