@@ -1,6 +1,6 @@
 # Ising energy diffusion exploration
 
-Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The Euler-scale energy law is expressed unconditionally through the unknown full invariant subspace. Source-corrector estimates give conditional time exponents $3/2$ and $7/4$, now both sharp in their abstract classes. Neither dynamical assumption has been proved for this chain. An exact Ising boundary gauge simplifies the missing descendant estimate to a support-preserving first-letter rotation. Repairing tensor truncations in the residual metric improves the smaller-momentum enclosure at unchanged support and rank, but the interval remains broad.
+Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The Euler-scale energy law is expressed unconditionally through the unknown full invariant subspace. Source-corrector estimates give conditional time exponents $3/2$ and $7/4$, both sharp in their abstract classes. An exact balanced Ising gauge now removes an unnecessary descendant component and retains the physical current as a fixed source. New slow vectors rule out a uniform channel bound even in the remaining symmetry sector, while an exact joint certificate isolates a constructive source-specific target. None of the required all-scale dynamical estimates is proved.
 
 ## Target
 
@@ -397,6 +397,48 @@ $$
 
 Both rotated vertices preserve support. The energy vector changes by $O(k)$, uniformly harmless for every time scale, while its first source becomes $v=YZ+hY=-u-\delta_0X/2$. Choosing $a'_\eta=-a_\eta-X/2$ gives residual $-r_\eta$ and exactly $\mathsf Ta'_\eta=-\mathsf Ta_\eta$. Thus the sufficient dynamical estimate can be narrowed to $\eta m_{\mathsf Ta_\eta}(\rho)\le C$ only on $\eta^2\le\rho$. The transfer proof uses parameters in that wedge and retains the cosine vertex. A full-axis estimate would impose additional invariant orthogonality that is unnecessary for this conclusion. An alternative original-gauge family also removes the even-reflection current component by a bounded local primitive. These are exact simplifications of the missing estimate; none supplies its low-frequency bound.
 
+The subsequent [balanced reduction](../work/balanced-descendant.md) identifies and removes a further unnecessary component. Write $\mathsf T_\pm=(\mathsf T_L\pm\mathsf T_R)/2$ and $D=(N+\Gamma_L+\Gamma_R-3)/2$, where $N$ is word span. Then $\mathsf T_+=-[D,\delta_0]$. For the canonical physical-current corrector, an exact positive Ward identity gives
+
+$$
+m_{\mathsf T_+a_\eta}(\eta)
+\ge\frac{\eta^2\langle R_\eta j,D R_\eta j\rangle^2}{m_j(\eta)}.
+$$
+
+If the initial current response stays positive, the earlier full first-letter condition would force the normalized resolvent's mean span to be only $O(\eta^{-1/2})$. This growth law is not proved or needed. Exponential span estimates justify the unbounded-operator identity at every fixed frequency; they do not provide a uniform bound.
+
+An exact unitary instead leaves only $C=\mathsf T_-$ as the first vertex:
+
+$$
+\widehat L_k=L_0+2\sin(k/2)C
++(\cos(k/2)-1)\mathsf F_\Sigma,
+\qquad
+E_k=ZZ+\cos(k/2)(gX+hZ),
+\qquad
+\widehat L_kE_k=-2\sin(k/2)j.
+$$
+
+Here $\mathsf F_\Sigma$ includes the correction for coincident endpoints on one-site words. The correlation is exactly $S(k,t)=\langle E_k,e^{it\widehat L_k}E_k\rangle$, so neither the moving density nor its susceptibility is approximated. A critical first family for the fixed physical current $j=g(YZ-ZY)$ now needs only $\eta m_{Ca_\eta}(\rho)\le C_-$ on $\eta^2\le\rho$. This still implies only conditional freezing below $|k|^{-7/4}$. The remaining descendant is reflection even and odd in $Y$, orthogonal to the initial current cyclic space and completed thermal sum. Its separated current-energy difference has an exact relative-continuity identity, but the needed separation-tail estimate is unknown.
+
+Discrete symmetries do not by themselves supply the missing bound. The [new slow-vector construction](../work/odd-current-slow-sector.md) combines finite opposite-frequency packets with a conserved energy marker and smooth, well-separated gap windows. It produces normalized odd-$Y$, reflection-even vectors $v_n$ with $\|L_0v_n\|\to0$ and $\|Cv_n\|^2\ge g^2(1+h^2)/\chi$. Thus, on the even-$Y$, reflection-odd input sector $P$ of a first current corrector,
+
+$$
+\left\|PC\frac{\rho}{\rho^2+L_0^2}CP\right\|
+\ge\frac{g^2(1+h^2)}{\chi\rho}.
+$$
+
+The packet normalization and all six anchor-shift errors are controlled exactly. No spectral density or diffusion assumption is used. This excludes uniform balanced-channel control even in the correct symmetry sector, but leaves the selected first-corrector equation untested.
+
+Nor can that channel be removed by selecting every primitive in its kernel. The [local vertex witness](../work/vertex-kernel-obstruction.md) gives $\delta_0j=2hC(XY+YX)$, hence $Ca=0$ implies $\langle j,\delta_0a\rangle=0$ and $\|j-\delta_0a\|^2\ge2g^2$ at every support. A family with vanishing current residual must instead have $\liminf\|Ca\|\ge g^2/(\sqrt2h)$. The exact rational contraction retains the full local commutator. This positive norm does not imply large low-frequency mass.
+
+For construction, a [coupled certificate](../work/descendant-certificate.md) optimizes
+
+$$
+J_\lambda(a,b)=\eta\|a\|^2+\eta^{-1}\|j-\delta_0a\|^2
++\lambda\eta\left[\rho\|b\|^2+\rho^{-1}\|Ca-\delta_0b\|^2\right].
+$$
+
+It has a matching dual and an exact gap of four first-order defect squares, retaining every exterior commutator term. Pointwise transfer permits selecting both trials anew at each parameter pair, so this approach avoids approximating a prescribed canonical first corrector. A separate three-pair stationary certificate handles that canonical question and removes linear first-corrector error. Retained small-frequency current enclosures have overly broad conservative error budgets for the latter method near $\rho=\eta^2$, and no new descendant solve was launched. A uniform bound on selected $J_\lambda$ remains an unproved source-specific target.
+
 The $7/4$ exponent is itself sharp under the abstract second-source hypotheses. A [two-channel Gaussian construction](../work/second-vertex-counterexample.md) obeys both critical corrector bounds for every positive pair $(\eta,\rho)$, including the full invariant component. Its perturbation first transfers the source corrector into higher target frequencies with just enough suppression to satisfy the descendant estimate. Its next action shifts the target channel into resonance, producing bath source mass $w_n\sim c_*k_n^{3/2}$ at zero. An explicit bound on the entire complementary response then proves
 
 $$
@@ -418,6 +460,6 @@ The same note proves that nontrivial strictly local Lindblad jumps cannot simult
 
 A sufficient route is to prove an integrable bound on the projected current correlation uniform for small $k$, together with a strictly positive integral at $k=0$. Another is to prove a finite positive projected-current spectral density near zero, uniformly as $k\to0$. Neither condition is currently established for this Hamiltonian in the work or the inspected sources.
 
-The constructive target still requires a common finite positive limiting primal value. Uniformly vanishing defects have an explicit unrestricted support construction, but its support and generic rank cost are impractical. Graph-metric repair improves the support-twelve tensor pair without increasing rank; its remaining width cannot yet be apportioned between representation and optimization. Analytically, the Euler reduction leaves the full invariant projection unknown. The next source-specific target is the weighted Abel bound for the support-preserving descendant $\mathsf Ta_\eta$ on the boundary-gauge wedge. Even two controlled corrector levels would need further information to reach the diffusive scale. The charge-tail result still needs decay of the invariant projection, and the Ward route still needs the propagated current-energy sum and higher-order remainder. None of these missing estimates has been established.
+The constructive target still requires a common finite positive limiting primal value. Uniformly vanishing defects have an explicit unrestricted support construction, but its support and generic rank cost are impractical. Graph-metric repair improves the support-twelve tensor pair without increasing rank; its remaining width cannot yet be apportioned between representation and optimization. Analytically, the Euler reduction leaves the full invariant projection unknown. The narrower source target is now the balanced descendant $Ca_\eta^j$ on the frequency wedge, or a uniformly bounded selected joint corrector cost. The new slow vectors and kernel witness show why source information cannot be dropped. Even two controlled corrector levels would need further information to reach diffusion. The charge-tail and propagated Ward remainder estimates also remain unproved.
 
 The partial derivations are recorded with their arguments and computational checks; the target proposition is not being claimed solved. No independent full proof review has been performed.

@@ -1,0 +1,39 @@
+{
+  "g": "7/5",
+  "h": "1809/2000",
+  "restricted_residual_squared_lower_exact": "29619207895361/74709131895361",
+  "restricted_residual_squared_lower": 0.39646034084355597,
+  "witness": {
+    "ZY": "29619207895361/74709131895361",
+    "ZYZ": "28944000000000/74709131895361",
+    "Y": "-11839836258000/74709131895361",
+    "YZ": "-18910076000000/74709131895361"
+  },
+  "full_derivative": {
+    "YY": "149927846535054/373545659476805",
+    "ZZ": "-149927846535054/373545659476805",
+    "ZX": "87789474566708049/74709131895361000",
+    "ZXZ": "73777959790722/74709131895361",
+    "YYZ": "81043200000000/74709131895361",
+    "ZZZ": "-81043200000000/74709131895361",
+    "ZYY": "81043200000000/74709131895361",
+    "Z": "33151541522400/74709131895361"
+  },
+  "witness_norm_squared_exact": "29619207895361/74709131895361",
+  "derivative_norm_squared_exact": "35751473432942579212541568718666401/5581454388558446284253320321000000",
+  "derivative_has_no_first_X": true,
+  "descendant_norm_lower_when_residual_vanishes_squared_exact": "6878012214573144729142511316640000/35751473432942579212541568718666401",
+  "descendant_norm_lower_when_residual_vanishes": 0.4386160290828008,
+  "balanced_kernel_residual_squared_floor_exact": "98/25",
+  "physical_current_derivative": {
+    "XZ": "12663/5000",
+    "ZX": "-12663/5000"
+  },
+  "balanced_vertex_of_XY_plus_YX": {
+    "XZ": "7/5",
+    "ZX": "-7/5"
+  },
+  "balanced_descendant_norm_lower_at_zero_residual_squared_exact": "7683200/3272481",
+  "balanced_descendant_norm_lower_at_zero_residual": 1.5322601339144646,
+  "scope": "All-support vertex-kernel residual floors and local dual witnesses; no descendant Abel lower bound or diffusion conclusion."
+}
