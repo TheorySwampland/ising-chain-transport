@@ -1,6 +1,6 @@
 # Ising energy diffusion exploration
 
-Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The work now identifies the exact quadratic cancellation that a proof must control, certifies the combined momentum curvature at positive frequency, and resolves a static coupling to composite-energy configurations. The missing input remains their long-time propagation and uniform control of higher momentum terms.
+Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The work now supplies current-specific propagation bounds, an exact density-gauge identity, and a certified upper bound on persistent current weight. The central gaps are the even composite-energy source at low frequency, propagation beyond the locality time scale, and uniform control of higher momentum terms.
 
 ## Target
 
@@ -55,7 +55,13 @@ $$
 
 Thus momentum is a bounded perturbation coupling the conserved energy vector to other operators. The conjectured diffusive decay corresponds to a resonance width of order $k^2$. An ordinary norm-resolvent estimate is too weak at frequency $z\sim k^2$; a limiting-absorption or decay estimate in the orthogonal sector is still needed.
 
-Changing to the onsite-assigned energy density changes $S(k,t)$ by at most $2\sqrt{\chi(g^2+h^2)}|\sin(k/2)|$, uniformly at all times. The density convention consequently introduces no loophole in the target limit.
+The [full gauge identity](../work/pair-energy-bound.md) now sharpens the convention control to
+
+$$
+S_q(k,t)-S_e(k,t)=\sin^2(k/2)C_F(k,t),\qquad F_x=gX_x+hZ_x.
+$$
+
+Its absolute value is at most $(g^2+h^2)\sin^2(k/2)$, uniformly at every time. At zero momentum the two Abel current responses differ by a nonnegative quantity bounded by $\eta(g^2+h^2)/(4\chi^2)$. Thus a finite limiting Abel response is the same in both current gauges, with an explicit error. This does not replace the joint momentum estimate.
 
 ## Slow composite sector
 
@@ -99,6 +105,20 @@ $$
 Thus a current-generated contact observable couples to this sector, but the vertex vanishes cubically at small momenta. The exact Laurent polynomial and all 24 coefficients were checked and retained. This does not establish a decay exponent or uniform control after summing all Krylov orders. The onsite-current gauge used for curvature also has a derivative term that must be retained.
 
 At the operator level, the separated-pair subspace has an exact self-energy with a discrete gradient on both sides. Its two gradient symbols are $e^{-i(k+p)}-1$ and $e^{ip}-1$. This explains why differentiating in total momentum can act strongly on slow pair states while the original conservation vertex still vanishes at zero total and relative momentum. The intervening current-energy resolvent remains uncontrolled, so the identity is not a closed pair diffusion equation.
+
+## Propagation control
+
+The [odd-source bound](../work/pair-source-control.md) goes beyond static Krylov identities: a normalized smooth pair packet of separation scale $L$ overlaps the full evolved symmetric current by only $O(L^{-1})$, uniformly for all times. It follows from an exact reflection-gradient identity. The physical center-motion vertex, however, changes the current source to reflection even; that source is not covered by the suppression. This identifies the remaining part of the curvature problem more narrowly.
+
+The [pair energy inequality](../work/pair-energy-bound.md) gives a uniform gradient-resolvent bound in the complementary bath's own dissipation metric. Locality supplies only a coercivity lower bound of order $\eta$, which leaves an ordinary bound of order $1/\eta$. A passive model with the same gradient structure saturates this order, so positivity alone cannot improve it. Actual time-derivative sources, including the current-gauge difference, enjoy a stronger $O(\eta)$ pair-mediated correction.
+
+The [cluster-propagation comparison](../work/cluster-propagation.md) controls independent, symmetrized packet propagation with error of the form
+
+$$
+\operatorname{poly}(L)e^{-cL}+2e^{-c\eta L/v}
+$$
+
+for the normalized Laplace response. This controls separations $L\gg1/\eta$, whereas the needed packet scale is $L\asymp1/\sqrt\eta$. It proves neither failure nor success of factorization on that latter scale; the collision interval remains uncontrolled. Independent packet propagation therefore cannot be inserted as a consequence of locality alone.
 
 ## Curvature cancellation
 
@@ -163,6 +183,27 @@ Neither this identity nor the conserved-charge theorem excludes quasilocal conse
 
 The [literature note](../work/literature.md) records the same-parameter numerical estimates, the failed transfer from dissipative and random large-dimension models, and conditional results for current Lanczos tails. In particular, leading operator-growth estimates do not control the odd/even coefficient structure that affects zero-frequency response. The largest cited truncated-propagator calculation used about 30 GB, beyond the stated 24 GiB machine memory; reproducing its numerical value is not the most informative next step.
 
+## Persistent current
+
+The [Drude criterion](../work/drude-criterion.md) proves directly that the requested diffusion limit requires zero invariant current projection. Temporal spectral convergence makes the energy vector freeze on the shorter time scale $s/k$; testing its weak evolution against every invariant vector then forces that vector to be orthogonal to the current. This argument does not assume a Green–Kubo formula or spatial-moment convergence.
+
+Writing $j=YZ-ZY$, any local primitive $a$ gives the exact bound
+
+$$
+w_0:=\frac{\|P_{\ker L_0}j\|^2}{2}
+\le\frac12\|j-i[H,a]\|^2.
+$$
+
+The [local-corrector calculation](../work/local-current-corrector.md) retains an explicit support-ten dyadic primitive and its full support-eleven residual, certifying
+
+$$
+w_0<0.2655927718460583.
+$$
+
+This improves the $0.3946732408787138$ bound obtained from the 28 exact Lanczos coefficients. The primitive is saved and its exact residual was reproduced from the stored artifact. The bound still permits a nonzero atom; neither its decrease with support nor exclusion of finite-support charges proves $w_0=0$. Even a zero-atom theorem would leave finite positive diffusivity and the full joint limit unresolved.
+
+The same correctors bound finite frequency windows. An all-scale construction with primitive norm $O(\eta^{-1/2})$ and residual $O(\eta^{1/2})$ would give a uniform Abel-response upper bound. Such a construction has not been obtained from the finite data.
+
 ## Transfer limitation
 
 Rapid zero-momentum current decay alone remains insufficient. An [exact abstract operator-family example](../work/gaussian-current-counterexample.md) has Gaussian current correlation $e^{-t^2/4}$, a positive Green–Kubo value $\sqrt\pi$, and bounded analytic momentum dependence, yet its joint diffusive scaling limit is unrelaxed. Its bath perturbation opens a gap on scale $|k|$. Two intervening bath perturbations undo the Gaussian phase mixing and create a nonintegrable multitime amplitude. This is a counterexample to an abstract inference, not to the Ising proposition.
@@ -175,6 +216,6 @@ The same note proves that nontrivial strictly local Lindblad jumps cannot simult
 
 A sufficient route is to prove an integrable bound on the projected current correlation uniform for small $k$, together with a strictly positive integral at $k=0$. Another is to prove a finite positive projected-current spectral density near zero, uniformly as $k\to0$. Neither condition is currently established for this Hamiltonian in the work or the inspected sources.
 
-The [momentum-curvature note](../work/momentum-curvature.md) and Ward identity now fix the next dynamical target: prove the Abelian current-spreading cancellation above, while controlling the higher-order remainder or the exact even-resolvent resummation. Both the two-$V_1$ term and the one-$V_2$ cosine term must remain in the calculation. A useful treatment of the composite-energy continuum must also establish propagation estimates; static selection rules alone do not supply decay. A Mourre argument with an appropriate conjugate operator remains a distinct conditional route. The now-excluded full-bath factorization estimate should not be assumed or pursued again without changing the mechanism.
+The [momentum-curvature note](../work/momentum-curvature.md) and Ward identity fix the main dynamical target: prove the Abelian current-spreading cancellation above, while controlling the higher-order remainder or the exact even-resolvent resummation. Both momentum vertices must remain. Within the pair route, the even source produced by physical center motion is the specific unresolved endpoint. A complementary constructive route is to prove an all-support corrector estimate, which could settle the necessary zero-atom condition or an Abel upper bound without classifying every invariant. Neither finite residuals nor locality alone supplies those estimates. A Mourre argument remains a distinct conditional route; the excluded full-bath factorization method should not be reused unchanged.
 
 The partial derivations are recorded with their arguments and computational checks; the target proposition is not being claimed solved. No independent full proof review has been performed.

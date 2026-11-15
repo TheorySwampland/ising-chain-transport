@@ -1,0 +1,50 @@
+{
+  "current_normalization": "j=YZ-ZY; physical total current is g*j",
+  "result": [
+    {
+      "span": 9,
+      "full_domain_dimension": 196608,
+      "selected_domain_dimension": 48705,
+      "codomain_dimension": 786432,
+      "matrix_nonzero": 1408768,
+      "solver_stop": 2,
+      "solver_iterations": 646,
+      "solver_residual_norm": 0.7589666108578595,
+      "solver_normal_residual_norm": 3.9112386207928356e-10,
+      "dyadic_bits": 44,
+      "primitive_terms": 97410,
+      "primitive_norm_squared_exact": "86709283779693540469120151/77371252455336267181195264",
+      "residual_norm_squared_exact": "89136374063766612112062884755921/154742504910672534362390528000000",
+      "residual_terms": 187264,
+      "maximum_residual_support": 10,
+      "normalized_atom_upper_exact": "89136374063766612112062884755921/309485009821345068724781056000000",
+      "normalized_atom_upper": 0.2880151581985246,
+      "persistent_current_over_chi_upper_exact": "4367682329124563993491081353040129/14615894783468408579834212306124800",
+      "persistent_current_over_chi_upper": 0.29883099145354525,
+      "elapsed_seconds": 4.342
+    },
+    {
+      "span": 10,
+      "full_domain_dimension": 786432,
+      "selected_domain_dimension": 195841,
+      "codomain_dimension": 3145728,
+      "matrix_nonzero": 6262016,
+      "solver_stop": 2,
+      "solver_iterations": 852,
+      "solver_residual_norm": 0.7288247688519793,
+      "solver_normal_residual_norm": 5.09306095837242e-10,
+      "dyadic_bits": 44,
+      "primitive_terms": 391682,
+      "primitive_norm_squared_exact": "210469205372439973485184139/154742504910672534362390528",
+      "residual_norm_squared_exact": "4109849080162779375561770679027/7737125245533626718119526400000",
+      "residual_terms": 752000,
+      "maximum_residual_support": 11,
+      "normalized_atom_upper_exact": "4109849080162779375561770679027/15474250491067253436239052800000",
+      "normalized_atom_upper": 0.2655927718460583,
+      "persistent_current_over_chi_upper_exact": "201382604927976189402526763272323/730794739173420428991710615306240",
+      "persistent_current_over_chi_upper": 0.2755665772248907,
+      "elapsed_seconds": 22.757
+    }
+  ],
+  "scope": "Exact upper bound on zero-frequency current atom; no atom exclusion or diffusion theorem."
+}
