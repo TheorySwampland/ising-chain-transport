@@ -56,14 +56,15 @@ The construction is a single rational linear problem at span five. Use all refle
 
 Only the final vector identity is needed for the theorem. [check_weight_four_dual.py](check_weight_four_dual.py) reconstructs the rational vector, recomputes its complete commutator independently of the retained output rows, and checks (1), both symmetries, and the current normalization. Thus the certificate is directly reviewable as finite Pauli algebra; no inference from a floating-point rank or small singular value enters.
 
-The low-weight seed is especially simple:
+The nearest-neighbor part of the low-weight seed is especially simple. The complete weight-two component also contains a separated pair:
 
 $$
-P_2w=j_0+\frac hg(XY-YX).
+P_2w=j_0+\frac hg(XY-YX)
++\frac{105575281926083}{234121342387834}(YIZ-ZIY).
 \tag{5}
 $$
 
-Its onsite-field commutator vanishes. The additional weight-three and weight-four words cancel the remaining low-weight force, with a weight-five completion. There are only four weight-five terms. If $\mathscr R$ reverses a word,
+The onsite-field commutator of the nearest-neighbor combination vanishes; that is not true of the complete expression (5). The additional weight-three and weight-four words cancel the remaining low-weight force, with a weight-five completion. There are only four weight-five terms. If $\mathscr R$ reverses a word,
 
 $$
 P_5w=(1-\mathscr R)\left[\alpha\,XXYXZ+\beta\,XYXXZ\right],
@@ -174,4 +175,4 @@ No conserved-charge rank search or increasing-span sweep was used. One span-five
 uv run --no-project python -B research/ising-energy-diffusion/work/check_weight_four_dual.py --output research/ising-energy-diffusion/work/weight-four-dual-check.json
 ```
 
-The construction proves that all-separation weight-four primitives cannot approximate the current arbitrarily well. It leaves open weight-five or higher ansätze, unrestricted invariant weight, and the diffusion proposition. The residual floor is a restriction on a chosen approximation class and is not a Drude-weight lower bound.
+The construction proves that all-separation weight-four primitives cannot approximate the current arbitrarily well. The later [weight-five retuning](weight-five-retuning.md) also excludes weight-five primitives while preserving this witness's coefficients below weight four. Larger cutoffs, unrestricted invariant weight, and the diffusion proposition remain open. The residual floor is a restriction on a chosen approximation class and is not a Drude-weight lower bound.

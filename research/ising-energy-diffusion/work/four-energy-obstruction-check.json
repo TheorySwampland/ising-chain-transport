@@ -1,0 +1,834 @@
+{
+  "check": {
+    "current_overlap": true,
+    "force_span_at_most_five": true,
+    "h_zero_is_conserved_current": true,
+    "degree_3_gap_0,1": true,
+    "degree_3_gap_0,2": true,
+    "degree_3_gap_0,3": true,
+    "degree_3_gap_1,2": true,
+    "degree_3_gap_0,4": true,
+    "degree_3_gap_1,3": true,
+    "degree_3_gap_0,5": true,
+    "degree_3_gap_1,4": true,
+    "degree_3_gap_2,3": true,
+    "degree_3_gap_0,6": true,
+    "degree_3_gap_1,5": true,
+    "degree_3_gap_2,4": true,
+    "degree_4_gap_0,0,1": true,
+    "degree_4_gap_0,0,2": true,
+    "degree_4_gap_0,1,1": true,
+    "degree_4_gap_0,0,3": true,
+    "degree_4_gap_0,1,2": true,
+    "degree_4_gap_0,2,1": true,
+    "degree_4_gap_1,0,2": true,
+    "degree_4_gap_0,0,4": true,
+    "degree_4_gap_0,1,3": true,
+    "degree_4_gap_0,2,2": true,
+    "degree_4_gap_0,3,1": true,
+    "degree_4_gap_1,0,3": true,
+    "degree_4_gap_1,1,2": true,
+    "degree_4_gap_0,0,5": true,
+    "degree_4_gap_0,1,4": true,
+    "degree_4_gap_0,2,3": true,
+    "degree_4_gap_0,3,2": true,
+    "degree_4_gap_0,4,1": true,
+    "degree_4_gap_1,0,4": true,
+    "degree_4_gap_1,1,3": true,
+    "degree_4_gap_1,2,2": true,
+    "degree_4_gap_2,0,3": true,
+    "degree_4_gap_0,0,6": true,
+    "degree_4_gap_0,1,5": true,
+    "degree_4_gap_0,2,4": true,
+    "degree_4_gap_0,3,3": true,
+    "degree_4_gap_0,4,2": true,
+    "degree_4_gap_0,5,1": true,
+    "degree_4_gap_1,0,5": true,
+    "degree_4_gap_1,1,4": true,
+    "degree_4_gap_1,2,3": true,
+    "degree_4_gap_1,3,2": true,
+    "degree_4_gap_2,0,4": true,
+    "degree_4_gap_2,1,3": true,
+    "degree_4_gap_0,0,7": true,
+    "degree_4_gap_0,1,6": true,
+    "degree_4_gap_0,2,5": true,
+    "degree_4_gap_0,3,4": true,
+    "degree_4_gap_0,4,3": true,
+    "degree_4_gap_0,5,2": true,
+    "degree_4_gap_0,6,1": true,
+    "degree_4_gap_1,0,6": true,
+    "degree_4_gap_1,1,5": true,
+    "degree_4_gap_1,2,4": true,
+    "degree_4_gap_1,3,3": true,
+    "degree_4_gap_1,4,2": true,
+    "degree_4_gap_2,0,5": true,
+    "degree_4_gap_2,1,4": true,
+    "degree_4_gap_2,2,3": true,
+    "degree_4_gap_3,0,4": true,
+    "quartic_corner": true,
+    "quartic_escapes_triple_dual": true,
+    "quartic_escapes_weight_four_dual": true,
+    "degree_five_escapes_new_dual": true
+  },
+  "witness": {
+    "XY": "h/g",
+    "YX": "-h/g",
+    "YZ": "1",
+    "ZY": "-1",
+    "XXY": "h*(2*h**2 + 1)/g**2",
+    "XYZ": "2*h**2/g",
+    "XZY": "-2*h**2/g",
+    "YXX": "-h*(2*h**2 + 1)/g**2",
+    "YZX": "2*h**2/g",
+    "ZYX": "-2*h**2/g",
+    "XYXZ": "-2*h**2/g**2",
+    "ZXYX": "2*h**2/g**2"
+  },
+  "force": {
+    "XYY": "-2*h**2*(2*h**2 - 1)/g**2",
+    "YYX": "2*h**2*(2*h**2 - 1)/g**2",
+    "YYZ": "-2*h*(2*h**2 - 1)/g",
+    "ZYY": "2*h*(2*h**2 - 1)/g",
+    "XXXZ": "2*h/g**2",
+    "XYXY": "-4*h**2/g",
+    "XYYZ": "4*h**3/g**2",
+    "YXYX": "4*h**2/g",
+    "YXYZ": "2*h*(2*h**2 + 1)/g**2",
+    "YYXZ": "4*h**3/g**2",
+    "YZYZ": "-4*h**2/g",
+    "ZXXX": "-2*h/g**2",
+    "ZXYY": "-4*h**3/g**2",
+    "ZYXY": "-2*h*(2*h**2 + 1)/g**2",
+    "ZYYX": "-4*h**3/g**2",
+    "ZYZY": "4*h**2/g",
+    "ZXYYZ": "-4*h**2/g**2",
+    "ZYYXZ": "4*h**2/g**2"
+  },
+  "witness_norm_squared": "2*(g**4 + 8*g**2*h**4 + g**2*h**2 + 4*h**6 + 8*h**4 + h**2)/g**4",
+  "normalized_residual_floor": "g**4/(g**4 + 8*g**2*h**4 + g**2*h**2 + 4*h**6 + 8*h**4 + h**2)",
+  "target_floor_exact": "61465600000000000000/388849448976211340641",
+  "target_floor": 0.15807043101599016,
+  "contact": [
+    {
+      "degree": 3,
+      "gaps": [
+        0,
+        1
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 2
+    },
+    {
+      "degree": 3,
+      "gaps": [
+        0,
+        2
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 28
+    },
+    {
+      "degree": 3,
+      "gaps": [
+        0,
+        3
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 44
+    },
+    {
+      "degree": 3,
+      "gaps": [
+        1,
+        2
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 58
+    },
+    {
+      "degree": 3,
+      "gaps": [
+        0,
+        4
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 44
+    },
+    {
+      "degree": 3,
+      "gaps": [
+        1,
+        3
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 124
+    },
+    {
+      "degree": 3,
+      "gaps": [
+        0,
+        5
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 44
+    },
+    {
+      "degree": 3,
+      "gaps": [
+        1,
+        4
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 138
+    },
+    {
+      "degree": 3,
+      "gaps": [
+        2,
+        3
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 136
+    },
+    {
+      "degree": 3,
+      "gaps": [
+        0,
+        6
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 44
+    },
+    {
+      "degree": 3,
+      "gaps": [
+        1,
+        5
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 138
+    },
+    {
+      "degree": 3,
+      "gaps": [
+        2,
+        4
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 212
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        0,
+        1
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 4
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        0,
+        2
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 36
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        1,
+        1
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 32
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        0,
+        3
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 44
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        1,
+        2
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 96
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        2,
+        1
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 68
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        1,
+        0,
+        2
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 100
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        0,
+        4
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 44
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        1,
+        3
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 156
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        2,
+        2
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 184
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        3,
+        1
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 88
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        1,
+        0,
+        3
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 156
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        1,
+        1,
+        2
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 230
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        0,
+        5
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 44
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        1,
+        4
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 164
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        2,
+        3
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 260
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        3,
+        2
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 232
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        4,
+        1
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 92
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        1,
+        0,
+        4
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 164
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        1,
+        1,
+        3
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 418
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        1,
+        2,
+        2
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 470
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        2,
+        0,
+        3
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 212
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        0,
+        6
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 44
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        1,
+        5
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 164
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        2,
+        4
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 282
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        3,
+        3
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 226
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        4,
+        2
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 254
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        5,
+        1
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 92
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        1,
+        0,
+        5
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 164
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        1,
+        1,
+        4
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 480
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        1,
+        2,
+        3
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 722
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        1,
+        3,
+        2
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 536
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        2,
+        0,
+        4
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 278
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        2,
+        1,
+        3
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 548
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        0,
+        7
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 44
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        1,
+        6
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 164
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        2,
+        5
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 286
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        3,
+        4
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 266
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        4,
+        3
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 266
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        5,
+        2
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 258
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        0,
+        6,
+        1
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 92
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        1,
+        0,
+        6
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 164
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        1,
+        1,
+        5
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 488
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        1,
+        2,
+        4
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 782
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        1,
+        3,
+        3
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 746
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        1,
+        4,
+        2
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 554
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        2,
+        0,
+        5
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 286
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        2,
+        1,
+        4
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 722
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        2,
+        2,
+        3
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 854
+    },
+    {
+      "degree": 4,
+      "gaps": [
+        3,
+        0,
+        4
+      ],
+      "force_overlap": "0",
+      "primitive_terms": 218
+    }
+  ],
+  "quartic_corner": {
+    "XYY": "g**3/4",
+    "YYX": "-g**3/4",
+    "YYZ": "-g**2*h/4",
+    "ZYY": "g**2*h/4"
+  },
+  "weight_four_escape_contact": {
+    "XZ": "-g*h/2",
+    "ZX": "g*h/2",
+    "XIZ": "-2*g*h/3",
+    "XXZ": "-g**2*h/4",
+    "XZZ": "g*(g**2 - 2*h**2)/12",
+    "ZIX": "2*g*h/3",
+    "ZXX": "g**2*h/4",
+    "ZZX": "-g*(g**2 - 2*h**2)/12",
+    "XIIZ": "-g*h/6",
+    "XIXZ": "-5*g**2*h/12",
+    "XIYY": "g**3/12",
+    "XIZX": "g**2*h/6",
+    "XIZZ": "-g*(3*h**2 + 4)/12",
+    "XXIZ": "-g**2*h/4",
+    "XZIX": "-g**2*h/6",
+    "XZIZ": "-5*g*h**2/12",
+    "XZXZ": "-g**2/6",
+    "XZZZ": "-g*h/3",
+    "YYIX": "-g**3/12",
+    "YYIZ": "-g**2*h/12",
+    "ZIIX": "g*h/6",
+    "ZIXX": "g**2*h/4",
+    "ZIXZ": "-g*h**2/6",
+    "ZIYY": "g**2*h/12",
+    "ZIZX": "5*g*h**2/12",
+    "ZXIX": "5*g**2*h/12",
+    "ZXIZ": "g*h**2/6",
+    "ZXZX": "g**2/6",
+    "ZXZZ": "2*g*h/3",
+    "ZZIX": "g*(3*h**2 + 4)/12",
+    "ZZXZ": "-2*g*h/3",
+    "ZZZX": "g*h/3",
+    "XIIXZ": "-g**2*h/6",
+    "XIIYY": "g**3/12",
+    "XIIZZ": "g**3/6",
+    "XIXIZ": "-g**2*h/4",
+    "XIXXX": "-g**4/8",
+    "XIXXZ": "-g**3*h/8",
+    "XIXZX": "-g**3*h/8",
+    "XIXZZ": "-g**2*h**2/8",
+    "XIZIZ": "-g*h**2/4",
+    "XIZXX": "-g**3*h/8",
+    "XIZXZ": "-g**2*(3*h**2 + 4)/24",
+    "XIZZX": "-g**2*h**2/8",
+    "XIZZZ": "-g*h**3/8",
+    "XXXIX": "g**4/8",
+    "XXXIZ": "g**3*h/8",
+    "XXXZZ": "g**3/4",
+    "XXZIX": "g**3*h/8",
+    "XXZIZ": "g**2*h**2/8",
+    "XXZZZ": "g**2*h/4",
+    "XZXIX": "g**3*h/8",
+    "XZXIZ": "g**2*h**2/8",
+    "XZXZZ": "g**2*h/4",
+    "XZZIX": "g**2*h**2/8",
+    "XZZIZ": "g*h**3/8",
+    "XZZZZ": "g*h**2/4",
+    "YYIIX": "-g**3/12",
+    "YYIIZ": "-g**2*h/12",
+    "YYIZZ": "-g**2/6",
+    "ZIIXZ": "-g*h**2/6",
+    "ZIIYY": "g**2*h/12",
+    "ZIIZZ": "g**2*h/6",
+    "ZIXIX": "g**2*h/4",
+    "ZIXXX": "-g**3*h/8",
+    "ZIXXZ": "-g**2*h**2/8",
+    "ZIXZX": "-g**2*h**2/8",
+    "ZIXZZ": "-g*h*(h - 2)*(h + 2)/8",
+    "ZIZIX": "g*h**2/4",
+    "ZIZXX": "-g**2*h**2/8",
+    "ZIZXZ": "-g*h*(3*h**2 + 4)/24",
+    "ZIZZX": "-g*h**3/8",
+    "ZIZZZ": "-h**2*(h - 2)*(h + 2)/8",
+    "ZXIIX": "g**2*h/6",
+    "ZXIIZ": "g*h**2/6",
+    "ZXIZZ": "g*h/3",
+    "ZXXIX": "g**3*h/8",
+    "ZXXIZ": "g**2*h**2/8",
+    "ZXXZZ": "g**2*h/4",
+    "ZXZIX": "g**2*(3*h**2 + 4)/24",
+    "ZXZIZ": "g*h*(3*h**2 + 4)/24",
+    "ZXZZZ": "g*(3*h**2 + 4)/12",
+    "ZZIIX": "-g**3/6",
+    "ZZIIZ": "-g**2*h/6",
+    "ZZIXZ": "-g*h/3",
+    "ZZIYY": "g**2/6",
+    "ZZXIX": "g**2*h**2/8",
+    "ZZXIZ": "g*h*(h - 2)*(h + 2)/8",
+    "ZZXXX": "-g**3/4",
+    "ZZXXZ": "-g**2*h/4",
+    "ZZXZX": "-g**2*h/4",
+    "ZZZIX": "g*h**3/8",
+    "ZZZIZ": "h**2*(h - 2)*(h + 2)/8",
+    "ZZZXX": "-g**2*h/4",
+    "ZZZXZ": "-g*(3*h**2 + 4)/12",
+    "ZZZZX": "-g*h**2/4"
+  },
+  "weight_four_force_overlap_exact": "-10829593168267111/31925637598341000",
+  "degree_five_pencil": [
+    1,
+    2,
+    4,
+    7
+  ],
+  "degree_five_force_overlap_exact": "1122521798142225243/5000000000000",
+  "scope": "Exact symbolic finite dual for the oriented energy-degree-at-most-four ansatz. All-separation extension uses the support/contraction proof in four-energy-current-obstruction.md. No unrestricted Drude lower bound or sharpness claim."
+}

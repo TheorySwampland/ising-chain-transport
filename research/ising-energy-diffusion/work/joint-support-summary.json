@@ -1,0 +1,106 @@
+{
+  "eta": "8/27",
+  "rho": "4/9",
+  "weight": "1",
+  "fixed_target": "Physical full-space J_min at eta8/27,rho4/9,weight1",
+  "span_eight_interval": [
+    2.5519001562154218,
+    4.712320362024975
+  ],
+  "span_ten_interval": [
+    2.908768494619667,
+    4.296103884324224
+  ],
+  "upper_endpoint_improvement": {
+    "exact": "12520600338972992437958363927005913/30081942954634740680048718643200000",
+    "display": 0.41621647770075093
+  },
+  "lower_endpoint_improvement": {
+    "exact": "95424826650593716870332859245363719/267395048485642139378210832384000000",
+    "display": 0.3568683384042453
+  },
+  "width_reduction": {
+    "exact": "1860471466973182846869664847368746511/2406555436370779254403897491456000000",
+    "display": 0.7730848161049962
+  },
+  "width_reduction_fraction": {
+    "exact": "1860471466973182846869664847368746511/5199170991136255561265464553760485860",
+    "display": 0.35784002298539236
+  },
+  "gap_and_cost_decomposition": {
+    "span_eight": {
+      "coupled_first_equation": {
+        "exact": "1753695526081364900782161204102241/835609526517631685556908851200000",
+        "display": 2.098702169408981
+      },
+      "selected_descendant": {
+        "exact": "7426393801096232350642014297301589/120327771818538962720194874572800000",
+        "display": 0.06171803640057136
+      },
+      "coupled_first_equation_fraction": {
+        "exact": "252532155755716545712631213390722704/259958549556812778063273227688024293",
+        "display": 0.9714323925342827
+      },
+      "initial_primal": {
+        "exact": "17229655457723143460882179639420109/3713820117856140824697372672000000",
+        "display": 4.639334946483413
+      },
+      "weighted_descendant_primal": {
+        "exact": "1372214441775965609364605742690881/18801214346646712925030449152000000",
+        "display": 0.07298541554156084
+      }
+    },
+    "span_ten": {
+      "coupled_first_equation": {
+        "exact": "14830790099046994860191303584592173/11141460353568422474092118016000000",
+        "display": 1.3311352038601423
+      },
+      "selected_descendant": {
+        "exact": "45082954256307274864826044039943327/802185145456926418134632497152000000",
+        "display": 0.05620018584441367
+      },
+      "coupled_first_equation_fraction": {
+        "exact": "1067816887131383629933773858090636456/1112899841387690904798599902130579783",
+        "display": 0.9594905555920534
+      },
+      "initial_primal": {
+        "exact": "15607316835996262381934816821888907/3713820117856140824697372672000000",
+        "display": 4.2024967124702375
+      },
+      "weighted_descendant_primal": {
+        "exact": "1173285668273453865207768368042597/12534142897764475283353632768000000",
+        "display": 0.09360717185398572
+      }
+    }
+  },
+  "first_equation_fraction_of_gap_reduction": {
+    "exact": "1847192453720180024451302693542544712/1860471466973182846869664847368746511",
+    "display": 0.9928625547401667
+  },
+  "selected_new_high_weight_ablation": {
+    "initial_exact": "175965603961497635096394162153487729/33424381060705267422276354048000000",
+    "weighted_descendant_exact": "4734043559647873009978295264050831/37602428693293425850060898304000000",
+    "joint_exact": "1621562784130661699947373821493796209/300819429546347406800487186432000000",
+    "joint_cost_increase_exact": "164605632188200777122833609043886207/150409714773173703400243593216000000",
+    "scope": "Delete new-span>=9, weight>=5 coefficients of selected a,b, holding every other coefficient fixed; no restricted reoptimization or optimal-rank conclusion."
+  },
+  "result": "research/ising-energy-diffusion/work/joint-support-span-ten-curve.json",
+  "result_sha256": "7b2ec9720fe3e784ca1c9c03b0fd45252d3f8d023ab96f8174baf187a526c480",
+  "exact_archive": "research/ising-energy-diffusion/work/joint-support-span-ten-curve-trial.json.gz",
+  "exact_archive_sha256": "f1ce4dc9a70f426b274089ff54090f3a97978ec49246778708b8f18d4e2bd605",
+  "verification": {
+    "archive": "research/ising-energy-diffusion/work/joint-support-span-ten-curve-trial.json.gz",
+    "exact": true,
+    "decoded_trial_count": 4,
+    "verified_case": [
+      {
+        "case": "joint",
+        "joint_lower": 2.908768494619667,
+        "joint_upper": 4.296103884324224,
+        "full_residual_span": 11
+      }
+    ],
+    "elapsed_seconds": 16.911284999921918
+  },
+  "scope": "Tighter global enclosure from selected complete-support trials, not global optimality. The descendant source Ca changes between supports; coefficient ablation holds all remaining selected coefficients fixed."
+}

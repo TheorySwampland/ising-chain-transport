@@ -202,3 +202,5 @@ uv run research/ising-energy-diffusion/work/joint_descendant_certificate.py \
 ## Remaining issue
 
 The balanced flexible objective is now an implemented, exactly certified numerical target. Joint source selection gives a small but definite improvement, and the unit certificates also quantify a positive intrinsic extra cost and a canonical descendant bound. The finite curve sample does not prove that $\mathcal J_1(s^{3/2},s)$ stays uniformly bounded as $s\downarrow0$. Even that bound would give the conditional $7/4$ transfer scale, not diffusion. No support beyond eight or further frequency case was added in this batch.
+
+The subsequent [support-ten continuation](joint-support-continuation.md) improves the same curve-point enclosure to $[2.908768494619667,4.296103884324224]$ without adding a frequency. It retains all four exact trials and exterior span eleven; the coupled first-equation block still accounts for most of the certificate gap. Its changed first trial does not replace the span-eight source used in the separate fixed-remainder archives.
