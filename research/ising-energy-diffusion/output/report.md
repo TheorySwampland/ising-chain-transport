@@ -1,6 +1,6 @@
 # Ising energy diffusion exploration
 
-Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The short descendant reduces to two uncontrolled coefficients, with an explicit source-specific spectral criterion and a finite-ring bridge that preserves the limiting scales. Its isolated finite-rank vertex also has an exact diffusive-scale response formula, exposing a possible invariant contribution missed by the weaker transfer curve. Numerically, the improved support-ten first trial has a provably larger remaining response after the same known-channel removal, despite its lower total joint cost. The main unresolved issue remains selected inverse propagation with all physical momentum vertices retained.
+Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The two-source resolvent update now retains the full physical bath and gives explicit sufficient dressed estimates for diffusive-scale stability. A single-point paired certificate bounds that local vertex's memory effect below 1% while leaving its sign unresolved, and certifies a nonzero dressed current–source overlap. A comparison family shows that initial source regularity and a positive zero-momentum Green–Kubo value do not supply the missing dressed estimates. The main unresolved issue remains selected propagation with all physical momentum vertices retained.
 
 ## Target
 
@@ -625,6 +625,16 @@ $$
 
 Choosing $n=O(\eta^{-1}\log(1/\eta))$ with the explicit constant in the note preserves the sufficient coefficient test. This is an analytic bridge, not a feasible asymptotic diagonalization proposal. Reflection combined with complex conjugation removes selected finite-ring diagonals but does not bound near-zero off-diagonal sums or degenerate blocks. No positive spectral exponent follows from that symmetry.
 
+The [energy-polarization identity](../work/two-input-polarization.md) provides an actual spatial target for those coefficients. With $u_i=p_i/\sqrt2$, let $E_i(x,t)=\tau(u_i\alpha_t(e_x))$ and $\mathcal P_i(t)=\sum_x(x-1/2)E_i(x,t)$. Exact continuity and reflection give
+
+$$
+c_\eta=-\eta\int_0^\infty e^{-\eta t}\mathcal P(t)\,dt,
+\qquad
+\mathcal P(t)=2\sum_{n\ge1}\mathcal A(n,t)-\mathcal A(1,t),
+$$
+
+where $\mathcal A_i(n,t)=\tau(u_i\int_0^t\alpha_s(j_n)\,ds)$ is the signed energy-transfer amplitude across a cut. Uniform $n^{-1}$ decay of this amplitude gives logarithmic coefficients; summable decay gives bounded coefficients, and decay faster than $n^{-5/6}$ suffices for the local transfer-curve test. The note retains both the finite-box seam and omitted current tail. Conservation fixes the total cross response but does not prove these spatial bounds. A periodic boost identity also retains an order-one seam after volume normalization.
+
 The [isolated local vertex formula](../work/two-source-vertex-resolvent.md) distinguishes this transfer-curve control from diffusive memory. In the actual zero-momentum bath, switch on only $sC_b$ with $C_b=g(UV^\dagger+VU^\dagger)$. Write $P_\eta=U^\dagger(\eta-iL_0)^{-1}U$, $Q_\eta=V^\dagger(\eta-iL_0)^{-1}V$ on the energy-orthogonal space. Both matrices are positive by parity. The exact response increment is
 
 $$
@@ -635,6 +645,60 @@ Q_\eta^{1/2}c_\eta\ge0.
 $$
 
 The stronger diagonal condition $\eta m_{gVc_\eta}(\eta)\to0$ therefore preserves the joint current-memory limit for this isolated deformation. Bounded coefficients and zero output invariant weight suffice. Conversely, conditional nonzero output invariant weight has an explicit $z$-dependent contribution on $\eta=s^2z$, even when the same source has vanishing cost on $\rho=\eta^{2/3}$. The physical family also includes the complementary vertex, cosine term, and moving energy projection; their dressed finite matrix elements are not controlled by this unperturbed formula. It is not a full-chain diffusion theorem.
+
+The [physical update](../work/physical-two-source-resolvent.md) now includes those terms exactly. Define the baseline bath by removing only $sC_b$ from $Q_k[L_0+sC+tF_\Sigma]Q_k$, with $t=\cos(k/2)-1$ and the actual moving $Q_k$. Let $R_*$ be its resolvent, $m_*=\langle j,R_*j\rangle$, and
+
+$$
+\begin{pmatrix}U^\dagger R_*U&U^\dagger R_*V\\
+V^\dagger R_*U&V^\dagger R_*V\end{pmatrix}
+=\begin{pmatrix}P&iT\\iT^{\mathsf T}&Q\end{pmatrix},
+\qquad U^\dagger R_*j=a,\quad V^\dagger R_*j=i\beta.
+$$
+
+Here $P,Q$ are positive real matrices and $T,a,\beta$ are real. The last two quantities that vanished by zero-momentum reflection, $T$ and $\beta$, are retained. Put $\lambda=sg$, $A=I+\lambda T$, $H=A^{\mathsf T}P^{-1}A+\lambda^2Q$, and
+
+$$
+E_0=\min_u\left[\|P^{-1/2}(a-Au)\|^2+\lambda^2\|Q^{1/2}u\|^2\right],
+\qquad
+B_{\rm eff}=\lambda^2\beta^{\mathsf T}H^{-1}\beta,
+\quad B=\beta^{\mathsf T}Q^{-1}\beta\le m_*.
+$$
+
+The exact four-dimensional update has a positive two-dimensional Schur representation and yields
+
+$$
+\boxed{|\mathcal M-\mathcal M_*|
+\le\frac{E_0+B_{\rm eff}+2\sqrt{BE_0}}{\|E_k\|^2}.}
+$$
+
+Bounded baseline current response together with $E_0,B_{\rm eff}\to0$, uniformly on $\eta=s^2z$ for compact positive $z$, therefore transfers a baseline memory limit to the full physical memory. No inverse of $A$ is required for this statement. The baseline limit and these selected vanishing estimates are unproved. Unlike the isolated update, the physical correction can have either sign.
+
+The [chiral stationary certificate](../work/chiral-response-certificate.md) makes the dressed matrices computable with rigorous finite-trial errors. For sources $F$ of fixed $Y$ parity, $D=\eta-\delta$, trial columns $X$, and full residuals $\mathcal E=F-DX$, the signed Hermitian response matrix has exact error $\mathcal E^\dagger S D^{-1}\mathcal E$, bounded in Loewner order by $\pm\mathcal E^\dagger\mathcal E/\eta$. A paired resolvent identity then bounds the memory difference from current–local form factors, instead of subtracting two broad scalar enclosures. The full residual Grams retain correlations between the four local sources.
+
+The [single actual-chain calculation](../work/dressed-local-vertex-computation.md) uses $\tan(k/2)=1/2$, $\eta=4/5$, and common support eight with all span-nine residuals:
+
+| Physical symmetric-density bath | Certified memory |
+| --- | --- |
+| Full bath | $[0.5516760553121832,0.5801318342961605]$ |
+| Only $C_b$ removed | $[0.5510066520468999,0.5796350746621101]$ |
+
+The stronger paired enclosure is
+
+$$
+\boxed{\mathcal M-\mathcal M_*
+\in[-0.0039163728856792,0.0050751652896876].}
+$$
+
+Its magnitude is below 1% of the certified full memory at this point, but the sign remains unresolved; the positive stationary center is not a certified positive effect. The dressed current–$q_1$ form factor is certified nonzero in both baths. These physical memories use the moving-density norm $16112481/5000000$ and are distinct from the earlier finite-momentum fixed-$q$ memory. Gaussian-rational gauge coordinates preserve the entire cosine vertex and one-site correction. All sources, trials, form matrices, and residual Grams passed exact archive readback; the run took 43 seconds and less than 1 GB. No second momentum or support increase was used.
+
+The [dressed-resonance comparison](../work/dressed-source-symmetry-counterexample.md) explains why the extra estimates cannot be inferred from the earlier input conditions. Its finite core has a gapped atomless input $U$, identically zero initial selected coefficient, and an isolated contact with zero current effect. The complementary vertex nevertheless rotates both current and input into bath zero modes, which the contact couples at order $s^2$. It preserves the balanced symmetries, exact sine/cosine form, moving density norm, current norm, and density continuity. Adding a Gaussian current sector makes the initial response tend to $D_0>0$, yet the two joint bath responses are
+
+$$
+D_0+\frac{C_f}{z},\qquad
+D_0+\frac{C_fz}{z^2+\Omega^2}.
+$$
+
+Here $E_0=0$ while $B_{\rm eff}$ has a nonzero limit, so the sharper selected condition also fails. The normalized density limit differs from every single heat-kernel resolvent. This is a comparison family, not the Ising generator. Its output atom is deliberately retained and is not asserted for the chain. It shows that positive initial Green–Kubo response, input Hölder regularity, exact symmetry, and continuity do not by themselves establish the dressed source estimate. The finite core passed 25 symbolic checks; the Gaussian extension is analytic.
 
 ## Weight interface and propagation
 
@@ -779,6 +843,6 @@ No sharpness is claimed. The general contact-reduction lemma is useful beyond th
 
 A sufficient route is to prove an integrable bound on the projected current correlation uniform for small $k$, together with a strictly positive integral at $k=0$. Another is to prove a finite positive projected-current spectral density near zero, uniformly as $k\to0$. Neither condition is currently established for this Hamiltonian in the work or the inspected sources.
 
-The constructive diffusion target still requires a common finite positive limiting primal value. Its unrestricted defect construction has impractical support and generic rank cost. The narrower current-corrector target requires uniform joint cost on $\rho=\eta^{2/3}$; the improved joint certificate and the now-disjoint fixed remainder-response intervals do not establish it. Two short coefficients are isolated, but their spectral criterion is unproved and most remaining static norm is at larger span. Incoming and combined endpoint forces are controlled before propagation, with their physical returns retained. The isolated two-source formula identifies a stronger diagonal condition and the dressed form factors needed at the diffusive scale. Fixed-weight and finite-degree exclusions constrain proposed constructions but do not decide unrestricted transport. Selected inverse propagation, the invariant sector, and the propagated Ward remainder remain the main gaps. Even bounded joint cost would stop at the conditional $7/4$ scale.
+The constructive diffusion target still requires a common finite positive limiting primal value. Its unrestricted defect construction has impractical support and generic rank cost. The narrower current-corrector target requires uniform joint cost on $\rho=\eta^{2/3}$; neither the joint certificates nor the finite physical contact comparison establishes it. Two short coefficients have explicit spectral and spatial criteria, both unproved. The full physical two-source update now identifies selected dressed conditions that would transfer a baseline joint limit, but neither that limit nor the vanishing Schur quantities is known. The resonance comparison shows why zero-momentum source regularity and positive Green–Kubo response cannot fill this gap. Most remaining source norm also lies beyond the short local block. Selected inverse propagation, the invariant sector, and the propagated Ward remainder remain unresolved; even bounded joint cost would stop at the conditional $7/4$ scale.
 
 The partial derivations are recorded with their arguments and computational checks; the target proposition is not being claimed solved. No independent full proof review has been performed.
