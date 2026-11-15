@@ -1,0 +1,32 @@
+\section{Two-site Lindblad Operators}
+\label{sec:appendixA}
+
+In order to induce a NESS at finite temperature, we use the so-called two-site Lindblad operators~\cite{prosen2009matrix,vznidarivc2011transport,mendoza2015,mendoza2019asymmetry}, which act on two boundary spins at each end. We want to construct a super-operator $\mathcal{L}_B$ from a set of Lindblad operators $\{L_k\}$ such that it drives the two sites to a Gibbs state at some temperature $T$, i.e. $\mathcal{L}_B(\rho_B)=0$ where 
+
+\begin{equation}
+    \rho_B = \frac{e^{-h/T}}{\Tr\big(e^{-h/T}\big)}
+\end{equation}
+and $h$ is the Hamiltonian for the two spins ($h=H_{1, 2}$ for the left bath and $h=H_{L-1, L}$ for the right bath). Therefore we require that $\rho_B$ is a unique eigenvector of $\mathcal{L}_B$ with eigenvalue $0$. In addition, we will impose that all the other eigenvalues are equal to $-1$, which leads to the fastest convergence to $\rho_B$~\cite{prosen2009matrix}. Our construction is equivalent to the one described in Refs.~\cite{prosen2009matrix,mendoza2015}, but is formulated in a slightly different way.  
+
+First, we diagonalize the density matrix $\rho_B = V^\dagger d V$, where $d=\text{diag}(d_0, d_1, d_2, d_3)$ and $V$ is unitary. Then it is easy to directly check that the following set of $16$ operators satisfy the requirements above:
+
+\begin{equation}
+    \tilde{L}_{ij} = \sqrt{\Gamma d_m} r_i\otimes r_j, \quad m = (j \bmod 2) + 2(i \bmod 2),
+\end{equation}
+where $i, j = 0, 1, 2, 3$, $r_{0, 1} = \frac{1}{2}(\sigma^x\pm i\sigma^y)$ and $r_{2, 3} = \frac{1}{2}(\sigma^0\pm \sigma^z)$. Here $\Gamma$ quantifies the overall strength of the bath coupling and we choose $\Gamma = 1$. Notice that there is a minor difference in the index labeling compared to Ref.~\cite{prosen2009matrix}.
+
+Now that we have 
+
+\begin{equation}
+    \tilde{\mathcal{L}}_B(d) = \sum_{i, j=0}^3 \big(\tilde{L}_{ij}d \tilde{L}_{ij}^\dagger - \frac{1}{2}\tilde{L}_{ij}^\dagger \tilde{L}_{ij}d - \frac{1}{2}d\tilde{L}_{ij}^\dagger \tilde{L}_{ij}\big) = 0,
+\end{equation}
+we can multiply it by $V^\dagger$ and $V$ on the left and right sides, and use the identity $VV^\dagger = \mathbb{1}$ to deduce that
+
+\begin{equation}
+\begin{split}
+    \sum_{i, j=0}^3 &\left(V^\dagger\tilde{L}_{ij}d \tilde{L}_{ij}^\dagger V - \frac{1}{2}V^\dagger\tilde{L}_{ij}^\dagger \tilde{L}_{ij}dV - \frac{1}{2}V^\dagger d\tilde{L}_{ij}^\dagger \tilde{L}_{ij}V\right)\\
+    &= \sum_{i, j=0}^3 \left(L_{ij}\rho_B L_{ij}^\dagger - \frac{1}{2}L_{ij}^\dagger L_{ij}\rho_b - \frac{1}{2}\rho_BL_{ij}^\dagger L_{ij}\right) \\
+    &= \mathcal{L}_B(\rho_B) = 0,
+\end{split}
+\end{equation}
+with $L_{ij} = V^\dagger \tilde{L}_{ij}V$. Hence we can use these new Lindblad operators $L_{ij}$ to construct $\mathcal{L}_B$. Moreover, since $V$ is unitary, the eigenvalues of $\mathcal{L}_B$ will be the same as those of $\tilde{\mathcal{L}}_B$, as desired.  

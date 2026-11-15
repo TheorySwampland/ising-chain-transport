@@ -1,0 +1,43 @@
+\section{Models}
+\label{sec:models}
+
+We study the transport properties of two different one-dimensional spin-1/2 lattice models. For future convenience, we decompose the Hamiltonians in terms of bond operators $H=\sum_{i=1}^{L-1} H_{i, i+1}$ acting on sites $(i, i+1)$. First, we consider the Ising model in the presence of both transverse and longitudinal magnetic fields
+
+\begin{equation}
+    H_1 = \sum_{i=1}^{L-1} \Big(J_z \sigma_i^z\sigma_{i+1}^z + \frac{h_x}{2}(\sigma_i^x+\sigma_{i+1}^x)+\frac{h_z}{2}(\sigma_i^z+\sigma_{i+1}^z)\Big),
+    \label{eq:model_1}
+\end{equation}
+where $\sigma_i^{x, z}$ are Pauli matrices at site $i$ and $L$ is the total length of the chain. This model is also known as the tilted-field Ising model. We choose the Hamiltonian parameters to be $(J_z, h_x, h_z) = (-2, 3.375, 2)$, for which transport at high temperatures has been previously studied using open-system dynamics~\cite{prosen2009matrix}. 
+
+Our second model is an XZ spin chain in a transverse magnetic field
+
+\begin{equation}
+    H_2 = \sum_{i=1}^{L-1} \Big(J_x \sigma_i^x\sigma_{i+1}^x + J_z \sigma_i^z\sigma_{i+1}^z + \frac{h_x}{2}(\sigma_i^x+\sigma_{i+1}^x)\Big),
+    \label{eq:model_2}
+\end{equation}
+which is just a transverse-field Ising model with an additional $\sigma_i^x\sigma_{i+1}^x$ coupling. Following Ref.~\cite{ye2019emergent}, we set $(J_x, J_z, h_x) = (1, 0.75, 0.21)$.  
+
+We are interested in the transport of conserved quantities and both of these Hamiltonians have the energy as their only conserved quantity, since there is no $U(1)$ symmetry. The formulas for the associated local energy current $j_i$ can be derived from combining the continuity equation equation at site $i$ with Heisenberg's equation of motion~\cite{zotos1997transport} 
+
+\begin{equation}
+    j_i = i[H_{i-1, i}, H_{i, i+1}].
+    \label{eq:current}
+\end{equation}
+In the long-time limit, when the system reaches its NESS, the current becomes uniform throughout the chain $j\equiv\langle j_i\rangle$. For the specific models defined above, the energy currents take on the form 
+
+\begin{equation}
+    j_1 = - h_xJ_z\langle(\sigma_{i-1}^z\sigma_i^y - \sigma_i^y\sigma_{i+1}^z)\rangle,
+    \label{eq:current_1}
+\end{equation}
+\begin{equation}
+\begin{split}
+    j_2 &= 2J_xJ_z\langle(\sigma_{i-1}^x\sigma_i^y\sigma_{i+1}^z - \sigma_{i-1}^z\sigma_i^y\sigma_{i+1}^x)\rangle \\
+    &- h_xJ_z\langle(\sigma_{i-1}^z\sigma_i^y - \sigma_i^y\sigma_{i+1}^z)\rangle,
+    \label{eq:current_2}
+\end{split}
+\end{equation}
+where the subscripts now refer to the two models, instead of a particular site. 
+
+For the selected regime of parameters, both models are known to be non-integrable, quantum chaotic, and exhibit diffusive energy transport~\cite{prosen2009matrix,ye2019emergent}. Such systems obey Fourier's law, which states that the current is proportional to the gradient of the energy density $j=-D\nabla E = -D\Delta E/L$, where the proportionality factor is the diffusion constant and $\Delta E$ denotes the energy difference between the two ends of the chain. More generally, if transport is not diffusive, the current will scale with system size as $j\sim 1/L^\gamma$. Depending on the exponent $\gamma$, one can have (i) ballistic transport ($\gamma = 0$), (ii) superdiffusive transport ($0<\gamma<1$), (iii) diffusive transport ($\gamma = 1$), or (iv) subdiffusive transport ($\gamma > 1$)~\cite{bertini2020finite}. We will explicitly verify in our numerical simulations that the transport is indeed diffusive at all temperatures (see \secref{sec:thermal_results}). 
+
+As we will show in \secref{sec:temp_dep_results}, the scaling of the diffusion constant at low temperatures depends on the energy gap $\Delta$, which sets the effective energy scale for low-lying excitations in the system. Using exact diagonalization for small system sizes and DMRG for larger chains (up to $L=200$)~\cite{white1992,jesenko2011finite}, we found that both systems have finite energy gaps, equal to $\Delta_1 = 8.87$ and $\Delta_2 = 0.51$ respectively. We deliberately choose the parameters of the models to yield energy gaps at different scales, while maintaining the microscopic interaction energy $J_z$ on the same order for both models. This allows us to study the interplay between different energy scales and the effectiveness of our driving scheme at low temperatures.

@@ -1,0 +1,56 @@
+\usepackage[utf8]{inputenc}
+% \usepackage{babel}
+\usepackage{fullpage}
+% \usepackage[numbers]{natbib}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{enumitem}
+% \usepackage{nicematrix} % block matrices
+\usepackage{amssymb}
+\usepackage{wasysym}
+\usepackage{oplotsymbl}
+\usepackage{bm} % bold italic vectors
+\usepackage{dsfont} % identity operator
+\usepackage{mathrsfs} % mathscr font
+\usepackage{physics}
+\usepackage{mathtools}
+\usepackage{quantikz}
+\usepackage{braket}
+
+%\usepackage[usenames,dvipsnames]
+\usepackage[dvipsnames]
+{xcolor}
+% \usepackage{framed}
+\definecolor{darkblue}{rgb}{0,0,.65}
+\definecolor{darkgreen}{rgb}{0.28,0.41,0.19}
+\definecolor{nicegreen}{rgb}{0.28,0.85,0.19}
+
+\usepackage[colorlinks=true,linkcolor=blue,allcolors=blue]{hyperref}
+\usepackage[capitalize,nameinlink]{cleveref}
+
+% \let\doi\relax
+% \usepackage{doi}
+
+\usepackage{comment}
+\def\figureautorefname{Fig.}
+\def\equationautorefname~#1\null{Eq. (#1)\null}
+\def\sectionautorefname{Sec.}
+\newcommand{\appref}[1]{\hyperref[#1]{App.~\ref*{#1}}}
+
+
+% math stuff
+% bold vectors
+\renewcommand\vec{\bm}
+% phantom dagger
+\newcommand{\pd}{\phantom\dagger}
+% must be equal
+\newcommand{\mbeq}{\overset{!}{=}}
+
+
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\I}{\mathrm{i}}
+\newcommand{\rd}{\mathrm{d}}
+\newcommand{\cL}{\mathcal{L}}
+
+\newcommand{\dmgh}[1]{\textcolor{red}{ #1}}

@@ -1,0 +1,67 @@
+\section{Methods}
+\label{sec:methods}
+
+In this section, we describe the non-equilibrium setup used to study energy transport, the tensor network techniques used to find the non-equilibrium steady state, and the procedure for determining the local temperature of the system out of equilibrium.
+
+\subsection{Setup}
+\label{sec:setup}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=\columnwidth]{plots/Fig1.pdf}
+\caption{Schematic diagram of our non-equilibrium setup. The spin chain is connected at both ends to thermal baths at temperatures $T_L$ and $T_R$. Each bath acts on two boundary spins via Lindblad operators $L_{k}$. In NESS, a homogeneous current $j$ flows through the bulk.}
+\label{fig:config}
+\end{center}
+\end{figure}
+
+Our non-equilibrium configuration is shown in \figref{fig:config}. The setup consists of a one-dimensional spin chain coupled to two baths at its ends. The bath dynamics is chosen such that, when decoupled from the rest of the chain, the left and right leads are maintained at temperatures $T_{L, R} = T_b \pm \delta T$, where $T_b$ is the average bath temperature and $\delta T$ is a small temperature imbalance meant to drive the system out of equilibrium. Once the coupling to the chain is turned on, the baths are still continuously driven towards their decoupled thermal state, but the coupling with the system causes the steady state of the bath to differ from its target thermal state. Nevertheless, the baths impose an energy gradient in the spin chain and we are able to accurately measure the true effective temperature. In practice, in order to obtain well-differentiated energy profiles even at low temperatures, we set $\delta T = 0.2T_b$. The resulting NESS carries an energy current $j$, which is uniform in the bulk of the chain. 
+
+The evolution of the system coupled to an environment can be modeled using Markovian dissipative dynamics. The time evolution of the density matrix of the system is governed by Lindblad's equation~\cite{lindblad1976generators,gorini1976}
+
+\begin{equation}
+    \frac{d\rho}{dt} = \mathcal{L}(\rho) \equiv -i[H, \rho] + \sum_k\Big(L_k\rho L_k^\dagger - \frac{1}{2}\{L_k^\dagger L_k, \rho\}\Big), 
+    \label{eq:lindblad}
+\end{equation}
+where $H$ is the full system Hamiltonian describing the coherent bulk dynamics and $L_k$ are Lindblad operators describing the coupling to the baths. The operator $\mathcal{L}$ is called the Liouvillean super-operator acting on the space of density matrices. We set $\hbar=1$ throughout this paper. 
+
+In our case, we have two sets of dissipators $L_k$ corresponding to the left and right baths. Each Lindblad operator acts either on the two rightmost or leftmost sites of the chain. Note that unlike in the case of spin transport, a two-site bath is required here in order to have an efficient coupling to the energy density and induce a finite-temperature thermal state at the boundaries~\cite{prosen2009matrix,mendoza2015}. The transport properties in the bulk should not depend on the specific implementation of the baths, as long as the dynamics is sufficiently ergodic. A detailed description of the Lindblad operators is provided in \appref{sec:appendixA}. 
+
+\subsection{Tensor Network Approach}
+\label{sec:TN}
+
+The combination of coherent and dissipative dynamics leads to a non-trivial NESS $\rho_\infty$, which is the fixed point of the Lindblad equation $d\rho_\infty / dt = 0$.  Formally, the solution to the Lindblad equation is given by $\rho(t) = e^{\mathcal{L}t}\rho(0)$ and the NESS corresponds to the infinite time limit $\rho_\infty = \lim\limits_{t\rightarrow\infty}\rho(t)$ when all the observables have reached their stationary values. However, since the size of the operator space grows exponentially as $4^L$ for a spin-1/2 chain, it becomes very challenging to find steady state solutions for large $L$. While there exist exact solutions for the NESS of non-interacting systems~\cite{Prosen2008,zanoci2016entanglement} and certain strongly-driven interacting systems~\cite{clark2010exact,karevski2013exact,prosen2011exact,prosen2014exact,popkov2020exact}, one usually has to resort to approximate tensor network methods when dealing with generic interacting systems and arbitrary driving~\cite{vidal2004efficient,verstraete2004matrix,zwolak2004,cui2015variational,mascarenhas2015matrix}. We will use a tensor network representation of the density matrix and perform an approximate time evolution under the Liouvillean super-operator using the Time Evolving Block Decimation (TEBD) algorithm~\cite{vidal2003efficient,vidal2004efficient,schollwock2011density}. 
+
+First, we map the MPO representation of the density matrix onto an equivalent MPS form with a local Hilbert space dimension of $4$. To achieve this, we vectorize the density operator $\rho$ by reshaping it into a column vector $\ket{\rho}$ ~\cite{verstraete2004matrix,zwolak2004,mascarenhas2015matrix}. Next, we express the Liouvillean in this new vectorized form, using the fact that $\ket{X\rho Y}=Y^T\otimes X\ket{\rho}$ for arbitrary matrices $X$ and $Y$~\cite{mascarenhas2015matrix}, and obtain
+
+\begin{equation}
+\begin{split}
+    \mathcal{L} = &-i(\mathbb{1}\otimes H - H^T\otimes\mathbb{1}) \\
+    &+ \sum_k\Big(L_k^*\otimes L_k - \frac{1}{2}(\mathbb{1}\otimes L_k^\dagger L_k + L_k^TL_k^*\otimes\mathbb{1})\Big).
+\end{split}
+\end{equation}
+The time-evolution operator $e^{\mathcal{L}t}$ can now be Trotterized and applied to $\ket{\rho}$ using the standard TEBD approach~\cite{verstraete2004matrix,zwolak2004}. We use a second-order Suzuki-Trotter decomposition with a time step of $\delta t=0.05$~\cite{suzuki1990fractal}, which is small enough so as to not dominate over the truncation error. The NESS $\rho_\infty$ is approximated by evolving an initial state for a sufficiently long time $t=1000$. More details on our numerical implementations are available in \appref{sec:appendixB}. 
+
+In our numerical approach, there are implicit assumptions that the NESS solution is unique (independent of the initial state $\rho(0)$) and only depends on the thermodynamic parameters of the baths (in this case, the temperatures $T_{L, R}$). These assumptions are justified for non-integrable chaotic systems possessing good thermalization properties~\cite{prosen2009matrix,bertini2020finite}. The convergence time to this NESS solution is given by the inverse gap of the Liouvillean super-operator $\mathcal{L}$~\cite{Prosen2008,prosen2009matrix}. At low temperatures, the convergence can be very slow and we were not able to reach a solution within reasonable time for bath temperatures below $T_b=1$. This sets the limit of our minimum accessible temperature, as we will see in \secref{sec:thermal_results}.
+
+
+\subsection{Local Temperature}
+\label{sec:thermal}
+
+After finding the NESS of a boundary-driven quantum system, one can ask whether this state can be described by local thermal equilibrium. If this is indeed the case, then a local temperature $T$, which may differ considerably from the bath temperature $T_b$, can be assigned. Determining an effective temperature for the system is crucial in obtaining the correct functional dependence of the transport coefficients. 
+
+The locality of temperature is a challenging issue even in equilibrium quantum systems~\cite{hartmann2004,hartmann2005,hartmann2006minimal,garcia2009,ferraro2012intensive,kliesch2014locality}. The problem is that a subsystem of a thermal state is generally not in a state with a locally well-defined temperature. The interactions between the subsystem and its environment create correlations that can lead to significant deviations from a thermal state. A local temperature can be assigned unambiguously only if these correlations decay exponentially with distance~\cite{kliesch2014locality}.
+
+For closed quantum systems in non-equilibrium, it has been shown that local density matrices relax to a thermal state only if the Hamiltonian is non-integrable~\cite{rigol2007,rigol2008thermalization,rigol2009,gogolin2011,steinigeweg2013,gogolin2016equilibration}. It is believed that this is achieved by means of eigenstate thermalization~\cite{deutsch1991,srednicki1994}, although other mechanisms have also been proposed~\cite{rigol2012,sirker2014,steinigeweg2014}. The thermalization properties of open driven systems have been less studied.
+
+In this paper, we propose a method for inferring the local temperature based on the assumption that the system is in local thermal equilibrium in the steady state. This procedure can be understood as a gradient expansion in the spirit of hydrodynamics. Let $\tilde{\rho}_A$ denote the NESS reduced density matrix of a small set of sites $A$ and let $\rho_A(T)$ denote the local density matrix of the same set of sites in a uniform thermal state. Then we assign the local temperature of $A$ to be the temperature $T_A$ which minimizes the trace distance between the two density matrices
+
+\begin{equation}
+   D(\tilde{\rho}_A, \rho_A(T)) = \frac{1}{2}\Tr\left(\sqrt{\left(\tilde{\rho}_A-\rho_A(T)\right)^2} \right).
+   \label{eq:trace_dist}
+\end{equation}
+The trace distance between the two states is a useful metric because it places an upper bound on the difference between the corresponding expectation values of any local observable~\cite{mendoza2015}. However, we still have to compare these expectation values in the two states to conclude that $\tilde{\rho}_A$ is actually well approximated by $\rho_A(T_A)$. This procedure is guaranteed to give the correct temperature when all gradients vanish, i.e. to zeroth order in the gradient expansion. Note that the precise assignment can depend on the size of $A$ and the size of the total system used to define the global thermal state. Beyond the zeroth order gradient expansion, the concept of local temperature becomes ambiguous and a consistent scheme for incorporating higher order corrections has to be specified. Therefore, we restrict ourselves here to the zeroth order expansion.
+
+In practice, we choose the region $A$ to be comprised of pairs of consecutive sites $(i, i+1)$ in the chain, which is consistent with our definition of local energy. To produce an exact thermal state, we take a smaller version of our system (i.e. same Hamiltonian, without coupling to baths) with only $L=10$ sites and compute its equilibrium thermal state via matrix exponentiation for a range of temperatures $T$. Using these global thermal states, we evaluate the reduced density matrix on the two middle sites $\rho_2(T)$. The computational complexity limits us to rather small systems. However, we verified that the finite size effects decrease rapidly with $L$ and become negligible around $L\sim10$, as long as we compute our reduced density matrix $\rho_2(T)$ away from the boundaries. In our numerical implementation, we choose a set of temperatures in the range $1\leq T\leq 100$ in increments of $0.01$. This allows for a great resolution when determining the local temperature $T_{i, i+1}$ using \eqref{eq:trace_dist}. Our optimization procedure is a simple grid search over the aforementioned temperature range.
+
+Notice that we do not rely on a particular ansatz for the local density matrix $\rho_2(T)$, which is not a thermal state, but rather the state of a sub-system of a thermal state. This is in contrast with the approach introduced in Ref.~\cite{mendoza2015}, where the authors extended the concept of local thermal states to driven open-system
+non-equilibrium setups. They showed that local thermalization arises in non-integrable thermally-driven systems, which is exactly the case for our models, thus further justifying our assumption of local thermal equilibrium in NESS. Their approach can be used in conjunction with our method to reveal additional information about the structure of the local state $\rho_2(T)$, as explained in \appref{sec:appendixC}. In \secref{sec:thermal_results} we will show that the two methods agree very well, both in terms of the local temperature and the expectation values of local observables. 
