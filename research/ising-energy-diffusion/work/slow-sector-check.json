@@ -1,0 +1,36 @@
+{
+  "coefficient": [
+    {
+      "r": 4,
+      "s": 12,
+      "value": 1
+    },
+    {
+      "r": 5,
+      "s": 12,
+      "value": 2
+    },
+    {
+      "r": 4,
+      "s": 13,
+      "value": -1
+    }
+  ],
+  "hamiltonian_scale": 2000,
+  "q_norm_squared_scaled": 15112481,
+  "coefficient_norm_squared": 6,
+  "coefficient_gradient_norm_squared": 38,
+  "triple_operator_pauli_terms": 81,
+  "triple_operator_norm_squared": "20708972621988513483846",
+  "physical_derivative_norm_squared": "272164317848398196480000",
+  "normalized_derivative_norm_squared": "595840000/45337443",
+  "normalized_v1_norm_squared": "31360000/15112481",
+  "check": {
+    "triple_norm_identity": true,
+    "three_direction_gradient_identity": true,
+    "reflection_odd_norm_identity": true,
+    "reflection_odd_force_identity": true,
+    "v1_constant_norm_identity": true
+  },
+  "scope": "Finite exact check of formulas (2), (4), (8), and (13); general proof is in slow-sector.md."
+}

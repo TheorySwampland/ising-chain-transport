@@ -1,6 +1,6 @@
 # Ising energy diffusion exploration
 
-Date: 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The strongest new result in this batch is an exact reduction to a joint projected-current resolvent limit, together with exact finite-frequency bounds and an explicit demonstration of what finite current moments cannot determine.
+Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The work now gives an exact resolvent reduction, exact finite-frequency bounds, and explicit slow composite-energy modes that rule out a tempting full-bath perturbation proof. The remaining issue is the current's coupling to those modes under a small momentum perturbation.
 
 ## Target
 
@@ -57,6 +57,29 @@ Thus momentum is a bounded perturbation coupling the conserved energy vector to 
 
 Changing to the onsite-assigned energy density changes $S(k,t)$ by at most $2\sqrt{\chi(g^2+h^2)}|\sin(k/2)|$, uniformly at all times. The density convention consequently introduces no loophole in the target limit.
 
+## Slow composite sector
+
+Removing the conserved energy vector does not leave a gapped bath. In the anchored Pauli-word Hilbert space, define $q_x=Z_xZ_{x+1}+gX_x+hZ_x$ and
+
+$$
+v_f=\chi^{-1}\sum_{r\ge4}f_rq_0q_r.
+$$
+
+Exact continuity and Pauli orthogonality imply
+
+$$
+\|v_f\|^2=\|f\|_2^2,\qquad
+\|K_0v_f\|^2=\frac{8g^2}{\chi}\|\Delta f\|_2^2,
+\qquad
+\|V_1v_f\|^2=\frac{4g^2}{\chi}\|f\|_2^2,
+$$
+
+where $V_1$ is the first momentum derivative of the compressed generator. Broad normalized coefficient packets give arbitrarily slow vectors while the perturbation acts on them with nonvanishing norm.
+
+This yields a specific impossibility result: if bounded operators factor the full momentum derivative as $V_1=G^\dagger JG$, then the norm of $G(\eta-iK_0)^{-1}G^\dagger$ must diverge at least as $c/\eta$. Thus a proof based on that bounded factorization and a uniform zero-frequency sandwiched-resolvent bound cannot work. This closes the particular full-operator weighted Neumann-series route; it does not exclude every Mourre or resonance argument. The [complete criterion and obstruction](../work/resonance-criterion.md) include an exact rational Pauli check.
+
+Products of three separated energies yield a stronger [symmetry-sector construction](../work/slow-sector.md): normalized reflection-odd vectors with support of order $L$ satisfy $\|K_0v_L\|=O(L^{-1})$. Zero therefore lies in the essential spectrum even in the reflection sector containing the current. A uniform support-weighted resolvent bound with weight $(1+\text{span})^{-s}$ requires $s\ge1/2$. Neither this necessary condition nor membership in the same symmetry sector determines the scalar current response: all fixed current moments are eventually orthogonal to these escaping packets.
+
 ## Exact computation
 
 The [moment calculation](../work/current-moment.md) computes 29 even current moments, through order 56, and 28 squared Lanczos coefficients as exact rational numbers. No finite-volume or operator-support truncation is used for those moments. The final commutator has 857384 translation classes of Pauli words and support at most 16. Low-order moments agree with an independent eight-site matrix calculation through order eight.
@@ -96,10 +119,18 @@ Neither this identity nor the conserved-charge theorem excludes quasilocal conse
 
 The [literature note](../work/literature.md) records the same-parameter numerical estimates, the failed transfer from dissipative and random large-dimension models, and conditional results for current Lanczos tails. In particular, leading operator-growth estimates do not control the odd/even coefficient structure that affects zero-frequency response. The largest cited truncated-propagator calculation used about 30 GB, beyond the stated 24 GiB machine memory; reproducing its numerical value is not the most informative next step.
 
+## Transfer limitation
+
+Rapid zero-momentum current decay alone remains insufficient. An [exact abstract operator-family example](../work/gaussian-current-counterexample.md) has Gaussian current correlation $e^{-t^2/4}$, a positive Green–Kubo value $\sqrt\pi$, and bounded analytic momentum dependence, yet its joint diffusive scaling limit is unrelaxed. Its bath perturbation opens a gap on scale $|k|$. Two intervening bath perturbations undo the Gaussian phase mixing and create a nonintegrable multitime amplitude. This is a counterexample to an abstract inference, not to the Ising proposition.
+
+The [transport-criterion note](../work/transport-criterion-literature.md) proves a more discriminating sufficient condition: absolute integrals of all current-endpoint amplitudes with $n$ bath-perturbation insertions, over their $n+1$ time gaps, must be bounded by $CR^n$ uniformly in the actual small-momentum perturbation. A geometric Dyson bound then gives joint momentum/frequency convergence. Strict positivity of the limiting current integral remains an additional condition. This estimate concerns current-accessible amplitudes rather than the entire bath operator norm, so the full-bath obstruction does not automatically rule it out.
+
+The same note proves that nontrivial strictly local Lindblad jumps cannot simultaneously preserve this Hamiltonian exactly and leave the tracial state stationary, under the stated finite-range periodic formulation. The fixed-point identity forces every jump to commute with $H$, and a boundary Pauli argument forces each finitely supported commuting jump to be scalar. Nonlocal noise and approximate energy conservation are outside this result; both introduce a separate limit-control problem.
+
 ## Remaining step
 
 A sufficient route is to prove an integrable bound on the projected current correlation uniform for small $k$, together with a strictly positive integral at $k=0$. Another is to prove a finite positive projected-current spectral density near zero, uniformly as $k\to0$. Neither condition is currently established for this Hamiltonian in the work or the inspected sources.
 
-The most useful continuation is to exploit the explicit bounded momentum perturbation and seek a weighted resolvent or limiting-absorption estimate for the projected operator sector. A useful estimate must remain valid when frequency is of order $k^2$ and must control the omitted arbitrarily large operators. A scalar Green–Kubo estimate at $k=0$, a finite moment list, and absence of finite-support charges each fall short of that requirement.
+The [momentum-curvature note](../work/momentum-curvature.md) identifies the exact next quantity: the linear scalar correction vanishes, and the quadratic correction combines a two-$V_1$-insertion term with a one-$V_2$-insertion term from the cosine part of the analytic momentum family. Both must be kept. Its low-frequency behavior must reveal whether absolute multitime control is viable, whether cancellations must be retained, or whether the composite-energy continuum needs an explicit larger projection; a remainder estimate or resummation is also required. A Mourre argument with an appropriate conjugate operator remains a distinct conditional route. The now-excluded full-bath factorization estimate should not be assumed or pursued again without changing the mechanism.
 
 The partial derivations are recorded with their arguments and computational checks; the target proposition is not being claimed solved. No independent full proof review has been performed.

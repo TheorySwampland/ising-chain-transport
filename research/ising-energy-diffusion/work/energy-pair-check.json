@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "f": {
+    "4": 1,
+    "5": -2,
+    "6": 0,
+    "7": 3,
+    "8": -1
+  },
+  "delta_f": {
+    "3": -1,
+    "4": 3,
+    "5": -2,
+    "6": -3,
+    "7": 4,
+    "8": -1
+  },
+  "f_norm_squared": 15,
+  "delta_f_norm_squared": 40,
+  "chi": "15112481/4000000",
+  "unnormalized_pair_norm_squared": "685161245926083/3200000000000",
+  "unnormalized_derivative_norm_squared": "740511569/312500",
+  "unnormalized_boundary_projection_norm_squared": "2221534707/20000000",
+  "unnormalized_momentum_derivative_norm_squared": "2221534707/5000000",
+  "pair_pauli_term_count": 36,
+  "derivative_pauli_term_count": 36,
+  "meaning": "Exact rational convention check of pair norm, telescoping derivative, boundary projection, and direct phase-differentiated L'_0. General proof is in resonance-criterion.md."
+}
