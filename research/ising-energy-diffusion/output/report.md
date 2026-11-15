@@ -1,6 +1,6 @@
 # Ising energy diffusion exploration
 
-Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The work now gives an exact resolvent reduction, exact finite-frequency bounds, and explicit slow composite-energy modes that rule out a tempting full-bath perturbation proof. The remaining issue is the current's coupling to those modes under a small momentum perturbation.
+Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The work now identifies the exact quadratic cancellation that a proof must control, certifies the combined momentum curvature at positive frequency, and resolves a static coupling to composite-energy configurations. The missing input remains their long-time propagation and uniform control of higher momentum terms.
 
 ## Target
 
@@ -80,6 +80,50 @@ This yields a specific impossibility result: if bounded operators factor the ful
 
 Products of three separated energies yield a stronger [symmetry-sector construction](../work/slow-sector.md): normalized reflection-odd vectors with support of order $L$ satisfy $\|K_0v_L\|=O(L^{-1})$. Zero therefore lies in the essential spectrum even in the reflection sector containing the current. A uniform support-weighted resolvent bound with weight $(1+\text{span})^{-s}$ requires $s\ge1/2$. Neither this necessary condition nor membership in the same symmetry sector determines the scalar current response: all fixed current moments are eventually orthogonal to these escaping packets.
 
+## Composite coupling
+
+The [multipacket coupling calculation](../work/multipacket-coupling.md) resolves a static contact vertex. Every fixed Krylov order of the symmetric total current against three symmetrized energy modes at total momentum zero has the exact factor
+
+$$
+\sigma_1-\sigma_2=8i\prod_{a=1}^3\sin(p_a/2),\qquad
+\sigma_1=\sum_ae^{-ip_a},\quad\sigma_2=\sum_ae^{ip_a}.
+$$
+
+The first derivative of the current has a nonzero coefficient:
+
+$$
+F_1=-g^2h^2(\sigma_1-\sigma_2)
+\left[\frac{\sigma_1\sigma_2}{2}+2(\sigma_1+\sigma_2)+\frac{17}{6}\right].
+$$
+
+Thus a current-generated contact observable couples to this sector, but the vertex vanishes cubically at small momenta. The exact Laurent polynomial and all 24 coefficients were checked and retained. This does not establish a decay exponent or uniform control after summing all Krylov orders. The onsite-current gauge used for curvature also has a derivative term that must be retained.
+
+At the operator level, the separated-pair subspace has an exact self-energy with a discrete gradient on both sides. Its two gradient symbols are $e^{-i(k+p)}-1$ and $e^{ip}-1$. This explains why differentiating in total momentum can act strongly on slow pair states while the original conservation vertex still vanishes at zero total and relative momentum. The intervening current-energy resolvent remains uncontrolled, so the identity is not a closed pair diffusion equation.
+
+## Curvature cancellation
+
+The [current Ward identity](../work/curvature-ward.md) rewrites the combined quadratic coefficient exactly as
+
+$$
+\mathcal C_2(\eta)=\frac{M_0(\eta)^2}{\eta}
+-\frac{\widehat J_2(\eta)}{2\chi},\qquad
+J_2(t)=\sum_xx^2\tau\bigl(\alpha_t(j_x^{(q)})j_0^{(q)}\bigr),
+$$
+
+where $j_x^{(q)}=-2gZ_{x-1}Y_x$ is the onsite-density current. The first term removes propagation through the conserved energy mode. The same identity follows from the fourth spatial moment and includes an exact cancellation of the explicit lattice correction.
+
+If $M_0(\eta)\to D$, making this quadratic correction negligible on the diffusive path requires the particular cancellation $\eta\widehat J_2(\eta)/(2\chi)\to D^2$. This controls only the quadratic term; a uniform remainder estimate or resummation is still necessary. The Ward note states both a sufficient fourth-derivative remainder bound and an exact even-resolvent resummation. Neither has yet been established at low frequency.
+
+The [curvature certificate](../work/curvature-certificate.md) supplies exact rational residual enclosures from finite trial vectors. The full commutator, including every output beyond the trial support, is retained in those residuals. At support eight, with 49152 trial basis vectors,
+
+$$
+\mathcal C_2(3)\in[0.00065257106653,\ 0.00097892390497],
+$$
+
+while the trial insertion terms are approximately $-0.018024960456$ and $+0.018840707942$. Thus the small positive combined result at this frequency is certified. At $\eta=1$, the interval remains $[-2.46645655908,2.37654798084]$ despite apparently stable central values. The computation does not certify a low-frequency trend.
+
+The residual enclosure uses a stationary quadratic functional and three trial solves; all residual evaluation and endpoint arithmetic are rational after dyadic rounding. A direct nonzero-momentum matrix check confirms the insertion formula's sine/cosine signs. The analytic high-frequency check is $\mathcal C_2(\eta)=c^2/\eta^3+O(\eta^{-5})$, $c=4g^2/\chi$; dropping the cosine term would give the wrong leading sign.
+
 ## Exact computation
 
 The [moment calculation](../work/current-moment.md) computes 29 even current moments, through order 56, and 28 squared Lanczos coefficients as exact rational numbers. No finite-volume or operator-support truncation is used for those moments. The final commutator has 857384 translation classes of Pauli words and support at most 16. Low-order moments agree with an independent eight-site matrix calculation through order eight.
@@ -131,6 +175,6 @@ The same note proves that nontrivial strictly local Lindblad jumps cannot simult
 
 A sufficient route is to prove an integrable bound on the projected current correlation uniform for small $k$, together with a strictly positive integral at $k=0$. Another is to prove a finite positive projected-current spectral density near zero, uniformly as $k\to0$. Neither condition is currently established for this Hamiltonian in the work or the inspected sources.
 
-The [momentum-curvature note](../work/momentum-curvature.md) identifies the exact next quantity: the linear scalar correction vanishes, and the quadratic correction combines a two-$V_1$-insertion term with a one-$V_2$-insertion term from the cosine part of the analytic momentum family. Both must be kept. Its low-frequency behavior must reveal whether absolute multitime control is viable, whether cancellations must be retained, or whether the composite-energy continuum needs an explicit larger projection; a remainder estimate or resummation is also required. A Mourre argument with an appropriate conjugate operator remains a distinct conditional route. The now-excluded full-bath factorization estimate should not be assumed or pursued again without changing the mechanism.
+The [momentum-curvature note](../work/momentum-curvature.md) and Ward identity now fix the next dynamical target: prove the Abelian current-spreading cancellation above, while controlling the higher-order remainder or the exact even-resolvent resummation. Both the two-$V_1$ term and the one-$V_2$ cosine term must remain in the calculation. A useful treatment of the composite-energy continuum must also establish propagation estimates; static selection rules alone do not supply decay. A Mourre argument with an appropriate conjugate operator remains a distinct conditional route. The now-excluded full-bath factorization estimate should not be assumed or pursued again without changing the mechanism.
 
 The partial derivations are recorded with their arguments and computational checks; the target proposition is not being claimed solved. No independent full proof review has been performed.

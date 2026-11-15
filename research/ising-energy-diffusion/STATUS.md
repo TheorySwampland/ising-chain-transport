@@ -10,10 +10,16 @@ The [moment note](work/current-moment.md) supplies 28 exact Lanczos coefficients
 
 The next analytic batch established explicit [energy-pair and factorization obstructions](work/resonance-criterion.md) and [reflection-odd triple-energy Weyl sequences](work/slow-sector.md). These rule out a gap in the orthogonal bath and the particular bounded-factorization/uniform-LAP proof strategy. The [Gaussian example](work/gaussian-current-counterexample.md) shows that even Gaussian current decay at zero momentum cannot replace bath-perturbation control. The [transport-criterion note](work/transport-criterion-literature.md) supplies an alternative scalar multitime sufficient condition, distinguishes the remaining Mourre route, and proves an exact local conserving-noise obstruction.
 
+The [curvature Ward identity](work/curvature-ward.md) now identifies the precise quadratic cancellation: $\mathcal C_2=M_0^2/\eta-\widehat J_2/(2\chi)$. The [curvature certificate](work/curvature-certificate.md) proves positivity of the combined coefficient at $\eta=3$ and $10$ using exact full-generator residuals. Its low-frequency enclosures are too broad to determine a trend; do not treat the stable trial values as a convergence certificate.
+
+The [multipacket coupling note](work/multipacket-coupling.md) proves an exact cubic momentum factor at every fixed current–three-energy Krylov order, computes a nonzero first-derivative contact vertex, and gives a gradient-factored pair self-energy. These are static or algebraic identities. Propagation, uniform control over all Krylov orders, and the current-gauge conversion remain dynamical gaps.
+
 ## Continuation
 
 * On resumption, read [ENTRY.md](ENTRY.md) in full as required, then this status and the analytic reduction.
-* Prioritize the combined quadratic coefficient in [momentum-curvature.md](work/momentum-curvature.md). The linear scalar term vanishes. Retain both the two-$V_1$ insertion and the one-$V_2$ cosine term; determine their low-frequency behavior and what would control the higher-order remainder.
+* Prioritize the Ward cancellation $\eta\widehat J_2/(2\chi)\to D^2$ if $M_0\to D$, together with the uniform remainder or even-resolvent resummation specified in [curvature-ward.md](work/curvature-ward.md). Quadratic control alone does not establish diffusion.
+* Retain both the two-$V_1$ insertion and the one-$V_2$ cosine term. The high-frequency leading term is positive $c^2/\eta^3$ only after their cancellation.
+* Use the exact pair gradient factors and cubic contact selection rule to investigate a larger slow-sector projection. Do not assign independent diffusive packet propagation or a long-time exponent from these static vertices.
 * Do not reuse the bounded-factorization/uniform full-bath LAP strategy: the energy-pair calculation disproves its hypotheses. A current-specific estimate or a genuine Mourre/conjugate-operator argument is a different route and remains open.
 * Retain the distinction between zero-momentum Green–Kubo convergence and the full joint limit. The former alone is insufficient.
 * Treat all spectral-density, mixing, and Lanczos-tail assumptions as unproved until derived for this Hamiltonian.
@@ -22,4 +28,4 @@ The next analytic batch established explicit [energy-pair and factorization obst
 
 ## Execution
 
-Exact moment generation through order 56, finite-frequency rational bounds, the independent eight-site low-order matrix check, and the support-six modular rank calculation have completed. New exact pair and triple Pauli checks passed and are retained with scripts and rational output. Reproduction commands are in the corresponding notes. No background research computation remains running at this checkpoint.
+Exact moment generation through order 56, finite-frequency rational bounds, the independent eight-site low-order matrix check, and the support-six modular rank calculation have completed. Exact pair and triple Pauli checks passed. The new curvature calculation completed at support five, seven, and eight, with exact rational residual enclosures and a passing finite-momentum check. The three-energy contact polynomial passed its exact coefficient and symmetry checks. Reproduction commands are in the corresponding notes. No background research computation remains running at this checkpoint.

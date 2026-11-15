@@ -1,0 +1,134 @@
+{
+  "meaning": "Per-site tracial form factor of i[H,J] against symmetrized E(p1) E(p2) E(p3), p1+p2+p3=0; z_a=exp(-i p_a).",
+  "coefficient": [
+    {
+      "z1_power": -3,
+      "z2_power": -2,
+      "exact": "-160351569/200000000"
+    },
+    {
+      "z1_power": -3,
+      "z2_power": -1,
+      "exact": "160351569/200000000"
+    },
+    {
+      "z1_power": -2,
+      "z2_power": -3,
+      "exact": "-160351569/200000000"
+    },
+    {
+      "z1_power": -2,
+      "z2_power": -2,
+      "exact": "-160351569/100000000"
+    },
+    {
+      "z1_power": -2,
+      "z2_power": 0,
+      "exact": "160351569/100000000"
+    },
+    {
+      "z1_power": -2,
+      "z2_power": 1,
+      "exact": "160351569/200000000"
+    },
+    {
+      "z1_power": -1,
+      "z2_power": -3,
+      "exact": "160351569/200000000"
+    },
+    {
+      "z1_power": -1,
+      "z2_power": -1,
+      "exact": "-53450523/25000000"
+    },
+    {
+      "z1_power": -1,
+      "z2_power": 0,
+      "exact": "53450523/25000000"
+    },
+    {
+      "z1_power": -1,
+      "z2_power": 2,
+      "exact": "-160351569/200000000"
+    },
+    {
+      "z1_power": 0,
+      "z2_power": -2,
+      "exact": "160351569/100000000"
+    },
+    {
+      "z1_power": 0,
+      "z2_power": -1,
+      "exact": "53450523/25000000"
+    },
+    {
+      "z1_power": 0,
+      "z2_power": 1,
+      "exact": "-53450523/25000000"
+    },
+    {
+      "z1_power": 0,
+      "z2_power": 2,
+      "exact": "-160351569/100000000"
+    },
+    {
+      "z1_power": 1,
+      "z2_power": -2,
+      "exact": "160351569/200000000"
+    },
+    {
+      "z1_power": 1,
+      "z2_power": 0,
+      "exact": "-53450523/25000000"
+    },
+    {
+      "z1_power": 1,
+      "z2_power": 1,
+      "exact": "53450523/25000000"
+    },
+    {
+      "z1_power": 1,
+      "z2_power": 3,
+      "exact": "-160351569/200000000"
+    },
+    {
+      "z1_power": 2,
+      "z2_power": -1,
+      "exact": "-160351569/200000000"
+    },
+    {
+      "z1_power": 2,
+      "z2_power": 0,
+      "exact": "-160351569/100000000"
+    },
+    {
+      "z1_power": 2,
+      "z2_power": 2,
+      "exact": "160351569/100000000"
+    },
+    {
+      "z1_power": 2,
+      "z2_power": 3,
+      "exact": "160351569/200000000"
+    },
+    {
+      "z1_power": 3,
+      "z2_power": 1,
+      "exact": "-160351569/200000000"
+    },
+    {
+      "z1_power": 3,
+      "z2_power": 2,
+      "exact": "160351569/200000000"
+    }
+  ],
+  "nonzero_monomial": 24,
+  "factorization": "-g^2 h^2 (sigma1-sigma2) [sigma1 sigma2/2 + 2(sigma1+sigma2) + 17/6]",
+  "leading_i_p1_p2_p3_coefficient_exact": "-1550065167/50000000",
+  "check": {
+    "exact_laurent_factorization": true,
+    "inversion_odd": true,
+    "first_two_momenta_symmetric": true,
+    "momenta_cyclic_symmetric": true
+  }
+}

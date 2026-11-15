@@ -23,7 +23,7 @@ Its memory response is $M_q(k,\eta)=c\langle u,R_k(\eta)u\rangle$, where $c=4g^2
 
 $$
 R_k=R+ikRV_1R
-k^2\left(-RV_1RV_1R-\frac i2RV_2R\right)+O_\eta(k^3).
++k^2\left(-RV_1RV_1R-\frac i2RV_2R\right)+O_\eta(k^3).
 \tag{2}
 $$
 
