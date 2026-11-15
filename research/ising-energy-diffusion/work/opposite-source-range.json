@@ -1,0 +1,391 @@
+{
+  "g_exact": "7/5",
+  "h_exact": "1809/2000",
+  "primitive_sector": "odd Y, odd reflection, span<=3",
+  "source_sector": "even Y, odd reflection, span<=3",
+  "full_output_span": 4,
+  "primitive_dimension": 9,
+  "full_output_dimension": 37,
+  "source_dimension": 6,
+  "exterior_kernel_dimension": 4,
+  "attained_source_dimension": 4,
+  "source_basis": [
+    "XZ-ZX",
+    "XIZ-ZIX",
+    "XXZ-ZXX",
+    "XYY-YYX",
+    "XZZ-ZZX",
+    "YYZ-ZYY"
+  ],
+  "source_vectors": [
+    [
+      [
+        7,
+        "-1"
+      ],
+      [
+        13,
+        "1"
+      ]
+    ],
+    [
+      [
+        19,
+        "-1"
+      ],
+      [
+        49,
+        "1"
+      ]
+    ],
+    [
+      [
+        23,
+        "-1"
+      ],
+      [
+        53,
+        "1"
+      ]
+    ],
+    [
+      [
+        26,
+        "-1"
+      ],
+      [
+        41,
+        "1"
+      ]
+    ],
+    [
+      [
+        31,
+        "-1"
+      ],
+      [
+        61,
+        "1"
+      ]
+    ],
+    [
+      [
+        43,
+        "-1"
+      ],
+      [
+        58,
+        "1"
+      ]
+    ]
+  ],
+  "source_constraints": [
+    [
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "0"
+    ]
+  ],
+  "selected_source": [
+    "XIZ-ZIX",
+    "XZZ-ZZX"
+  ],
+  "selected_intersection_dimension": 0,
+  "exterior_kernel_basis": [
+    {
+      "primitive": "YZ-ZY",
+      "vector": [
+        [
+          11,
+          "-1"
+        ],
+        [
+          14,
+          "1"
+        ]
+      ],
+      "derivative_source_coordinates": [
+        "1809/1000",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "primitive": "XY-YX",
+      "vector": [
+        [
+          6,
+          "-1"
+        ],
+        [
+          9,
+          "1"
+        ]
+      ],
+      "derivative_source_coordinates": [
+        "-14/5",
+        "0",
+        "2",
+        "0",
+        "0",
+        "2"
+      ]
+    },
+    {
+      "primitive": "XYZ-ZYX",
+      "vector": [
+        [
+          27,
+          "-1"
+        ],
+        [
+          57,
+          "1"
+        ]
+      ],
+      "derivative_source_coordinates": [
+        "0",
+        "0",
+        "1809/1000",
+        "14/5",
+        "-14/5",
+        "-1809/1000"
+      ]
+    },
+    {
+      "primitive": "YXZ-ZXY",
+      "vector": [
+        [
+          39,
+          "-1"
+        ],
+        [
+          54,
+          "1"
+        ]
+      ],
+      "derivative_source_coordinates": [
+        "0",
+        "0",
+        "1809/1000",
+        "0",
+        "0",
+        "-1809/1000"
+      ]
+    }
+  ],
+  "local_cokernel_witness": [
+    {
+      "selected_source": "XIZ-ZIX",
+      "witness": [
+        [
+          19,
+          "-1/2"
+        ],
+        [
+          49,
+          "1/2"
+        ],
+        [
+          71,
+          "-7/10"
+        ],
+        [
+          199,
+          "-1809/4000"
+        ],
+        [
+          209,
+          "7/10"
+        ],
+        [
+          211,
+          "1809/4000"
+        ],
+        [
+          223,
+          "1/2"
+        ],
+        [
+          247,
+          "-1/2"
+        ]
+      ],
+      "witness_span": 4,
+      "source_pairing": [
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "witness_norm_squared_exact": "19112481/8000000",
+      "derivative_minimum_span": 4,
+      "derivative_maximum_span": 5,
+      "not_conserved": true
+    },
+    {
+      "selected_source": "XZZ-ZZX",
+      "witness": [
+        [
+          26,
+          "-1/2"
+        ],
+        [
+          31,
+          "-1/2"
+        ],
+        [
+          41,
+          "1/2"
+        ],
+        [
+          61,
+          "1/2"
+        ],
+        [
+          87,
+          "-1809/4000"
+        ],
+        [
+          199,
+          "-1/2"
+        ],
+        [
+          211,
+          "1/2"
+        ],
+        [
+          213,
+          "1809/4000"
+        ],
+        [
+          223,
+          "1809/4000"
+        ],
+        [
+          247,
+          "-1809/4000"
+        ]
+      ],
+      "witness_span": 4,
+      "source_pairing": [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0"
+      ],
+      "witness_norm_squared_exact": "9272481/4000000",
+      "derivative_minimum_span": 4,
+      "derivative_maximum_span": 5,
+      "not_conserved": true
+    }
+  ],
+  "vertex_quotient": {
+    "quotient_source": [
+      "XIY+YIX",
+      "XZY+YZX"
+    ],
+    "matrix_exact": [
+      [
+        "0",
+        "7/5",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "7/5",
+        "0"
+      ]
+    ],
+    "rank": 2,
+    "full_vertex_images": [
+      [
+        [
+          6,
+          "7/5"
+        ],
+        [
+          9,
+          "7/5"
+        ]
+      ],
+      [
+        [
+          18,
+          "7/5"
+        ],
+        [
+          33,
+          "7/5"
+        ]
+      ],
+      [
+        [
+          22,
+          "7/5"
+        ],
+        [
+          37,
+          "7/5"
+        ]
+      ],
+      [
+        [
+          27,
+          "7/5"
+        ],
+        [
+          57,
+          "7/5"
+        ]
+      ],
+      [
+        [
+          30,
+          "7/5"
+        ],
+        [
+          45,
+          "7/5"
+        ]
+      ],
+      [
+        [
+          42,
+          "14/5"
+        ],
+        [
+          59,
+          "-14/5"
+        ]
+      ]
+    ],
+    "raw_pair_coefficient_formula": "beta_q1=g*alpha_(XIZ-ZIX); beta_q2=g*alpha_(XZZ-ZZX)"
+  },
+  "scope": "Exact cap-three range and local witnesses. All-finite-support reduction is supplied separately by the row-local reflection-odd argument.",
+  "elapsed_seconds": 0.20596079202368855
+}

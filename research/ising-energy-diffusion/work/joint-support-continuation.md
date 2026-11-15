@@ -93,6 +93,8 @@ After the two solves, the actual Pauli coefficients are rounded to $44$ dyadic b
 
 The complete trial dimensions are $(195841,197631,196352,196608)$ for $(a,b,x,y)$; the output dimensions listed by the same sector labels are $(784641,788735,785664,786688)$. All four exact trials passed archive readback, including the complete exterior support eleven. The single-thread run, including the exact ablation and readback, took $101.109$ seconds and peaked at $2601353216$ resident bytes, approximately $2.60$ GB. No fallback support or tensor calculation was needed, and no process remains active.
 
+The subsequent [known-channel response comparison](known-local-source-isolation.md) removes the same full local/relative-current space from both first trials and uses response support ten for both. It proves that the remaining response is larger for the span-ten first trial, despite the joint cost improvement here. That ordering concerns the complete changed sources and is not an attribution to their high-weight coefficients alone.
+
 ## Artifact and reproduction
 
 The focused wrapper is [joint_support_solver.py](joint_support_solver.py). It reuses the existing full exterior sparse action, symmetry bases, CG routine, and exact joint certificate without modifying them. The selected result is saved in [joint-support-span-ten-curve.json](joint-support-span-ten-curve.json), with the [numerical trial](joint-support-span-ten-curve.npz) and [exact four-trial archive](joint-support-span-ten-curve-trial.json.gz). The result also retains the old exact certificate, the seed archive fingerprint, exact coefficient profiles by span and Pauli weight, and the single selected-coefficient ablation.

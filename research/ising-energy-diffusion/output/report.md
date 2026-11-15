@@ -1,6 +1,6 @@
 # Ising energy diffusion exploration
 
-Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. Finite duals now exclude current correctors containing at most five occupied sites, regardless of separation, and oriented energy-product averaging through degree four. A complete support-ten continuation narrows the selected joint-cost interval by 35.78%. Exact endpoint identities control a combined force before propagation, but its inverse propagation remains unknown. Quantitative slow vectors also force at least linear growth of inverse constants for complete local descendant spaces. These results constrain the missing selected-source estimate; the joint-corrector route still reaches only a conditional $7/4$ time scale.
+Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The short descendant reduces to two uncontrolled coefficients, with an explicit source-specific spectral criterion and a finite-ring bridge that preserves the limiting scales. Its isolated finite-rank vertex also has an exact diffusive-scale response formula, exposing a possible invariant contribution missed by the weaker transfer curve. Numerically, the improved support-ten first trial has a provably larger remaining response after the same known-channel removal, despite its lower total joint cost. The main unresolved issue remains selected inverse propagation with all physical momentum vertices retained.
 
 ## Target
 
@@ -552,6 +552,23 @@ The [complete short-source classification](../work/local-source-range.md) identi
 
 In particular $C(XIZ-ZIX)=g(XIY+YIX)$ and $C(XZZ-ZZX)=g(XZY+YZX)$ reach two excluded directions, while $XYX$ is orthogonal to the vertex range. No larger finite local primitive removes those two accessible sources; a quasilocal inverse or a direct spectral estimate remains possible. The ten-dimensional controlled block is an analytic extension, and the response archives below still use their original five-source projection. Its joint projection with the relative-current channel must also account for the dependency $D_0\in\mathcal F_{10}$.
 
+The [opposite-sector classification](../work/adjoint-short-source-range.md) tests a different way to remove those sources: bounding their coefficients directly from the first equation. Put $p_1=XIZ-ZIX$, $p_2=XZZ-ZZX$, $\ell=XYY-YYX$, and $r=j-\delta a$. No nonzero combination of $p_1,p_2$ has a finite-local primitive either. The complete short adjoint derivative range has dimension four, and it implies
+
+$$
+P^{\rm span}_{\le3}a
+=a_*+\alpha p_1+\beta(\ell+p_2)+e,
+\qquad \|e\|\le\kappa_{\rm adj}\|r\|,
+$$
+
+$$
+a_*=-\frac g{2h}(XZ-ZX)
+-\frac{g^2}{4h}(XXZ-ZXX+YYZ-ZYY),
+\qquad
+\kappa_{\rm adj}^2=\frac18+\frac{g^2+3}{8h^2}+\frac1{4g^2}.
+$$
+
+Four short coefficient combinations are therefore bounded by the first equation at every support. Modulo $\mathcal F_{10}$ and the controlled residual error, the short descendant is exactly $g\alpha q_1+g\beta q_2$, where $q_1=XIY+YIX$ and $q_2=XZY+YZX$. The first critical norm alone still permits these two coefficients to grow as $\eta^{-1/2}$. The finite-adjoint argument does not bound them or prove that they diverge.
+
 The [fixed-source remainder calculation](../work/relative-remainder-response.md) addresses spectral response directly. For the saved joint first trials, let $w=(I-\Pi_{\rm all}-P_v)Ca$. Complete support-eight response trials give
 
 | Fixed first trial | Certified $\eta m_w(\rho)$ |
@@ -569,6 +586,57 @@ The [enlarged projection](../work/local-remainder-response.md) removes the local
 | Curve point $(8/27,4/9)$ | $[0.0234766342022648,0.0475625310850116]$ | $1.0528312945$ |
 
 The larger controlled space captures about 60% and 45% of the old remainder's squared norm. At the unit point its response upper bound is below the old lower bound, proving a strict response decrease. At the curve point the intervals overlap; only the certified upper bound improves. Both new exact source oracles and response pairs passed archive readback, retaining their infinite tails. Hilbert orthogonality does not eliminate dynamical cross terms, and no limiting statement follows from these two points.
+
+The [complete known-channel comparison](../work/known-local-source-isolation.md) now applies the larger $\mathcal F_{10}$ projection to both saved curve-point first trials. Define $f_R=(I-\Pi_{\mathcal D+\mathcal F_{10}})Ca_R$, with first support $R=8,10$. Both response problems use complete support ten and exterior derivatives through eleven; the fourteen-coordinate source Schur block has rank thirteen and retains its exact dependence and infinite tail.
+
+| Saved first support | Certified $\eta m_{f_R}(\rho)$ at $(8/27,4/9)$ | Squared remainder norm |
+| --- | --- | --- |
+| Eight | $[0.0225205012749613,0.0338505692801482]$ | $0.7496984854$ |
+| Ten | $[0.0347076406524353,0.0581910785818927]$ | $1.2926773104$ |
+
+The intervals are disjoint: the second response exceeds the first by more than $0.0008570713722872$. Thus lowering the selected initial cost did not also lower this remainder response. The local $q_1,q_2$ part has squared norm about $0.05349$ and $0.06319$, respectively; most static norm remains at span at least four. Both low- and high-weight remainder norms increase, so the spectral increase cannot be assigned to high weight alone. In particular the projected $q_2$ coefficient receives both $D_1$ and $D_2$ corrections, and the span-at-least-four component is not separately orthogonal to the relative-current channel. All four response trials passed exact archive readback; the two-case run took 168 seconds and less than 1.66 GB.
+
+The [nonlocal recurrence](../work/short-source-recurrence.md) gives exact alternative sources,
+
+$$
+q_1=\delta B_1+\frac1g(ZYIZ+ZIYZ),\qquad
+q_2=\delta B_2+\frac1g(ZYZZ+ZZYZ),
+$$
+
+with explicit finite $B_i$. Their Abel square roots differ from those of the four-site insertion sources by at most $\sqrt\rho\|B_i\|$. This transfers the spectral question without resolving it. A unique exterior Pauli coefficient excludes an exact inverse in the completed energy-pair channel plus any finite primitive. A scalar $XZ^nX$ string recurrence also leaks into independent interior-$Y$ words; even with the local image added, its residual-squared floors are about $1.28523$ for $q_1$ and $1.41524$ for $q_2$. More general coupled strings and Hilbert-space primitives remain open.
+
+## Local coefficient and spectral criterion
+
+Let $Ue_i=p_i/\sqrt2$, $Ve_i=q_i/\sqrt2$. These are isometries, and the actual vertex satisfies $CU=gV$, $CV=gU$. Thus the bad local component of any selected descendant is $gVU^\dagger a$. The [canonical coefficient criterion](../work/excluded-source-spectral-criterion.md) assumes first-current criticality and only the punctured two-input spectral bound
+
+$$
+U^\dagger\mathbf1_{\{0<|L_0|\le r\}}U\le C_Pr^\gamma I_2.
+$$
+
+For the canonical first corrector, $c_\eta=U^\dagger a_\eta$ then grows at most as $\eta^{(\gamma-1)/2}$ for $\gamma<1$, logarithmically for $\gamma=1$, and stays bounded for $\gamma>1$. Consequently any $\gamma>2/3$ makes $\eta m_{gVc_\eta}(\eta^{2/3})\to0$ even with the worst-case output response $1/\rho$. Input invariant components do not contribute to this canonical vector. The hypotheses remain unproved, and arbitrary jointly selected correctors can carry additional invariant components.
+
+The weaker sufficient test $\eta^{1/6}\|c_\eta\|\to0$ has a quantitative finite-ring version. For the corresponding canonical overlaps $c_{\eta,n}$ on a ring, outward span coupling $\beta_*=2\sqrt2$ gives, for $n>2R+2$,
+
+$$
+\|c_\eta-c_{\eta,n}\|
+\le4\beta_*\|j\|\eta^{-2}
+e^{-\operatorname{arsinh}(\eta/(4\beta_*))(R-3)}.
+$$
+
+Choosing $n=O(\eta^{-1}\log(1/\eta))$ with the explicit constant in the note preserves the sufficient coefficient test. This is an analytic bridge, not a feasible asymptotic diagonalization proposal. Reflection combined with complex conjugation removes selected finite-ring diagonals but does not bound near-zero off-diagonal sums or degenerate blocks. No positive spectral exponent follows from that symmetry.
+
+The [isolated local vertex formula](../work/two-source-vertex-resolvent.md) distinguishes this transfer-curve control from diffusive memory. In the actual zero-momentum bath, switch on only $sC_b$ with $C_b=g(UV^\dagger+VU^\dagger)$. Write $P_\eta=U^\dagger(\eta-iL_0)^{-1}U$, $Q_\eta=V^\dagger(\eta-iL_0)^{-1}V$ on the energy-orthogonal space. Both matrices are positive by parity. The exact response increment is
+
+$$
+m_j^b(s,\eta)-m_j(\eta)
+=s^2g^2c_\eta^\dagger Q_\eta^{1/2}
+(I+s^2g^2Q_\eta^{1/2}P_\eta Q_\eta^{1/2})^{-1}
+Q_\eta^{1/2}c_\eta\ge0.
+$$
+
+The stronger diagonal condition $\eta m_{gVc_\eta}(\eta)\to0$ therefore preserves the joint current-memory limit for this isolated deformation. Bounded coefficients and zero output invariant weight suffice. Conversely, conditional nonzero output invariant weight has an explicit $z$-dependent contribution on $\eta=s^2z$, even when the same source has vanishing cost on $\rho=\eta^{2/3}$. The physical family also includes the complementary vertex, cosine term, and moving energy projection; their dressed finite matrix elements are not controlled by this unperturbed formula. It is not a full-chain diffusion theorem.
+
+## Weight interface and propagation
 
 The [Pauli-weight theorem](../work/remainder-weight-obstruction.md) distinguishes this remaining problem from a uniform bath estimate. All modifications in $W-C$ act at weight at most four, so $W=C$ on every word with at least five occupied sites. Separated slow packets can be placed entirely above any fixed weight cutoff, including after applying the generator. They preserve the $c_*^2/\rho$ operator-norm obstruction for every modification confined below that cutoff, both in the full bath and its high-weight compression. Actual current correctors obey a stricter equation,
 
@@ -711,6 +779,6 @@ No sharpness is claimed. The general contact-reduction lemma is useful beyond th
 
 A sufficient route is to prove an integrable bound on the projected current correlation uniform for small $k$, together with a strictly positive integral at $k=0$. Another is to prove a finite positive projected-current spectral density near zero, uniformly as $k\to0$. Neither condition is currently established for this Hamiltonian in the work or the inspected sources.
 
-The constructive diffusion target still requires a common finite positive limiting primal value. Its unrestricted defect construction has impractical support and generic rank cost. The narrower current-corrector target requires uniform joint cost only on $\rho=\eta^{2/3}$; the improved support-ten certificate and fixed remainder-response intervals do not establish it. Exact local and relative-current primitives remove controlled source pieces, but the selected combined response remains unknown. Incoming and combined endpoint forces are controlled before propagation, with their physical return terms retained. First critical families restricted to weight at most five or oriented energy degree at most four are excluded. Whether a larger fixed cutoff suffices is open; complete local inverse constants cannot stay uniform with growing span. Selected inverse propagation and the shrinking low-frequency block remain central gaps. Even bounded joint cost would stop at the conditional $7/4$ scale. The invariant-current, charge-tail, and propagated Ward remainder estimates remain unresolved.
+The constructive diffusion target still requires a common finite positive limiting primal value. Its unrestricted defect construction has impractical support and generic rank cost. The narrower current-corrector target requires uniform joint cost on $\rho=\eta^{2/3}$; the improved joint certificate and the now-disjoint fixed remainder-response intervals do not establish it. Two short coefficients are isolated, but their spectral criterion is unproved and most remaining static norm is at larger span. Incoming and combined endpoint forces are controlled before propagation, with their physical returns retained. The isolated two-source formula identifies a stronger diagonal condition and the dressed form factors needed at the diffusive scale. Fixed-weight and finite-degree exclusions constrain proposed constructions but do not decide unrestricted transport. Selected inverse propagation, the invariant sector, and the propagated Ward remainder remain the main gaps. Even bounded joint cost would stop at the conditional $7/4$ scale.
 
 The partial derivations are recorded with their arguments and computational checks; the target proposition is not being claimed solved. No independent full proof review has been performed.

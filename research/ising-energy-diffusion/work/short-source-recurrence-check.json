@@ -1,0 +1,102 @@
+{
+  "g": "7/5",
+  "h": "1809/2000",
+  "check": {
+    "B1_reduction": true,
+    "B2_reduction": true,
+    "string_recurrence_n1": true,
+    "bulk_leakage_n1": true,
+    "string_recurrence_n2": true,
+    "bulk_leakage_n2": true,
+    "string_recurrence_n3": true,
+    "bulk_leakage_n3": true
+  },
+  "B1": {
+    "Z": "25/147",
+    "XZ": "5/42",
+    "YY": "-1000/5427",
+    "ZX": "5/42",
+    "ZZ": "-189173/14182560",
+    "XIZ": "5/14",
+    "ZIX": "5/14",
+    "ZIZ": "1809/7840",
+    "ZXZ": "5000/37989",
+    "ZZZ": "25/98"
+  },
+  "B1_derivative": {
+    "XIY": "1",
+    "YIX": "1",
+    "ZIYZ": "-5/7",
+    "ZYIZ": "-5/7"
+  },
+  "B1_norm_squared_exact": "87282389767361/181030507338240",
+  "B2": {
+    "Z": "603/1960",
+    "XX": "1/2",
+    "XZ": "603/2800",
+    "YY": "1/6",
+    "ZX": "603/2800",
+    "ZZ": "35323/160000",
+    "XZZ": "5/14",
+    "ZIZ": "25/98",
+    "ZXZ": "-5/42",
+    "ZZX": "5/14",
+    "ZZZ": "1809/7840"
+  },
+  "B2_derivative": {
+    "XZY": "1",
+    "YZX": "1",
+    "ZYZZ": "-5/7",
+    "ZZYZ": "-5/7"
+  },
+  "B2_norm_squared_exact": "498710386015361/553190400000000",
+  "string": [
+    {
+      "n": 1,
+      "derivative": {
+        "XIY": "-2",
+        "XYX": "14/5",
+        "XZY": "-1809/1000",
+        "YIX": "-2",
+        "YZX": "-1809/1000",
+        "XZYZ": "-2",
+        "ZYZX": "-2"
+      },
+      "bulk_squared_norm_exact": "196/25"
+    },
+    {
+      "n": 2,
+      "derivative": {
+        "XYZX": "14/5",
+        "XZIY": "-2",
+        "XZYX": "14/5",
+        "XZZY": "-1809/1000",
+        "YIZX": "-2",
+        "YZZX": "-1809/1000",
+        "XZZYZ": "-2",
+        "ZYZZX": "-2"
+      },
+      "bulk_squared_norm_exact": "392/25"
+    },
+    {
+      "n": 3,
+      "derivative": {
+        "XYZZX": "14/5",
+        "XZYZX": "14/5",
+        "XZZIY": "-2",
+        "XZZYX": "14/5",
+        "XZZZY": "-1809/1000",
+        "YIZZX": "-2",
+        "YZZZX": "-1809/1000",
+        "XZZZYZ": "-2",
+        "ZYZZZX": "-2"
+      },
+      "bulk_squared_norm_exact": "588/25"
+    }
+  ],
+  "restricted_q1_residual_squared_floor_exact": "14384962/11192481",
+  "restricted_q1_residual_squared_floor": 1.2852344355107683,
+  "restricted_q2_residual_squared_floor_exact": "1760000/1243609",
+  "restricted_q2_residual_squared_floor": 1.4152358176886786,
+  "scope": "The residual floors apply only to scalar sums of X Z^n X, plus primitives whose sources lie in F10. They are not full Hilbert-space spectral or inverse obstructions."
+}
