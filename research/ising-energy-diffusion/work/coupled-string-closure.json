@@ -1,0 +1,28 @@
+{
+  "g_exact": "7/5",
+  "h_exact": "1809/2000",
+  "output_span": 6,
+  "input_spans": [
+    5,
+    6,
+    7
+  ],
+  "allowed_input_count": 504,
+  "interior_y_unique_marker_count": 135,
+  "deep_y_unique_marker_after_elimination_count": 9,
+  "interior_y_marker_coefficient_exact": "-14/5",
+  "deep_y_marker_coefficient_exact": "-1809/1000",
+  "example": {
+    "interior_y": {
+      "input": "ZXXYXZ",
+      "marker": "ZXXZXZ",
+      "coefficient_exact": "-14/5"
+    },
+    "all_x_after_elimination": {
+      "input": "ZXXXXY",
+      "marker": "ZXYXXY",
+      "coefficient_exact": "-1809/1000"
+    }
+  },
+  "scope": "One exact local-motif check only. The accompanying proof applies to every length and to eventual X/Y-interior tails in the generator domain. It does not exclude bulk Z/I propagation or arbitrary finite-bond MPS inverses."
+}

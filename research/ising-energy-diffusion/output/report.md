@@ -1,6 +1,6 @@
 # Ising energy diffusion exploration
 
-Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The two-source resolvent update now retains the full physical bath and gives explicit sufficient dressed estimates for diffusive-scale stability. A single-point paired certificate bounds that local vertex's memory effect below 1% while leaving its sign unresolved, and certifies a nonzero dressed current–source overlap. A comparison family shows that initial source regularity and a positive zero-momentum Green–Kubo value do not supply the missing dressed estimates. The main unresolved issue remains selected propagation with all physical momentum vertices retained.
+Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. A new exact matrix certificate bounds invariant weight by $0.0111032$ in every normalized combination of the two output sources; it does not prove absence of that weight. A source-specific stability theorem now connects suitable zero-momentum input/output response bounds to the physical dressed criterion. The output atom also has an exact finite-ring shrinking-window characterization. These results identify stronger concrete targets, while the required asymptotic source estimates and baseline joint memory limit remain unproved.
 
 ## Target
 
@@ -691,6 +691,16 @@ $$
 
 Its magnitude is below 1% of the certified full memory at this point, but the sign remains unresolved; the positive stationary center is not a certified positive effect. The dressed current–$q_1$ form factor is certified nonzero in both baths. These physical memories use the moving-density norm $16112481/5000000$ and are distinct from the earlier finite-momentum fixed-$q$ memory. Gaussian-rational gauge coordinates preserve the entire cosine vertex and one-site correction. All sources, trials, form matrices, and residual Grams passed exact archive readback; the run took 43 seconds and less than 1 GB. No second momentum or support increase was used.
 
+The [selected-cost postprocessing](../work/physical-selected-cost-certificate.md) uses those saved matrices alone to certify
+
+$$
+E_0\in[0.0000114979302683382,0.00462485232681871],
+\qquad
+B_{\rm eff}\in[0.000116690660695399,0.00642297483552825].
+$$
+
+These are current-response costs before division by the density norm. Correlated residual information excludes a zero two-component input form factor even though its individual entry disks contain zero, so the lower bound on $E_0$ is strictly positive. The matrix enclosure also gives uniform invertibility of the finite $A$ throughout this point's uncertainty set. No new solve or generator action was used. Positivity at one momentum does not decide whether either cost vanishes in the joint limit, and their interference leaves the memory-difference sign unresolved.
+
 The [dressed-resonance comparison](../work/dressed-source-symmetry-counterexample.md) explains why the extra estimates cannot be inferred from the earlier input conditions. Its finite core has a gapped atomless input $U$, identically zero initial selected coefficient, and an isolated contact with zero current effect. The complementary vertex nevertheless rotates both current and input into bath zero modes, which the contact couples at order $s^2$. It preserves the balanced symmetries, exact sine/cosine form, moving density norm, current norm, and density continuity. Adding a Gaussian current sector makes the initial response tend to $D_0>0$, yet the two joint bath responses are
 
 $$
@@ -699,6 +709,73 @@ D_0+\frac{C_fz}{z^2+\Omega^2}.
 $$
 
 Here $E_0=0$ while $B_{\rm eff}$ has a nonzero limit, so the sharper selected condition also fails. The normalized density limit differs from every single heat-kernel resolvent. This is a comparison family, not the Ising generator. Its output atom is deliberately retained and is not asserted for the chain. It shows that positive initial Green–Kubo response, input Hölder regularity, exact symmetry, and continuity do not by themselves establish the dressed source estimate. The finite core passed 25 symbolic checks; the Gaussian extension is analytic.
+
+## Output spectral weight
+
+The [actual output-source calculation](../work/output-atom-certificate.md) constrains that invariant mechanism quantitatively. With $V=(q_1,q_2)/\sqrt2$ and the full invariant projection $P_0$, one complete support-ten calculation at zero momentum gives
+
+$$
+\boxed{0\preceq W:=V^\dagger P_0V\preceq G_{E,*},\qquad
+\|W\|\le0.0111031337616723,}
+$$
+
+$$
+G_{E,*}\simeq
+\begin{pmatrix}
+0.006878818390969316&-0.004718029518626801\\
+-0.004718029518626801&0.005833687570932409
+\end{pmatrix}.
+$$
+
+The matrix inequality is a Loewner bound, not an entrywise constraint on the unknown atom. It applies to every normalized coherent source combination. The largest-eigenvalue direction of the residual bound is approximately $0.7450121V_1-0.6670509V_2$; it is not asserted to be an eigenvector of $W$. The same primitive and residual Grams give
+
+$$
+\boxed{\|V^\dagger\mathbf1_{[-0.01,0.01]}(L_0)V\|
+\le0.0123352067335357.}
+$$
+
+The trial columns were selected at the single regularizer $\eta=0.1$. Every full commutator includes exterior span eleven. An exact two-column mixing improves their residual Gram without another solve, while retaining the changed primitive Gram in the window bound. The archive also contains independent matrix Abel lower/upper endpoints. All four original columns and the derived mixing passed exact readback; numerical selection took 40 seconds and peak memory was below 1.66 GB. The resulting upper bounds do not prove a zero atom, a positive atom, or a small-frequency exponent.
+
+There is also an [analytic source-copy bound](../work/output-atom-observability.md) that requires no optimized trial. Five mutually orthogonal four-site copies of the two local sources agree with specified input combinations modulo exact finite derivatives. Bessel's inequality, or an explicit two-column primal construction, gives
+
+$$
+W\preceq M^{-1},\qquad
+M=\begin{pmatrix}g^2+2+2h^2&3h\\3h&g^2+3+h^2\end{pmatrix}.
+$$
+
+This is an unconditional constraint on arbitrary Hilbert invariants. An infinite orthogonal-copy hierarchy with diverging source Gram would prove zero atom. To infer Abel regularity as well, its primitive Gram must be controlled: frame growth $M_N\succeq cN^bI$ and primitive cost $G_{X,N}\preceq CN^aI$ would give $\mu_V(\eta)=O(\eta^{(b-a)/(a+b)})$. No such hierarchy is constructed. A separate odd-$Y$, even-reflection row elimination improves the factorial tail constraint, but its reciprocal-square shell constants remain summable and do not exclude general Hilbert tails.
+
+The [finite-ring window theorem](../work/output-window-criterion.md) gives another exact route to the atom. Let $V_n$ contain the normalized translated source sums on an $n$-site ring. For every $r_n\to0$ with $nr_n\to\infty$,
+
+$$
+\boxed{V^\dagger P_0V
+=\lim_{n\to\infty}V_n^\dagger\mathbf1_{[-r_n,r_n]}(L_n)V_n}
+$$
+
+in two-dimensional operator norm. Bounded span hopping gives a compact-time locality bridge, and positive Fejér filters give the shrinking-window sandwich. This includes all invariant vectors visible to the sources, not only finite conserved densities. A suitable vanishing bound on the source-weighted near-gap matrix elements would therefore exclude the atom; such a bound is not established. Simple finite-ring energy–momentum blocks remove exact diagonals but do not estimate the required near-gap weight.
+
+## Source criterion for dressed stability
+
+The [intermediate-scale theorem](../work/dressed-source-stability.md) now supplies a sufficient zero-momentum condition for the full physical local-vertex update. Define
+
+$$
+\mu_U(\epsilon)=\left\|U^\dagger\frac\epsilon{\epsilon^2+L_0^2}U\right\|,
+\qquad
+\mu_V(\epsilon)=\left\|V^\dagger\frac\epsilon{\epsilon^2+L_0^2}V\right\|.
+$$
+
+If the dressed baseline current response is bounded on $\eta=s^2z$, uniformly on compact positive $z$ intervals, then
+
+$$
+\boxed{\mu_U(|s|)\mu_V(|s|)\longrightarrow0
+\quad\Longrightarrow\quad E_0,B_{\rm eff},\Delta\mathcal M\longrightarrow0.}
+$$
+
+The proof uses canonical source trials at the intermediate scale $|s|$, rather than expanding a resolvent in $s/\eta$. An exact rank-two lift handles the moving energy projection. Reflection makes one static cross term vanish, yielding $s^2\|T\|^2=O(\mu_U\mu_V)$; the selected Schur bounds then control both costs. The cosine term and projection contacts remain present. Ordinary bounded responses in both source pairs do not by themselves make their product vanish.
+
+A finite-Hilbert-norm primitive for $U$, together with no atom in $V$, is a rate-free sufficient corollary. Suitable atomless source-window exponents whose sum exceeds two give another. A weaker alternative requires no input atom and bounded dressed output response, which can in turn follow from bounded zero-momentum output response and bounded ordinary norm of its selected corrector descendant. These hypotheses are unproved. The new finite atom upper bound does not replace a zero-atom conclusion, and the theorem does not establish the baseline joint limit.
+
+The inverse route was explored in a [coupled-string class](../work/coupled-string-closure.md). Even allowing all $Y$ insertions and arbitrary coefficients in eventual $X/Y$ interiors, a finite local derivative forces the tail itself to be finite. Hence this class cannot supply either adjoint input inverse. A separate [local-divergence MPO analysis](../work/product-bulk-divergence-obstruction.md) forces a scalar product bulk to identity; commuting auxiliary tensors can carry only bounded Pauli weight. An explicit [scaled permutation bulk](../work/permutation-bulk-source.md) does solve the noncommuting divergence equation and has transfer spectral radius $|\lambda|^2<1$. Its uniform auxiliary boundary contraction nevertheless fails to produce a finite local source. Endpoint-dependent tensors or additional auxiliary boundary transitions remain possible. Bulk cancellation and norm stability therefore do not complete the inverse construction; no matched Hilbert primitive has been obtained.
 
 ## Weight interface and propagation
 
@@ -843,6 +920,6 @@ No sharpness is claimed. The general contact-reduction lemma is useful beyond th
 
 A sufficient route is to prove an integrable bound on the projected current correlation uniform for small $k$, together with a strictly positive integral at $k=0$. Another is to prove a finite positive projected-current spectral density near zero, uniformly as $k\to0$. Neither condition is currently established for this Hamiltonian in the work or the inspected sources.
 
-The constructive diffusion target still requires a common finite positive limiting primal value. Its unrestricted defect construction has impractical support and generic rank cost. The narrower current-corrector target requires uniform joint cost on $\rho=\eta^{2/3}$; neither the joint certificates nor the finite physical contact comparison establishes it. Two short coefficients have explicit spectral and spatial criteria, both unproved. The full physical two-source update now identifies selected dressed conditions that would transfer a baseline joint limit, but neither that limit nor the vanishing Schur quantities is known. The resonance comparison shows why zero-momentum source regularity and positive Green–Kubo response cannot fill this gap. Most remaining source norm also lies beyond the short local block. Selected inverse propagation, the invariant sector, and the propagated Ward remainder remain unresolved; even bounded joint cost would stop at the conditional $7/4$ scale.
+The constructive diffusion target still requires a common finite positive limiting primal value. Its unrestricted defect construction has impractical support and generic rank cost. The narrower current-corrector target requires uniform joint cost on $\rho=\eta^{2/3}$; neither the joint certificates nor the finite physical contact comparison establishes it. The output atom is now quantitatively small but not excluded. Its finite-ring criterion and the zero-momentum source-product stability theorem give concrete routes to the dressed estimates, with unproved asymptotic hypotheses. Neither the baseline joint limit nor the vanishing selected costs is known. Most remaining source norm also lies beyond the short local block. Selected inverse propagation, the full invariant sector, and the propagated Ward remainder remain unresolved; even bounded joint cost would stop at the conditional $7/4$ scale.
 
 The partial derivations are recorded with their arguments and computational checks; the target proposition is not being claimed solved. No independent full proof review has been performed.

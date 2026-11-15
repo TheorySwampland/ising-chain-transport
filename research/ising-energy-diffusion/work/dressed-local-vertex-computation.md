@@ -143,6 +143,8 @@ $$
 
 at its stationary matrix centers gives $0.0005908082125108632$. This is a diagnostic value, close to the paired center, not an additional certified endpoint. The rigorous result above avoids inversion of uncertain matrix data and retains all feedback through the full-bath local form factors.
 
+The later [selected-cost postprocessing](physical-selected-cost-certificate.md) uses the saved correlated matrix enclosure to bound the positive quantities $E_0$ and $B_{\rm eff}$ rigorously. It requires no new trial solve or commutator action. Those cost bounds do not replace the paired memory interval or resolve its sign.
+
 ## Artifact and reproduction
 
 The numerical implementation is [dressed_local_vertex_solver.py](dressed_local_vertex_solver.py); its exact action and certificate are in [balanced_memory_certificate.py](balanced_memory_certificate.py). The [result](dressed-local-vertex-span-eight.json), [numerical trials](dressed-local-vertex-span-eight.npz), and [exact trial archive](dressed-local-vertex-span-eight.trial.json.gz) preserve both baths, the moving density and current, all local sources, both current pairs, all five resolvent trials per bath, and their exact form/residual-Gram certificates.
