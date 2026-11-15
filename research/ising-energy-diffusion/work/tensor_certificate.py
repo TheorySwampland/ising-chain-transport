@@ -275,52 +275,121 @@ def check_against_sparse() -> dict:
     return {"sparse_comparison": rows, "exact": True}
 
 
+def verify_archive(path: Path) -> dict:
+    started = time.monotonic()
+    with gzip.open(path, "rt") as stream:
+        archive = json.load(stream)
+    result = exact_certificate(F(archive["t"]), F(archive["z"]),
+                               decode_vector(archive["primal"]),
+                               decode_vector(archive["dual"]))
+    assert result == archive["certificate"]
+    return {"archive": str(path), "exact": True,
+            "elapsed_seconds": time.monotonic() - started}
+
+
+def certify_numpy_archive(path: Path, metadata_path: Path, bits: int,
+                          trial_path: Path, *, t=None, z=None) -> dict:
+    """Select exact dyadic trials from the optimizer's saved complex cores."""
+    metadata = json.loads(metadata_path.read_text())
+    span = int(metadata["span"])
+    t = F(metadata["t"] if t is None else t)
+    z = F(metadata["z"] if z is None else z)
+    started = time.monotonic()
+    with np.load(path, allow_pickle=False) as archive:
+        primal_cores = [archive[f"primal_{site}"] for site in range(span)]
+        dual_cores = [archive[f"dual_{site}"] for site in range(span)]
+    primal, dual = quantize_cores(primal_cores, bits), quantize_cores(dual_cores, bits)
+    quantize_seconds = time.monotonic() - started
+    started = time.monotonic()
+    certificate = exact_certificate(t, z, primal, dual)
+    certificate_seconds = time.monotonic() - started
+    archive = {"t": str(t), "z": str(z), "source_numpy_archive": str(path),
+               "core_dyadic_bits": bits,
+               "primal": encode_vector(primal), "dual": encode_vector(dual),
+               "certificate": certificate}
+    with gzip.open(trial_path, "wt") as stream:
+        json.dump(archive, stream, separators=(",", ":"))
+        stream.write("\n")
+    verification = verify_archive(trial_path)
+    comparison = {}
+    # This comparison is diagnostic only. It is not an error allowance in the
+    # rigorous bound, which applies directly to the chosen dyadic trial.
+    if t == F(metadata["t"]) and z == F(metadata["z"]):
+        for kind in ("primal", "dual"):
+            key = f"final_{kind}"
+            if key in metadata:
+                exact_rounded = float(F(certificate[f"{kind}_exact"]))
+                numerical = float(metadata[key])
+                comparison[kind] = {"numerical_objective": numerical,
+                                    "dyadic_objective": exact_rounded,
+                                    "absolute_difference": abs(exact_rounded - numerical)}
+    rationals = [F(value) for key, value in certificate.items() if key.endswith("_exact")]
+    return {
+        "source_numpy_archive": str(path), "source_metadata": str(metadata_path),
+        "core_dyadic_bits": bits,
+        "primal_bond": max(primal.ranks, default=1),
+        "dual_bond": max(dual.ranks, default=1),
+        "stored_integer_core_entries": primal.stored_entries + dual.stored_entries,
+        "quantize_seconds": quantize_seconds,
+        "certificate_seconds": certificate_seconds,
+        "maximum_certificate_integer_bits": max(max(abs(x.numerator).bit_length(),
+                                                     x.denominator.bit_length()) for x in rationals),
+        "floating_objective_comparison": comparison,
+        "certificate": certificate, "saved_trial_verification": verification,
+        "scope": "Exact physical fixed-q local-trial enclosure at the specified rational parameters.",
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--demo-span", type=int)
     parser.add_argument("--bond", type=int, default=2)
-    parser.add_argument("--bits", type=int, default=12)
-    parser.add_argument("--t", default="1/8")
-    parser.add_argument("--z", default="1")
+    parser.add_argument("--bits", type=int)
+    parser.add_argument("--t")
+    parser.add_argument("--z")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--trial-output", type=Path)
     parser.add_argument("--verify", type=Path,
                         help="recompute the exact certificate of a saved gzip trial archive")
+    parser.add_argument("--from-npz", type=Path,
+                        help="certify optimized complex cores saved as primal_i and dual_i arrays")
+    parser.add_argument("--metadata", type=Path,
+                        help="optimizer metadata with span,t,z and optional final_primal,final_dual")
     args = parser.parse_args()
-    if not args.check and args.demo_span is None and args.verify is None:
-        parser.error("specify --check, --demo-span, or --verify")
+    if not args.check and args.demo_span is None and args.verify is None and args.from_npz is None:
+        parser.error("specify --check, --demo-span, --verify, or --from-npz")
     report = {}
     if args.verify:
-        started = time.monotonic()
-        with gzip.open(args.verify, "rt") as stream:
-            archive = json.load(stream)
-        result = exact_certificate(F(archive["t"]), F(archive["z"]),
-                                   decode_vector(archive["primal"]),
-                                   decode_vector(archive["dual"]))
-        assert result == archive["certificate"]
-        report["verification"] = {"archive": str(args.verify), "exact": True,
-                                   "elapsed_seconds": time.monotonic() - started}
+        report["verification"] = verify_archive(args.verify)
+    if args.from_npz:
+        args.output = args.output or args.from_npz.with_name(args.from_npz.stem + "-certificate.json")
+        trial_path = args.trial_output or args.output.with_suffix(".trial.json.gz")
+        report["physical_trial"] = certify_numpy_archive(
+            args.from_npz, args.metadata or args.from_npz.with_suffix(".json"),
+            28 if args.bits is None else args.bits, trial_path, t=args.t, z=args.z)
     if args.check:
         started = time.monotonic()
         report["check"] = check_against_sparse()
         report["check"]["elapsed_seconds"] = time.monotonic() - started
     if args.demo_span is not None:
         started = time.monotonic()
-        a = random_trial(args.demo_span, args.bond, 101, args.bits)
-        b = random_trial(args.demo_span, args.bond, 202, args.bits)
-        result = exact_certificate(F(args.t), F(args.z), a, b)
+        bits = 12 if args.bits is None else args.bits
+        t, z = F(args.t or "1/8"), F(args.z or "1")
+        a = random_trial(args.demo_span, args.bond, 101, bits)
+        b = random_trial(args.demo_span, args.bond, 202, bits)
+        result = exact_certificate(t, z, a, b)
         trial_path = args.trial_output or (
             args.output.with_suffix(".trial.json.gz") if args.output else None)
         if trial_path:
-            archive = {"t": str(F(args.t)), "z": str(F(args.z)),
+            archive = {"t": str(t), "z": str(z),
                        "primal": encode_vector(a), "dual": encode_vector(b),
                        "certificate": result}
             with gzip.open(trial_path, "wt") as stream:
                 json.dump(archive, stream, separators=(",", ":"))
                 stream.write("\n")
         result.update({"elapsed_seconds": time.monotonic() - started,
-                       "input_bond": args.bond, "core_dyadic_bits": args.bits,
+                       "input_bond": args.bond, "core_dyadic_bits": bits,
                        "purpose": "unoptimized scalability probe, not a diffusion estimate",
                        "enumerated_pauli_words": 0})
         report["demo"] = result
@@ -330,6 +399,16 @@ def main():
         "output": str(args.output),
         "check": report.get("check"),
         "verification": report.get("verification"),
+        "physical_trial_summary": {
+            "span": report["physical_trial"]["certificate"]["input_span"],
+            "bond": report["physical_trial"]["primal_bond"],
+            "bits": report["physical_trial"]["core_dyadic_bits"],
+            "certificate_seconds": report["physical_trial"]["certificate_seconds"],
+            "memory_lower": report["physical_trial"]["certificate"]["memory_lower"],
+            "memory_upper": report["physical_trial"]["certificate"]["memory_upper"],
+            "comparison": report["physical_trial"]["floating_objective_comparison"],
+            "archive_verified": report["physical_trial"]["saved_trial_verification"]["exact"],
+        } if "physical_trial" in report else None,
         "demo_summary": {key: report["demo"][key] for key in (
             "input_span", "input_bond", "full_residual_span_bound", "tt_pair_contractions",
             "elapsed_seconds", "memory_lower", "memory_upper", "exact",

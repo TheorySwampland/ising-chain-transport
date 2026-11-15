@@ -1,6 +1,6 @@
 # Tensor certificate
 
-[tensor_certificate.py](tensor_certificate.py) evaluates the [finite-momentum primal-dual enclosure](finite-momentum-certificate.md) directly on complex tensor trains, using exact integer contractions and rational scalars. Together with [tensor_operator.py](tensor_operator.py), this removes enumeration of the $3\,4^{R-1}$ anchored Pauli coefficients from finite-support certification. It does not construct a useful small-momentum trial family or prove a diffusion limit.
+[tensor_certificate.py](tensor_certificate.py) evaluates the [finite-momentum primal-dual enclosure](finite-momentum-certificate.md) directly on complex tensor trains, using exact integer contractions and rational scalars. Together with [tensor_operator.py](tensor_operator.py), this removes enumeration of the $3\,4^{R-1}$ anchored Pauli coefficients from finite-support certification. Eight physically optimized pairs are now certified below. These finite samples do not construct an all-scale small-momentum family or prove a diffusion limit.
 
 ## Representation
 
@@ -65,4 +65,39 @@ Recompute the saved exact certificate with:
 
 ```sh
 uv run research/ising-energy-diffusion/work/tensor_certificate.py --verify research/ising-energy-diffusion/work/tensor-certificate-span64.trial.json.gz
+```
+
+## Physical trial
+
+The [tensor optimizer](tensor-optimizer.md) supplies separate complex primal and dual core arrays for the actual fixed-$q$ source $u=ZY$. The certificate loader rounds every core to 28 dyadic bits, projects both trials exactly, and computes their full exterior residuals. It writes exact rational endpoints and both defect norms, saves the exact core archive, and then reads the archive back and recomputes the complete certificate. Every retained archive passed this readback.
+
+At $z=1$, the resulting enclosures are as follows; the displayed endpoints are rounded outward.
+
+| $t$ | Support | Maximum input bond | Certified memory interval | Exact contraction time |
+| --- | --- | --- | --- | --- |
+| $1/2$ | [6](tensor-optimizer-span-six-bond-two-certificate.json) | 2 | $[0.3637176363,\ 0.9807981838]$ | 0.14 s |
+| $1/2$ | [6](tensor-optimizer-span-six-bond-four-certificate.json) | 4 | $[0.4615639881,\ 0.7658868057]$ | 0.21 s |
+| $1/2$ | [6](tensor-optimizer-span-six-bond-eight-certificate.json) | 8 | $[0.5341387837,\ 0.6819343403]$ | 0.54 s |
+| $1/2$ | [8](tensor-optimizer-span-eight-bond-sixteen-certificate.json) | 16 | $[0.5774113338,\ 0.6379690082]$ | 4.87 s |
+| $1/2$ | [10](tensor-optimizer-span-ten-bond-two-certificate.json) | 2 | $[0.3642095115,\ 0.9463800589]$ | 0.21 s |
+| $1/2$ | [10](tensor-optimizer-span-ten-bond-sixteen-certificate.json) | 16 | $[0.5786341267,\ 0.6367252149]$ | 7.75 s |
+| $1/2$ | [12](tensor-optimizer-span-twelve-bond-four-certificate.json) | 4 | $[0.4619633571,\ 0.7655067409]$ | 0.58 s |
+| $1/4$ | [6](tensor-optimizer-quarter-span-six-bond-four-certificate.json) | 4 | $[0.2460455503,\ 2.1615101076]$ | 0.21 s |
+
+Times measure a single exact certificate on the current machine and exclude archive verification. The original six numerical pairs agree with the exact objectives of the rounded trial to within $9.3\times10^{-12}$ in absolute value. After adding the two bond-16 pairs, the maximum difference across all eight cases is $3.91\times10^{-11}$. This agreement is a diagnostic of the floating objective, not an error allowance in the enclosure: each enclosure applies directly to its exact selected dyadic pair.
+
+At support six and bond four, additional [24-bit](tensor-optimizer-span-six-bond-four-bits24-certificate.json) and [32-bit](tensor-optimizer-span-six-bond-four-bits32-certificate.json) roundings changed either physical endpoint by less than $1.5\times10^{-10}$ relative to the 28-bit result. The maximum numerator or denominator sizes among the reported certificate scalars were 709, 807, and 903 bits for core precisions 24, 28, and 32. Their measured contraction times were 0.28, 0.21, and 0.27 seconds; these short timings do not resolve a precision scaling law. At support twelve, bond four, and core precision 28, the input stores 2608 real or imaginary core integers and the largest reported scalar has 1470 bits. Core precision is consequently not the source of the retained interval width.
+
+The support increase at fixed bond gave only small improvements in this batch, including the bond-16 continuation from support eight to ten, whereas bond growth improved the support-six interval. The smaller momentum case remains much broader. These outcomes demonstrate useful finite-parameter trials at moderate bond, but concern selected local optimization runs; they do not establish optimality at a fixed bond or an asymptotic bond requirement.
+
+The [physical certificate index](tensor-physical-certificate.json) lists all exact result and trial archive paths. To certify a new numerical archive containing `primal_0`, …, `primal_R-1` and `dual_0`, …, `dual_R-1`, with companion metadata containing `span`, `t`, and `z`, use:
+
+```sh
+uv run research/ising-energy-diffusion/work/tensor_certificate.py --from-npz <core-archive.npz> --metadata <metadata.json> --bits 28 --output <certificate.json>
+```
+
+For example, the strongest retained tensor enclosure in this batch can be recomputed directly from [its exact archive](tensor-optimizer-span-ten-bond-sixteen-certificate.trial.json.gz):
+
+```sh
+uv run research/ising-energy-diffusion/work/tensor_certificate.py --verify research/ising-energy-diffusion/work/tensor-optimizer-span-ten-bond-sixteen-certificate.trial.json.gz
 ```

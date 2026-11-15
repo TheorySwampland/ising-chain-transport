@@ -1,0 +1,78 @@
+{
+  "g": "7/5",
+  "h": "1809/2000",
+  "chi": "15112481/4000000",
+  "row": [
+    {
+      "size": 5,
+      "sine_dimension": 2,
+      "S_N": 20,
+      "optimized_susceptibility_floor_exact": "39200000/166237291",
+      "optimized_susceptibility_floor": 0.23580750001514403,
+      "normalized_fraction_exact": "19600000/166237291",
+      "single_sine_floor_exact": "35280000/166237291",
+      "improvement_factor": 1.1111111111111112,
+      "asymptotic_floor": 0.1621176562604115,
+      "denominator_error_bound_exact": "15112481/3200000",
+      "cycle_overlap_formula_check": true,
+      "cycle_gram_formula_check": true,
+      "prime_closed_formula_check": true
+    },
+    {
+      "size": 8,
+      "sine_dimension": 3,
+      "S_N": 80,
+      "optimized_susceptibility_floor_exact": "2508567070625/220830841475361",
+      "optimized_susceptibility_floor": 0.011359677180349336,
+      "normalized_fraction_exact": "2508567070625/441661682950722",
+      "single_sine_floor_exact": "441000/44537443",
+      "improvement_factor": 1.1472357707895902,
+      "asymptotic_floor": 0.010132353516275719,
+      "denominator_error_bound_exact": "16112481/8000000",
+      "cycle_overlap_formula_check": true,
+      "cycle_gram_formula_check": true,
+      "analytic_enclosure_exact": [
+        "306250/46337443",
+        "306250/14112481"
+      ]
+    },
+    {
+      "size": 11,
+      "sine_dimension": 5,
+      "S_N": 330,
+      "optimized_susceptibility_floor_exact": "10106250/15308943253",
+      "optimized_susceptibility_floor": 0.0006601533386714684,
+      "normalized_fraction_exact": "5053125/15308943253",
+      "single_sine_floor_exact": "4961250/15308943253",
+      "improvement_factor": 2.037037037037037,
+      "asymptotic_floor": 0.0006530618477287084,
+      "denominator_error_bound_exact": "166237291/409600000",
+      "cycle_overlap_formula_check": true,
+      "cycle_gram_formula_check": true,
+      "analytic_enclosure_exact": [
+        "240625/408036987",
+        "5053125/6906403817"
+      ],
+      "prime_closed_formula_check": true
+    },
+    {
+      "size": 16,
+      "sine_dimension": 7,
+      "S_N": 672,
+      "optimized_susceptibility_floor_exact": "128646603139189625/98609629882439665686784",
+      "optimized_susceptibility_floor": 1.304604867623572e-06,
+      "normalized_fraction_exact": "128646603139189625/197219259764879331373568",
+      "single_sine_floor_exact": "214375/282799987264",
+      "improvement_factor": 1.7210133641912468,
+      "asymptotic_floor": 1.2987025380968634e-06,
+      "denominator_error_bound_exact": "15612481/256000000",
+      "cycle_overlap_formula_check": true,
+      "cycle_gram_formula_check": true,
+      "analytic_enclosure_exact": [
+        "42875/33546624512",
+        "643125/487212187136"
+      ]
+    }
+  ],
+  "scope": "Exact finite checks of the full H*sin(mP) family; uniform asymptotic and fixed-degree polynomial proof are in translation-charge-family.md."
+}

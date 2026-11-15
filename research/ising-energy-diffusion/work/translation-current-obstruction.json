@@ -1,0 +1,115 @@
+{
+  "convention": "T moves site x to x+1; all recorded quantities are exact fractions",
+  "g": "7/5",
+  "h": "1809/2000",
+  "chi": "15112481/4000000",
+  "ring": [
+    {
+      "ring_size": 3,
+      "tau_j_h_t_real": "0",
+      "tau_j_h_t_imag": "-21/10",
+      "tau_h_squared_t_squared_real": "136012329/16000000",
+      "tau_h_squared_t_squared_imag": "0",
+      "tau_q_squared": "45337443/32000000",
+      "current_residual_floor_squared": "15680000/15112481",
+      "coarse_floor_squared": "1960000/15112481"
+    },
+    {
+      "ring_size": 4,
+      "tau_j_h_t_real": "0",
+      "tau_j_h_t_imag": "-14/5",
+      "tau_h_squared_t_squared_real": "19112481/2000000",
+      "tau_h_squared_t_squared_imag": "0",
+      "tau_q_squared": "11112481/4000000",
+      "current_residual_floor_squared": "7840000/11112481",
+      "coarse_floor_squared": "1960000/15112481"
+    },
+    {
+      "ring_size": 5,
+      "tau_j_h_t_real": "0",
+      "tau_j_h_t_imag": "-21/8",
+      "tau_h_squared_t_squared_real": "15112481/2560000",
+      "tau_h_squared_t_squared_imag": "0",
+      "tau_q_squared": "166237291/25600000",
+      "current_residual_floor_squared": "35280000/166237291",
+      "coarse_floor_squared": "1102500/15112481"
+    },
+    {
+      "ring_size": 6,
+      "tau_j_h_t_real": "0",
+      "tau_j_h_t_imag": "-21/10",
+      "tau_h_squared_t_squared_real": "172012329/32000000",
+      "tau_h_squared_t_squared_imag": "0",
+      "tau_q_squared": "553386759/64000000",
+      "current_residual_floor_squared": "15680000/184462253",
+      "coarse_floor_squared": "490000/15112481"
+    },
+    {
+      "ring_size": 7,
+      "tau_j_h_t_real": "0",
+      "tau_j_h_t_imag": "-49/32",
+      "tau_h_squared_t_squared_real": "740511569/256000000",
+      "tau_h_squared_t_squared_imag": "0",
+      "tau_q_squared": "6029879919/512000000",
+      "current_residual_floor_squared": "24500000/861411417",
+      "coarse_floor_squared": "765625/60449924"
+    },
+    {
+      "ring_size": 8,
+      "tau_j_h_t_real": "0",
+      "tau_j_h_t_imag": "-21/20",
+      "tau_h_squared_t_squared_real": "19112481/8000000",
+      "tau_h_squared_t_squared_imag": "0",
+      "tau_q_squared": "44537443/3200000",
+      "current_residual_floor_squared": "441000/44537443",
+      "coarse_floor_squared": "275625/60449924"
+    },
+    {
+      "ring_size": 9,
+      "tau_j_h_t_real": "0",
+      "tau_j_h_t_imag": "-441/640",
+      "tau_h_squared_t_squared_real": "1224110961/1024000000",
+      "tau_h_squared_t_squared_imag": "0",
+      "tau_q_squared": "33595045263/2048000000",
+      "current_residual_floor_squared": "12005000/3732782807",
+      "coarse_floor_squared": "1500625/967198784"
+    },
+    {
+      "ring_size": 10,
+      "tau_j_h_t_real": "0",
+      "tau_j_h_t_imag": "-7/16",
+      "tau_h_squared_t_squared_real": "19112481/20480000",
+      "tau_h_squared_t_squared_imag": "0",
+      "tau_q_squared": "3773232731/204800000",
+      "current_residual_floor_squared": "3920000/3773232731",
+      "coarse_floor_squared": "30625/60449924"
+    }
+  ],
+  "periodization": [
+    {
+      "span": 1,
+      "ring_size": 3,
+      "orthogonal_orbits": 3
+    },
+    {
+      "span": 2,
+      "ring_size": 5,
+      "orthogonal_orbits": 12
+    },
+    {
+      "span": 3,
+      "ring_size": 7,
+      "orthogonal_orbits": 48
+    },
+    {
+      "span": 4,
+      "ring_size": 9,
+      "orthogonal_orbits": 192
+    },
+    {
+      "span": 5,
+      "ring_size": 11,
+      "orthogonal_orbits": 768
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "t": "1/2",
+  "z": "1",
+  "input_archive": "research/ising-energy-diffusion/work/tensor-optimizer-span-ten-bond-sixteen.npz",
+  "diagnostic": "Select identity at the last two input sites, keeping the preceding optimized coefficients unchanged; floating diagnostic only.",
+  "trial": {
+    "primal": {
+      "full_objective": 0.30683985049731605,
+      "support_eight_projection_objective": 0.30735137992975003,
+      "removed_trial_norm_squared": 1.396344897350299e-05
+    },
+    "dual": {
+      "full_objective": 0.27884557546088296,
+      "support_eight_projection_objective": 0.2784039845751225,
+      "removed_trial_norm_squared": 1.2315069853968685e-05
+    }
+  },
+  "full_interval": [
+    0.578634126749492,
+    0.6367252148469753
+  ],
+  "support_eight_projection_interval": [
+    0.5777177788528464,
+    0.6377866926414638
+  ]
+}
