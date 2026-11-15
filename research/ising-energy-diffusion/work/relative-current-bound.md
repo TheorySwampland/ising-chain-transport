@@ -41,6 +41,8 @@ For \(m_w(\rho)=\langle w,\rho(\rho^2+L_0^2)^{-1}w\rangle\), the new bound is
 
 It follows from exact static Gram matrices and a discrete trace inequality. It assumes neither diffusion nor bounded Abel response of the original current. Each individual relative-current source has zero invariant weight and linearly bounded spectral mass near zero.
 
+The subsequent [contact primitive](relative-current-contact.md) gives a stronger fixed-separation result: $\mathcal D_r=\delta_0B_r$ with an explicit finite-local $B_r$, including all overlapping contacts. Thus its Abel response is actually $O(\rho)$ and its integrated evolution is uniformly bounded in time at fixed $r$. The theorem here remains useful because its constant is independent of separation; the contact primitive norm grows with $r$.
+
 ## Exact Gram matrix
 
 Let
@@ -245,6 +247,8 @@ m_{\mathcal D f}(\rho)
 
 This is an exact relative-gradient cancellation. It identifies the packet's constant-coefficient part and the part that is a time derivative. It does not assume that a current corrector's descendant has either part uniformly controlled.
 
+After retaining the finite contact primitive, a zero-sum condition is unnecessary when the full cumulative coefficient sequence is square summable. The [Dirichlet Green comparison](relative-current-green.md) supplies that exact primitive and a massive coefficient quadratic form, with the boundary term included.
+
 For example, a descendant component \(\mathcal D f_\eta\) with \(\eta\|f_\eta\|_1^2\) bounded automatically satisfies the desired weighted second-source bound at every frequency. The first corrector relation alone has not been shown to supply such coefficients or to place the entire descendant in this channel. An arbitrary \(\ell^2\) family is not covered by (10).
 
 ## The forced local contact
@@ -288,4 +292,4 @@ In particular it vanishes as \(O(\eta^{1/3})\) on the [transfer curve](joint-tra
 
 Each fixed actual relative-current source now has an unconditional bounded Abel response, explicit local critical correctors, and a spectral-window bound. Packet gradients and the forced bounded contact also have precise control.
 
-The unresolved step is to relate the evolving family \(Ca_\eta\) to these controlled pieces with uniform coefficient bounds, and to control whatever lies outside them. The first corrector equation currently gives the local constraint (13), not such a decomposition. Neither an \(\ell^1\) coefficient estimate nor an operator-norm bound on the entire even-reflection, odd-\(Y\) sector is claimed.
+The [endpoint stress reduction](stress-channel-reduction.md) now uses the first-corrector equation to remove residual and relative-gradient contributions, with the contact boundary retained. Its remaining stress coefficient estimate and the channel complement are still uncontrolled. Neither an \(\ell^1\) coefficient estimate nor an operator-norm bound on the entire even-reflection, odd-\(Y\) sector is claimed.

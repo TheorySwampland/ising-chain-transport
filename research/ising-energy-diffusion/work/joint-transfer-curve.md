@@ -95,6 +95,8 @@ In particular the second residual need not tend to zero in absolute norm. Its we
 
 Every uniformly bounded descendant component is harmless on this curve, even if it has an invariant part: $\eta m_w(\rho)\le(\eta/\rho)\|w\|^2=\eta^{1/3}\|w\|^2$. The [relative-current note](relative-current-bound.md) applies this to the forced local $XY+YX$ contact and separately controls each separated relative-current source. The unbounded or uncontrolled remainder still requires a dynamical estimate.
 
+The [contact primitive](relative-current-contact.md) and [Dirichlet Green bound](relative-current-green.md) sharpen those channel estimates. The [stress-source normal form](stress-channel-reduction.md) also gives an exact combined remaining source whose weighted Abel square root differs from the full descendant's by $O(\eta^{1/6})$ under the first critical bound. This is an equivalent source target along the curve, not a proof of its uniform boundedness.
+
 For rational arithmetic one can set $s=q^2$, with rational $q>0$. Then $\eta=q^3$, $\rho=q^2$, and every joint functional and defect norm is rational for rational trials. The moderate points $q=1$ and $q=2/3$ correspond to $(\eta,\rho)=(1,1)$ and $(8/27,4/9)$. No numerical approximation of the physical momentum is needed to evaluate these zero-momentum joint costs.
 
 The [positive Schur representation](joint-source-schur.md) gives a complementary analytic description of $K(s)$: along (4), the missing estimate is stability of a particular local-source matrix element to order $O(\eta)$ under the positive descendant penalty. It is not a uniform operator estimate on the balanced channel, which the [slow-sector construction](odd-current-slow-sector.md) excludes.

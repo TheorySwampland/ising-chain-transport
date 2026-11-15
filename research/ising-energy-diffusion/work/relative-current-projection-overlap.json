@@ -1,0 +1,206 @@
+{
+  "source": "z=C a, C=(T_L-T_R)/2, physical first source j=g(YZ-ZY)",
+  "g_exact": "7/5",
+  "h_exact": "1809/2000",
+  "chi_exact": "15112481/4000000",
+  "relative_current_definition": "D_r=j_0 e_r-e_0 j_(r+1), symmetric local e and physical local j",
+  "contact_archive": "/Users/Reiko/Project/Research/Topic/ising-chain-transport/research/ising-energy-diffusion/work/relative-contact-check.json",
+  "a3_norm_squared_exact": "5415184313482581/128000000000000",
+  "contact_norm_reused_without_rechecking": true,
+  "channel_check": {
+    "exact_physical_gram": true,
+    "minimum_span": "r+1",
+    "maximum_span": "r+3",
+    "contact_orthogonality": true,
+    "reflection_even_odd_Y": true,
+    "continuity_identity": true,
+    "gram_diagonal_exact": "936511569/50000000",
+    "gram_off_diagonal_exact": "544511569/100000000"
+  },
+  "case": [
+    {
+      "archive": "/Users/Reiko/Project/Research/Topic/ising-chain-transport/research/ising-energy-diffusion/work/joint-descendant-span-six-unit-trial.json.gz",
+      "archive_sha256": "5c7acd6ef68dacba787bf2b9697accf633d194d3e4f4a6678b8e8f07a13d7e16",
+      "selection": "joint",
+      "first_trial_key": "a",
+      "eta": "1",
+      "rho": "1",
+      "weight": "1",
+      "trial_span": 6,
+      "source_span": 6,
+      "source_terms": 1292,
+      "source_norm_squared_exact": "3440826948532558918847781281/3868562622766813359059763200",
+      "contact_overlap_exact": "-20610816144261/21990232555520",
+      "contact_coefficient_exact": "-20610816144261/43980465111040",
+      "contact_norm_squared_exact": "424805742132529874763236121/967140655691703339764940800",
+      "first_residual_current_overlap_exact": "48916745212670251/21990232555520000",
+      "forced_contact_identity": true,
+      "overlap_first_separation": 4,
+      "overlap_last_possible_separation": 5,
+      "overlap_exact": [
+        "8663829282708789/879609302220800000",
+        "1478391828915547/439804651110400000"
+      ],
+      "first_omitted_overlap_exact": {
+        "6": "0",
+        "7": "0"
+      },
+      "overlap_tail_reason": "D_r has minimum Pauli span r+1, while z=C a has span at most source_span"
+    },
+    {
+      "archive": "/Users/Reiko/Project/Research/Topic/ising-chain-transport/research/ising-energy-diffusion/work/joint-descendant-span-six-unit-trial.json.gz",
+      "archive_sha256": "5c7acd6ef68dacba787bf2b9697accf633d194d3e4f4a6678b8e8f07a13d7e16",
+      "selection": "sequential",
+      "first_trial_key": "a0",
+      "eta": "1",
+      "rho": "1",
+      "weight": "1",
+      "trial_span": 6,
+      "source_span": 6,
+      "source_terms": 1292,
+      "source_norm_squared_exact": "3924393096463327896324801941/3868562622766813359059763200",
+      "contact_overlap_exact": "-21509743777473/21990232555520",
+      "contact_coefficient_exact": "-21509743777473/43980465111040",
+      "contact_norm_squared_exact": "462669077372538443342265729/967140655691703339764940800",
+      "first_residual_current_overlap_exact": "47290585124189743/21990232555520000",
+      "forced_contact_identity": true,
+      "overlap_first_separation": 4,
+      "overlap_last_possible_separation": 5,
+      "overlap_exact": [
+        "5503167248173/549755813888000",
+        "3840592439927117/879609302220800000"
+      ],
+      "first_omitted_overlap_exact": {
+        "6": "0",
+        "7": "0"
+      },
+      "overlap_tail_reason": "D_r has minimum Pauli span r+1, while z=C a has span at most source_span"
+    },
+    {
+      "archive": "/Users/Reiko/Project/Research/Topic/ising-chain-transport/research/ising-energy-diffusion/work/joint-descendant-span-eight-unit-trial.json.gz",
+      "archive_sha256": "7bf601f5f5a14a112bd6d6bec72ca53a0d17a15beca9e433d4b974e7ecba19aa",
+      "selection": "joint",
+      "first_trial_key": "a",
+      "eta": "1",
+      "rho": "1",
+      "weight": "1",
+      "trial_span": 8,
+      "source_span": 8,
+      "source_terms": 21548,
+      "source_norm_squared_exact": "190149429923122967913955353/193428131138340667952988160",
+      "contact_overlap_exact": "-42104092224761/43980465111040",
+      "contact_coefficient_exact": "-42104092224761/87960930222080",
+      "contact_norm_squared_exact": "1772754582071179694541507121/3868562622766813359059763200",
+      "first_residual_current_overlap_exact": "96237120400684151/43980465111040000",
+      "forced_contact_identity": true,
+      "overlap_first_separation": 4,
+      "overlap_last_possible_separation": 7,
+      "overlap_exact": [
+        "5671210072636829/879609302220800000",
+        "-90103695962637/219902325555200000",
+        "379844099131609/879609302220800000",
+        "31495224709403/54975581388800000"
+      ],
+      "first_omitted_overlap_exact": {
+        "8": "0",
+        "9": "0"
+      },
+      "overlap_tail_reason": "D_r has minimum Pauli span r+1, while z=C a has span at most source_span"
+    },
+    {
+      "archive": "/Users/Reiko/Project/Research/Topic/ising-chain-transport/research/ising-energy-diffusion/work/joint-descendant-span-eight-unit-trial.json.gz",
+      "archive_sha256": "7bf601f5f5a14a112bd6d6bec72ca53a0d17a15beca9e433d4b974e7ecba19aa",
+      "selection": "sequential",
+      "first_trial_key": "a0",
+      "eta": "1",
+      "rho": "1",
+      "weight": "1",
+      "trial_span": 8,
+      "source_span": 8,
+      "source_terms": 21548,
+      "source_norm_squared_exact": "549577690237521317739856657/483570327845851669882470400",
+      "contact_overlap_exact": "-22025355425031/21990232555520",
+      "contact_coefficient_exact": "-22025355425031/43980465111040",
+      "contact_norm_squared_exact": "485116281598942502661350961/967140655691703339764940800",
+      "first_residual_current_overlap_exact": "46357843653757321/21990232555520000",
+      "forced_contact_identity": true,
+      "overlap_first_separation": 4,
+      "overlap_last_possible_separation": 7,
+      "overlap_exact": [
+        "477899016799183/175921860444160000",
+        "-1255485416608493/879609302220800000",
+        "341090774976343/879609302220800000",
+        "127332755007437/175921860444160000"
+      ],
+      "first_omitted_overlap_exact": {
+        "8": "0",
+        "9": "0"
+      },
+      "overlap_tail_reason": "D_r has minimum Pauli span r+1, while z=C a has span at most source_span"
+    },
+    {
+      "archive": "/Users/Reiko/Project/Research/Topic/ising-chain-transport/research/ising-energy-diffusion/work/joint-descendant-span-eight-curve-trial.json.gz",
+      "archive_sha256": "59ca7cedb3953cad8a8a001bc9f1bf8482df57347caa72f29ead933ebe45405a",
+      "selection": "joint",
+      "first_trial_key": "a",
+      "eta": "8/27",
+      "rho": "4/9",
+      "weight": "1",
+      "trial_span": 8,
+      "source_span": 8,
+      "source_terms": 21548,
+      "source_norm_squared_exact": "12371891733246129057375111059/3868562622766813359059763200",
+      "contact_overlap_exact": "-30678829076427/21990232555520",
+      "contact_coefficient_exact": "-30678829076427/43980465111040",
+      "contact_norm_squared_exact": "941190553500622733807086329/967140655691703339764940800",
+      "first_residual_current_overlap_exact": "30703709818381957/21990232555520000",
+      "forced_contact_identity": true,
+      "overlap_first_separation": 4,
+      "overlap_last_possible_separation": 7,
+      "overlap_exact": [
+        "-1160490521197609/175921860444160000",
+        "-239684960976699/54975581388800000",
+        "533877231468021/175921860444160000",
+        "1375921693871641/439804651110400000"
+      ],
+      "first_omitted_overlap_exact": {
+        "8": "0",
+        "9": "0"
+      },
+      "overlap_tail_reason": "D_r has minimum Pauli span r+1, while z=C a has span at most source_span"
+    },
+    {
+      "archive": "/Users/Reiko/Project/Research/Topic/ising-chain-transport/research/ising-energy-diffusion/work/joint-descendant-span-eight-curve-trial.json.gz",
+      "archive_sha256": "59ca7cedb3953cad8a8a001bc9f1bf8482df57347caa72f29ead933ebe45405a",
+      "selection": "sequential",
+      "first_trial_key": "a0",
+      "eta": "8/27",
+      "rho": "4/9",
+      "weight": "1",
+      "trial_span": 8,
+      "source_span": 8,
+      "source_terms": 21548,
+      "source_norm_squared_exact": "6550564092653104793893980181/1934281311383406679529881600",
+      "contact_overlap_exact": "-6194297464481/4398046511104",
+      "contact_coefficient_exact": "-6194297464481/8796093022208",
+      "contact_norm_squared_exact": "38369321078475745456599361/38685626227668133590597632",
+      "first_residual_current_overlap_exact": "6034858210281551/4398046511104000",
+      "forced_contact_identity": true,
+      "overlap_first_separation": 4,
+      "overlap_last_possible_separation": 7,
+      "overlap_exact": [
+        "-1759916743224773/175921860444160000",
+        "-631361725450687/109951162777600000",
+        "633624687802351/219902325555200000",
+        "1472690969123633/439804651110400000"
+      ],
+      "first_omitted_overlap_exact": {
+        "8": "0",
+        "9": "0"
+      },
+      "overlap_tail_reason": "D_r has minimum Pauli span r+1, while z=C a has span at most source_span"
+    }
+  ],
+  "scope": "Exact finite overlaps for six selected sources; no optimization. Full decomposition uses the infinite half-line inverse and exact geometric tails; static orthogonality is not dynamical orthogonality.",
+  "elapsed_seconds": 0.222
+}

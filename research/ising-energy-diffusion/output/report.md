@@ -1,6 +1,6 @@
 # Ising energy diffusion exploration
 
-Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. An unconditional bounded Abel response is now proved for each separated relative-current source, with explicit local correctors. The full current descendant is not yet controlled. The joint-corrector route has been reduced to one frequency curve and implemented with exact certificates at three finite cases. Source-corrector estimates still give only conditional time exponents $3/2$ and $7/4$, both sharp in their abstract classes; none proves the requested diffusion limit.
+Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. Retaining finite contacts now gives exact local primitives for every fixed relative-current source. The actual first-corrector equation also separates controlled derivative and residual terms from an explicit remaining stress source. Exact projections of six saved descendants show that the completed relative-current channel captures only about 8–10% of their squared norms, with a substantial orthogonal remainder. These finite decompositions do not determine the low-frequency limit. The joint-corrector route remains conditional and reaches only the $7/4$ time scale.
 
 ## Target
 
@@ -474,6 +474,39 @@ Exact static Gram bounds control the two packet maps by $\chi$ and $2g\sqrt\chi$
 
 The same bound controls packets by $2g\chi^{3/2}\|f\|_1^2$, and a zero-sum packet is an exact time derivative with Abel cost at most $\rho\chi^2\|F\|_2^2$, where $F$ is its discrete primitive. The forced bounded local $XY+YX$ component of $Ca_\eta$ contributes only $O(\eta^{1/3})$ to the weighted cost on the single curve, without any assumption on its invariant part. What remains is a uniform decomposition of the actual descendant into these controlled pieces and a controlled remainder. Neither an $\ell^1$ coefficient estimate nor that remainder bound has been proved.
 
+The [contact completion](../work/relative-current-contact.md) substantially strengthens the fixed-source conclusion. Define centered Jordan products $P_r=\{e_0,e_r\}/2$ at overlapping separations and use the same Hermitian convention for $\mathcal D_r$. Then $\mathcal D_{-1}=-\mathcal D_0$ closes the relative continuity equation at its finite boundary, giving
+
+$$
+\boxed{\mathcal D_r=\delta_0B_r,
+\qquad B_r=\frac12P_0+\sum_{m=1}^rP_m,
+\qquad r\ge0.}
+$$
+
+Every fixed source therefore has $m_{\mathcal D_r}(\rho)\le\rho\|B_r\|^2$, spectral mass at most $\epsilon^2\|B_r\|^2$ in $[-\epsilon,\epsilon]$, and integrated-evolution norm at most $2\|B_r\|$ at every time. Its primitive norm squared grows at most linearly with separation. The earlier constant $2g\chi^{3/2}$ remains useful because it is uniform in separation; the earlier spatially extended corrector was not optimal for fixed $r$. Eleven exact contact checks support the explicit formulas, while translation and the Leibniz identity prove them at every separation.
+
+A [Dirichlet Green comparison](../work/relative-current-green.md) preserves cancellations across a general coefficient packet. On the half-line indexed by $r-4$, let $\Delta_D$ be the discrete Dirichlet Laplacian, $A^2=4g^2\chi$, and $B^2=\|B_4\|^2+\chi^2$. Then
+
+$$
+m_{\mathcal D f}(\rho)
+\le\left\langle f,
+\left(\frac\rho{A^2}I+\frac{\Delta_D}{\rho B^2}\right)^{-1}f
+\right\rangle.
+$$
+
+The contact supplies the boundary value needed for this positive-form bound. Square-summable cumulative coefficients have an exact quasilocal primitive and cost at most $\rho B^2\|F\|_2^2$, without a zero-sum restriction. The massive Green kernel also handles coefficients outside that class. This coefficient-space estimate is not a uniform bound on the entire balanced source sector.
+
+The [actual endpoint reduction](../work/stress-channel-reduction.md) uses $\delta a=j-r$ to identify what remains within the channel:
+
+$$
+\Pi_{\mathcal D}Ca
+=\mathcal D G^{-1}\mathcal H^\dagger a
++\delta\mathcal A a+\mathcal E r.
+$$
+
+Here $G=\mathcal D^\dagger\mathcal D$ and the stress packet $\mathcal H$, primitive map $\mathcal A$, and residual map $\mathcal E$ are explicit and bounded. The half-line Gram commutator produces a rank-one boundary term; its local contact primitive is retained. Under a first critical bound, the derivative and residual terms change the weighted Abel square root by only $O(\eta^{1/3})+O(\eta^{2/3})$ on the transfer curve. Adding the four contact directions also gives a bounded primitive map and an $O(\eta^{1/3})$ error. Removing the forced bounded local vector gives one combined stress-plus-complement source whose weighted square root differs from the full descendant's by $O(\eta^{1/6})$. Its response remains unknown; it is not necessary to bound the two remaining parts separately if their dynamic cross term can be retained.
+
+The [saved-source decomposition](../work/relative-current-projection.md) now evaluates both the separated and contact-completed orthogonal projections for all six selected first correctors. It uses the exact quadratic-field half-line inverse, including its alternating geometric tail, and a rank-four contact Schur complement. The separated channel captures only 0.67–5.84 parts per million of the selected squared norms; completion raises that to about 8.1–9.7%. The forced $XY+YX$ component accounts for about 44–49% at unit parameters and 29–30% at the curve point. After removing both pieces, roughly 42–47% and 60–61%, respectively, remain. Primitive bounds control the projected sources, but combining all pieces by valid Abel triangle inequalities does not improve the existing direct descendant certificates. These are static finite-trial diagnostics, not evidence that a particular component dominates the limiting response.
+
 The $7/4$ exponent is itself sharp under the abstract second-source hypotheses. A [two-channel Gaussian construction](../work/second-vertex-counterexample.md) obeys both critical corrector bounds for every positive pair $(\eta,\rho)$, including the full invariant component. Its perturbation first transfers the source corrector into higher target frequencies with just enough suppression to satisfy the descendant estimate. Its next action shifts the target channel into resonance, producing bath source mass $w_n\sim c_*k_n^{3/2}$ at zero. An explicit bound on the entire complementary response then proves
 
 $$
@@ -495,6 +528,6 @@ The same note proves that nontrivial strictly local Lindblad jumps cannot simult
 
 A sufficient route is to prove an integrable bound on the projected current correlation uniform for small $k$, together with a strictly positive integral at $k=0$. Another is to prove a finite positive projected-current spectral density near zero, uniformly as $k\to0$. Neither condition is currently established for this Hamiltonian in the work or the inspected sources.
 
-The constructive diffusion target still requires a common finite positive limiting primal value. Its unrestricted defect construction has impractical support and generic rank cost. The narrower current-corrector target now requires uniform joint cost only on $\rho=\eta^{2/3}$, and three finite certificates do not establish it. The relative-current theorem supplies controlled pieces, but their coefficients and the rest of the actual descendant remain unknown. Slow-vector and kernel obstructions show why the selected source equations cannot be discarded. Even a bounded joint cost would stop at the conditional $7/4$ scale. The invariant-current, charge-tail, and propagated Ward remainder estimates also remain unresolved.
+The constructive diffusion target still requires a common finite positive limiting primal value. Its unrestricted defect construction has impractical support and generic rank cost. The narrower current-corrector target requires uniform joint cost only on $\rho=\eta^{2/3}$, and three finite certificates do not establish it. Exact contact primitives and the endpoint normal form remove several source contributions, but the combined stress-plus-complement response remains unknown. The saved projections identify that complement without determining its spectral behavior. Slow-vector and kernel obstructions show why the selected source equations cannot be discarded. Even a bounded joint cost would stop at the conditional $7/4$ scale. The invariant-current, charge-tail, and propagated Ward remainder estimates also remain unresolved.
 
 The partial derivations are recorded with their arguments and computational checks; the target proposition is not being claimed solved. No independent full proof review has been performed.
