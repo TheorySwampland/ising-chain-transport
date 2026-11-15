@@ -1,6 +1,6 @@
 # Tensor commutator
 
-The [tensor operator implementation](tensor_operator.py) applies the complete finite-momentum generator $\delta_k=Q\,i[H,\cdot]_kQ$ to matrix-product trial vectors without enumerating the anchored-word basis. It preserves the fixed density projection, exact rational tangent phases, and every exterior row of support $R+1$. This removes exponential basis storage for a fixed-rank trial and one commutator action. It does not yet give a controlled low-rank optimizer or an all-scale trial family.
+The [tensor operator implementation](tensor_operator.py) applies the complete finite-momentum generator $\delta_k=Q\,i[H,\cdot]_kQ$ to matrix-product trial vectors without enumerating the anchored-word basis. It preserves the fixed density projection, exact rational tangent phases, and every exterior row of support $R+1$. This removes exponential basis storage for a fixed-rank trial and one commutator action. Subsequent [global](tensor-optimizer.md) and [corewise](tensor-core-optimizer.md) optimizers select physical trials using this action; no all-scale low-rank accuracy theorem is established.
 
 ## Representation
 
@@ -71,7 +71,7 @@ The production action uses no floating-point trigonometric evaluation and no ten
 
 The main functions are `TT.word(word, span)`, `combine`, `project_q`, `raw_delta(vector, t)`, and `projected_delta(vector, t)`. Physical indices follow the existing low-bit-first integer-word encoding: `11` is $ZY$ and `15` is $ZZ$. `density(span)` and `source(span)` construct the fixed density and the source $u=|ZY\rangle$.
 
-The [tensor certificate implementation](tensor_certificate.py) consumes the same exact cores and lazy sums. Its contractions compute norms, overlaps, and the two independent first-order defects directly, including the exterior support. Numerical optimization and compression can select trial cores in a future extension; rounding the cores to rationals and recomputing the full defects must remain the certification boundary.
+The [tensor certificate implementation](tensor_certificate.py) consumes the same exact cores and lazy sums. Its contractions compute norms, overlaps, and the two independent first-order defects directly, including the exterior support. The subsequent numerical optimizers select trial cores, then round them to rationals and recompute the full defects for certification.
 
 ## Check
 

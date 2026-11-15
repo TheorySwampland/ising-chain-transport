@@ -1,0 +1,282 @@
+{
+  "shell": [
+    {
+      "span": 1,
+      "phase": [
+        1,
+        0,
+        1
+      ],
+      "input_dimension": 3,
+      "nonzero_output_rows": 4,
+      "squared_singular_value_multiplicity": {
+        "0": 1,
+        "4": 0,
+        "8": 2
+      },
+      "largest_squared_singular_value_exact": 8
+    },
+    {
+      "span": 1,
+      "phase": [
+        3,
+        4,
+        5
+      ],
+      "input_dimension": 3,
+      "nonzero_output_rows": 4,
+      "squared_singular_value_multiplicity": {
+        "0": 1,
+        "4": 0,
+        "8": 2
+      },
+      "largest_squared_singular_value_exact": 8
+    },
+    {
+      "span": 2,
+      "phase": [
+        1,
+        0,
+        1
+      ],
+      "input_dimension": 9,
+      "nonzero_output_rows": 10,
+      "squared_singular_value_multiplicity": {
+        "0": 3,
+        "4": 0,
+        "8": 6
+      },
+      "largest_squared_singular_value_exact": 8
+    },
+    {
+      "span": 2,
+      "phase": [
+        3,
+        4,
+        5
+      ],
+      "input_dimension": 9,
+      "nonzero_output_rows": 10,
+      "squared_singular_value_multiplicity": {
+        "0": 3,
+        "4": 0,
+        "8": 6
+      },
+      "largest_squared_singular_value_exact": 8
+    },
+    {
+      "span": 3,
+      "phase": [
+        1,
+        0,
+        1
+      ],
+      "input_dimension": 36,
+      "nonzero_output_rows": 44,
+      "squared_singular_value_multiplicity": {
+        "0": 8,
+        "4": 8,
+        "8": 20
+      },
+      "largest_squared_singular_value_exact": 8
+    },
+    {
+      "span": 3,
+      "phase": [
+        3,
+        4,
+        5
+      ],
+      "input_dimension": 36,
+      "nonzero_output_rows": 44,
+      "squared_singular_value_multiplicity": {
+        "0": 8,
+        "4": 8,
+        "8": 20
+      },
+      "largest_squared_singular_value_exact": 8
+    },
+    {
+      "span": 4,
+      "phase": [
+        1,
+        0,
+        1
+      ],
+      "input_dimension": 144,
+      "nonzero_output_rows": 176,
+      "squared_singular_value_multiplicity": {
+        "0": 32,
+        "4": 32,
+        "8": 80
+      },
+      "largest_squared_singular_value_exact": 8
+    },
+    {
+      "span": 4,
+      "phase": [
+        3,
+        4,
+        5
+      ],
+      "input_dimension": 144,
+      "nonzero_output_rows": 176,
+      "squared_singular_value_multiplicity": {
+        "0": 32,
+        "4": 32,
+        "8": 80
+      },
+      "largest_squared_singular_value_exact": 8
+    },
+    {
+      "span": 5,
+      "phase": [
+        1,
+        0,
+        1
+      ],
+      "input_dimension": 576,
+      "nonzero_output_rows": 704,
+      "squared_singular_value_multiplicity": {
+        "0": 128,
+        "4": 128,
+        "8": 320
+      },
+      "largest_squared_singular_value_exact": 8
+    },
+    {
+      "span": 5,
+      "phase": [
+        3,
+        4,
+        5
+      ],
+      "input_dimension": 576,
+      "nonzero_output_rows": 704,
+      "squared_singular_value_multiplicity": {
+        "0": 128,
+        "4": 128,
+        "8": 320
+      },
+      "largest_squared_singular_value_exact": 8
+    },
+    {
+      "span": 6,
+      "phase": [
+        1,
+        0,
+        1
+      ],
+      "input_dimension": 2304,
+      "nonzero_output_rows": 2816,
+      "squared_singular_value_multiplicity": {
+        "0": 512,
+        "4": 512,
+        "8": 1280
+      },
+      "largest_squared_singular_value_exact": 8
+    },
+    {
+      "span": 6,
+      "phase": [
+        3,
+        4,
+        5
+      ],
+      "input_dimension": 2304,
+      "nonzero_output_rows": 2816,
+      "squared_singular_value_multiplicity": {
+        "0": 512,
+        "4": 512,
+        "8": 1280
+      },
+      "largest_squared_singular_value_exact": 8
+    },
+    {
+      "span": 7,
+      "phase": [
+        1,
+        0,
+        1
+      ],
+      "input_dimension": 9216,
+      "nonzero_output_rows": 11264,
+      "squared_singular_value_multiplicity": {
+        "0": 2048,
+        "4": 2048,
+        "8": 5120
+      },
+      "largest_squared_singular_value_exact": 8
+    },
+    {
+      "span": 7,
+      "phase": [
+        3,
+        4,
+        5
+      ],
+      "input_dimension": 9216,
+      "nonzero_output_rows": 11264,
+      "squared_singular_value_multiplicity": {
+        "0": 2048,
+        "4": 2048,
+        "8": 5120
+      },
+      "largest_squared_singular_value_exact": 8
+    }
+  ],
+  "finite_section": [
+    {
+      "span": 3,
+      "t": "1/2",
+      "eta": "4/5",
+      "finite_section_response": 0.27183156996158075,
+      "primal": 0.9207064752622791,
+      "dual": 0.025182002259494463,
+      "boundary_gap": 0.8955244730027845,
+      "interior_defect_norm": 6.0008888995159e-16,
+      "maximum_identity_error": 2.220446049250313e-16,
+      "universal_gap_bound_numeric": 54.26409570077636,
+      "scope": "Floating check of the algebraic boundary identity; no optimized physical bound is asserted."
+    },
+    {
+      "span": 3,
+      "t": "1/4",
+      "eta": "4/17",
+      "finite_section_response": 0.3966216101554889,
+      "primal": 17.630152185523688,
+      "dual": -4.756980408289688,
+      "boundary_gap": 22.387132593813377,
+      "interior_defect_norm": 1.3581526478099962e-15,
+      "maximum_identity_error": 3.552713678800501e-15,
+      "universal_gap_bound_numeric": 2356.425975420507,
+      "scope": "Floating check of the algebraic boundary identity; no optimized physical bound is asserted."
+    },
+    {
+      "span": 4,
+      "t": "1/2",
+      "eta": "4/5",
+      "finite_section_response": 0.28032152390405557,
+      "primal": 0.6027358418103308,
+      "dual": 0.08592134239574473,
+      "boundary_gap": 0.516814499414586,
+      "interior_defect_norm": 2.1935116840860965e-15,
+      "maximum_identity_error": 1.942890293094024e-16,
+      "universal_gap_bound_numeric": 47.11347331556825,
+      "scope": "Floating check of the algebraic boundary identity; no optimized physical bound is asserted."
+    },
+    {
+      "span": 4,
+      "t": "1/4",
+      "eta": "4/17",
+      "finite_section_response": 0.39201719714953415,
+      "primal": 12.119640460233075,
+      "dual": -6.872851325621657,
+      "boundary_gap": 18.99249178585473,
+      "interior_defect_norm": 4.354350406300168e-15,
+      "maximum_identity_error": 1.7763568394002505e-15,
+      "universal_gap_bound_numeric": 2260.428812390183,
+      "scope": "Floating check of the algebraic boundary identity; no optimized physical bound is asserted."
+    }
+  ]
+}

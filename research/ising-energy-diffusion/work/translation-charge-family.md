@@ -271,6 +271,8 @@ Summing the squares of (17), using (16), and dividing the projection norm by $N$
 
 ## Unrestricted spectral functions
 
+A subsequent [quantitative Hermite estimate](growing-energy-degree.md) extends the exclusion to $D(N)\le c\log N$ for every $c<0.1001278766$, with explicit finite-size conditions and uniform exponential suppression of the optimized witness. The following limitation still applies to arbitrary spectral resolution.
+
 The preceding proof is not uniform in $D$. Growing polynomial degree or arbitrary spectral resolution can evade both the finite-moment conditioning and the fixed-degree coefficient estimates. For illustration, suppose every energy at momentum $q\ne0,\pi$ has only its reflection pair $\pm q$, and the energy eigenstates at the reflection-invariant momenta are nondegenerate. Assigning
 
 $$

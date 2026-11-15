@@ -1,0 +1,185 @@
+{
+  "row": [
+    {
+      "support_dimension": 1,
+      "eta": "1/2",
+      "beta": "1",
+      "optimal_primal_exact": "2",
+      "optimal_dual_exact": "2/5",
+      "minimum_gap_exact": "8/5",
+      "exact_normal_equation_check": true
+    },
+    {
+      "support_dimension": 1,
+      "eta": "1/10",
+      "beta": "1",
+      "optimal_primal_exact": "10",
+      "optimal_dual_exact": "10/101",
+      "minimum_gap_exact": "1000/101",
+      "exact_normal_equation_check": true
+    },
+    {
+      "support_dimension": 2,
+      "eta": "1/2",
+      "beta": "1",
+      "optimal_primal_exact": "10/9",
+      "optimal_dual_exact": "2/5",
+      "minimum_gap_exact": "32/45",
+      "exact_normal_equation_check": true
+    },
+    {
+      "support_dimension": 2,
+      "eta": "1/10",
+      "beta": "1",
+      "optimal_primal_exact": "1010/201",
+      "optimal_dual_exact": "10/101",
+      "minimum_gap_exact": "100000/20301",
+      "exact_normal_equation_check": true
+    },
+    {
+      "support_dimension": 3,
+      "eta": "1/2",
+      "beta": "1",
+      "optimal_primal_exact": "10/9",
+      "optimal_dual_exact": "18/29",
+      "minimum_gap_exact": "128/261",
+      "exact_normal_equation_check": true
+    },
+    {
+      "support_dimension": 3,
+      "eta": "1/10",
+      "beta": "1",
+      "optimal_primal_exact": "1010/201",
+      "optimal_dual_exact": "2010/10301",
+      "minimum_gap_exact": "10000000/2070501",
+      "exact_normal_equation_check": true
+    },
+    {
+      "support_dimension": 4,
+      "eta": "1/2",
+      "beta": "1",
+      "optimal_primal_exact": "58/65",
+      "optimal_dual_exact": "18/29",
+      "minimum_gap_exact": "512/1885",
+      "exact_normal_equation_check": true
+    },
+    {
+      "support_dimension": 4,
+      "eta": "1/10",
+      "beta": "1",
+      "optimal_primal_exact": "103010/30401",
+      "optimal_dual_exact": "2010/10301",
+      "minimum_gap_exact": "1000000000/313160701",
+      "exact_normal_equation_check": true
+    },
+    {
+      "support_dimension": 5,
+      "eta": "1/2",
+      "beta": "1",
+      "optimal_primal_exact": "58/65",
+      "optimal_dual_exact": "130/181",
+      "minimum_gap_exact": "2048/11765",
+      "exact_normal_equation_check": true
+    },
+    {
+      "support_dimension": 5,
+      "eta": "1/10",
+      "beta": "1",
+      "optimal_primal_exact": "103010/30401",
+      "optimal_dual_exact": "304010/1060501",
+      "minimum_gap_exact": "100000000000/32240290901",
+      "exact_normal_equation_check": true
+    },
+    {
+      "support_dimension": 6,
+      "eta": "1/2",
+      "beta": "1",
+      "optimal_primal_exact": "362/441",
+      "optimal_dual_exact": "130/181",
+      "minimum_gap_exact": "8192/79821",
+      "exact_normal_equation_check": true
+    },
+    {
+      "support_dimension": 6,
+      "eta": "1/10",
+      "beta": "1",
+      "optimal_primal_exact": "10605010/4100601",
+      "optimal_dual_exact": "304010/1060501",
+      "minimum_gap_exact": "10000000000000/4348691461101",
+      "exact_normal_equation_check": true
+    },
+    {
+      "support_dimension": 7,
+      "eta": "1/2",
+      "beta": "1",
+      "optimal_primal_exact": "362/441",
+      "optimal_dual_exact": "882/1165",
+      "minimum_gap_exact": "32768/513765",
+      "exact_normal_equation_check": true
+    },
+    {
+      "support_dimension": 7,
+      "eta": "1/10",
+      "beta": "1",
+      "optimal_primal_exact": "10605010/4100601",
+      "optimal_dual_exact": "41006010/110150701",
+      "minimum_gap_exact": "1000000000000000/451684074671301",
+      "exact_normal_equation_check": true
+    },
+    {
+      "support_dimension": 8,
+      "eta": "1/2",
+      "beta": "1",
+      "optimal_primal_exact": "2330/2929",
+      "optimal_dual_exact": "882/1165",
+      "minimum_gap_exact": "131072/3412285",
+      "exact_normal_equation_check": true
+    },
+    {
+      "support_dimension": 8,
+      "eta": "1/10",
+      "beta": "1",
+      "optimal_primal_exact": "1101507010/520210801",
+      "optimal_dual_exact": "41006010/110150701",
+      "minimum_gap_exact": "100000000000000000/57301584397921501",
+      "exact_normal_equation_check": true
+    },
+    {
+      "support_dimension": 9,
+      "eta": "1/2",
+      "beta": "1",
+      "optimal_primal_exact": "2330/2929",
+      "optimal_dual_exact": "5858/7589",
+      "minimum_gap_exact": "524288/22228181",
+      "exact_normal_equation_check": true
+    },
+    {
+      "support_dimension": 9,
+      "eta": "1/10",
+      "beta": "1",
+      "optimal_primal_exact": "1101507010/520210801",
+      "optimal_dual_exact": "5202108010/11535280901",
+      "minimum_gap_exact": "10000000000000000000/6000777717269211701",
+      "exact_normal_equation_check": true
+    },
+    {
+      "support_dimension": 10,
+      "eta": "1/2",
+      "beta": "1",
+      "optimal_primal_exact": "15178/19305",
+      "optimal_dual_exact": "5858/7589",
+      "minimum_gap_exact": "2097152/146505645",
+      "exact_normal_equation_check": true
+    },
+    {
+      "support_dimension": 10,
+      "eta": "1/10",
+      "beta": "1",
+      "optimal_primal_exact": "115352809010/63556361001",
+      "optimal_dual_exact": "5202108010/11535280901",
+      "minimum_gap_exact": "1000000000000000000000/733140477191896541901",
+      "exact_normal_equation_check": true
+    }
+  ],
+  "scope": "Abstract bounded half-line model, not the physical Ising generator."
+}

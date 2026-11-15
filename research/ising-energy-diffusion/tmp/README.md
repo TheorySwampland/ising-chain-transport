@@ -8,3 +8,7 @@ uv run research/ising-energy-diffusion/tmp/tensor_warmstart_probe.py
 ```
 
 This command regenerates the four seed archives. Final optimized cores and exact response certificates are stored under `../work/`.
+
+## Local quadratic prototype
+
+[tensor_local_cache_probe.py](tensor_local_cache_probe.py) preserves an experimental cached-environment evaluation of a single-core quadratic form. The retained [corewise optimizer](../work/tensor-core-optimizer.md) instead uses a persistent Hessian graph. The prototype is not an execution dependency of the saved physical trials.

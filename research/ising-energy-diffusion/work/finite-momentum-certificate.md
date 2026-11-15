@@ -180,7 +180,7 @@ $$
 
 For fixed $k$, the optimizer curves are continuous in graph norm for $z\in I$. Their images are compact; the weighted graph norms on this interval are equivalent. A finite-cover argument therefore provides one finite support bound for simultaneous approximation over $I$. Choose the two squared approximation errors to tend to zero with $k$. The square-completion identities imply (7), and (4) gives (8). This proves necessity.
 
-This use of the core is existential. A proof of diffusion still needs an explicit family or a proved all-scale bound guaranteeing the required accuracy; fixed-frequency density of local trials is not that bound.
+This use of the core is existential. A subsequent [support estimate](support-resolvent-bound.md) gives an explicit family with defects $o(|k|)$ at support $O(k^{-2}\log(1/|k|))$, uniformly on compact scaled-frequency intervals, without assuming diffusion. It does not prove the common finite positive primal limit (7) and can require exponentially large tensor rank. Fixed-frequency density of local trials and all-scale defect control must both be distinguished from that remaining limiting-value condition.
 
 ## Exact finite-support recipe
 

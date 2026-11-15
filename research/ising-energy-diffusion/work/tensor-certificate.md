@@ -1,6 +1,6 @@
 # Tensor certificate
 
-[tensor_certificate.py](tensor_certificate.py) evaluates the [finite-momentum primal-dual enclosure](finite-momentum-certificate.md) directly on complex tensor trains, using exact integer contractions and rational scalars. Together with [tensor_operator.py](tensor_operator.py), this removes enumeration of the $3\,4^{R-1}$ anchored Pauli coefficients from finite-support certification. Eight physically optimized pairs are now certified below. These finite samples do not construct an all-scale small-momentum family or prove a diffusion limit.
+[tensor_certificate.py](tensor_certificate.py) evaluates the [finite-momentum primal-dual enclosure](finite-momentum-certificate.md) directly on complex tensor trains, using exact integer contractions and rational scalars. Together with [tensor_operator.py](tensor_operator.py), this removes enumeration of the $3\,4^{R-1}$ anchored Pauli coefficients from finite-support certification. Eight initial physically optimized pairs and four subsequent corewise refinements are certified below. These finite samples do not construct an all-scale small-momentum family or prove a diffusion limit.
 
 ## Representation
 
@@ -100,4 +100,23 @@ For example, the strongest retained tensor enclosure in this batch can be recomp
 
 ```sh
 uv run research/ising-energy-diffusion/work/tensor_certificate.py --verify research/ising-energy-diffusion/work/tensor-optimizer-span-ten-bond-sixteen-certificate.trial.json.gz
+```
+
+## Corewise trial
+
+The [corewise quadratic optimizer](tensor-core-optimizer.md) subsequently refined four selected pairs while holding their support and bond limits fixed. The same certificate path rounded these new cores to 28 bits and saved and read back all four exact archives. The original trial archives and [initial index](tensor-physical-certificate.json) remain unchanged; the refinements have a [separate index](tensor-core-physical-certificate.json).
+
+| $t$ | Support | Maximum input bond | Certified memory interval | Exact contraction time |
+| --- | --- | --- | --- | --- |
+| $1/2$ | [6](tensor-core-optimizer-span-six-bond-four-certificate.json) | 4 | $[0.4616525244,\ 0.7655710689]$ | 0.23 s |
+| $1/2$ | [6](tensor-core-optimizer-span-six-bond-eight-certificate.json) | 8 | $[0.5341652793,\ 0.6818501230]$ | 0.54 s |
+| $1/2$ | [8](tensor-core-optimizer-span-eight-bond-sixteen-certificate.json) | 16 | $[0.5782190532,\ 0.6372467928]$ | 4.71 s |
+| $1/4$ | [6](tensor-core-optimizer-quarter-span-six-bond-four-certificate.json) | 4 | $[0.2460824733,\ 2.1613362920]$ | 0.23 s |
+
+Here $z=1$ throughout, and the displayed endpoints are rounded outward. The maximum absolute difference between a reported floating objective and the exact objective of its rounded trial is $1.15\times10^{-11}$ within this four-case refinement batch. All four refined pairs improve both endpoints relative to their respective starting pair, but only modestly. The earlier support-ten, bond-16 pair still gives a tighter interval than the refined support-eight pair; the smaller-momentum interval also remains broad. These results constrain what was gained by the selected local optimization steps, without establishing a fixed-bond optimum or a diffusion limit.
+
+For example, verify the refined support-eight pair with:
+
+```sh
+uv run research/ising-energy-diffusion/work/tensor_certificate.py --verify research/ising-energy-diffusion/work/tensor-core-optimizer-span-eight-bond-sixteen-certificate.trial.json.gz
 ```
