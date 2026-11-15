@@ -1,6 +1,6 @@
 # Ising energy diffusion exploration
 
-Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The Euler-scale energy law is expressed unconditionally through the unknown full invariant subspace. A sharp source perturbation estimate gives conditional compactness at the $|k|^{-3/2}$ time scale, and an additional vertex-source condition would extend freezing to times below $|k|^{-7/4}$. Neither dynamical assumption has been proved for this chain. Repairing tensor truncations in the residual metric improves the smaller-momentum enclosure at unchanged support and rank, but the interval remains broad.
+Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The Euler-scale energy law is expressed unconditionally through the unknown full invariant subspace. Source-corrector estimates give conditional time exponents $3/2$ and $7/4$, now both sharp in their abstract classes. Neither dynamical assumption has been proved for this chain. An exact Ising boundary gauge simplifies the missing descendant estimate to a support-preserving first-letter rotation. Repairing tensor truncations in the residual metric improves the smaller-momentum enclosure at unchanged support and rank, but the interval remains broad.
 
 ## Target
 
@@ -385,6 +385,29 @@ $$
 
 uniformly for small $\eta,\rho$. Equivalently up to constants, the descendant spectral mass obeys $\eta\|\mathbf1_{[-r,r]}(L_0)Va_\eta\|^2\le Cr$. Two exact integrated identities then give uniform energy freezing for $T=o(|k|^{-7/4})$. The analytic difference between the full momentum vertex and $\operatorname{sgn}(k)V$ contributes a smaller explicit remainder. Canonical first correctors remove the known energy component by parity; other invariant components must remain in the condition. The Gaussian dyadic example has descendant cost of order $\eta^{-2}$ at $\rho=\eta$, violating the required $O(\eta^{-1})$ bound even though its initial source is regular. Thus the new hypothesis isolates a real obstruction. It is unproved for the Ising chain and would still stop short of diffusion.
 
+The actual Ising vertex admits a further [bounded gauge reduction](../work/boundary-descendant.md). Let $\Gamma$ select anchored words beginning with $X$ or $Y$. Then
+
+$$
+e^{-ik\Gamma}L_ke^{ik\Gamma}
+=L_0+\sin k\,\mathsf T+(\cos k-1)\mathsf F,
+\qquad \mathsf T|Yw\rangle=-2g|Zw\rangle,
+\quad\mathsf T|Zw\rangle=-2g|Yw\rangle,
+\quad\mathsf T|Xw\rangle=0.
+$$
+
+Both rotated vertices preserve support. The energy vector changes by $O(k)$, uniformly harmless for every time scale, while its first source becomes $v=YZ+hY=-u-\delta_0X/2$. Choosing $a'_\eta=-a_\eta-X/2$ gives residual $-r_\eta$ and exactly $\mathsf Ta'_\eta=-\mathsf Ta_\eta$. Thus the sufficient dynamical estimate can be narrowed to $\eta m_{\mathsf Ta_\eta}(\rho)\le C$ only on $\eta^2\le\rho$. The transfer proof uses parameters in that wedge and retains the cosine vertex. A full-axis estimate would impose additional invariant orthogonality that is unnecessary for this conclusion. An alternative original-gauge family also removes the even-reflection current component by a bounded local primitive. These are exact simplifications of the missing estimate; none supplies its low-frequency bound.
+
+The $7/4$ exponent is itself sharp under the abstract second-source hypotheses. A [two-channel Gaussian construction](../work/second-vertex-counterexample.md) obeys both critical corrector bounds for every positive pair $(\eta,\rho)$, including the full invariant component. Its perturbation first transfers the source corrector into higher target frequencies with just enough suppression to satisfy the descendant estimate. Its next action shifts the target channel into resonance, producing bath source mass $w_n\sim c_*k_n^{3/2}$ at zero. An explicit bound on the entire complementary response then proves
+
+$$
+\langle q,e^{itL_{k_n}/k_n^{7/4}}q\rangle
+\longrightarrow\cos(\sqrt{c_*}\,t),
+\qquad
+c_*=\frac2{\sqrt\pi}\left(\arctan2-\frac\pi4\right).
+$$
+
+A doubled version is exactly even in momentum and replaces $c_*$ by $c_*/2$. Both have Gaussian unperturbed source decay, zero source atom, and a bounded analytic perturbation. All their energy spectral mass escapes every fixed $k^2$ window. Consequently neither a better use of the two-parameter condition nor its stronger full-axis form can universally yield diffusive-scale tightness. Subsequent channel dynamics or additional spin-chain structure must be controlled. These counterexamples do not realize the Ising Pauli commutator and do not refute the target.
+
 Rapid zero-momentum current decay alone remains insufficient. An [exact abstract operator-family example](../work/gaussian-current-counterexample.md) has Gaussian current correlation $e^{-t^2/4}$, a positive Green–Kubo value $\sqrt\pi$, and bounded analytic momentum dependence, yet its joint diffusive scaling limit is unrelaxed. Its bath perturbation opens a gap on scale $|k|$. Two intervening bath perturbations undo the Gaussian phase mixing and create a nonintegrable multitime amplitude. This is a counterexample to an abstract inference, not to the Ising proposition.
 
 The [transport-criterion note](../work/transport-criterion-literature.md) proves a more discriminating sufficient condition: absolute integrals of all current-endpoint amplitudes with $n$ bath-perturbation insertions, over their $n+1$ time gaps, must be bounded by $CR^n$ uniformly in the actual small-momentum perturbation. A geometric Dyson bound then gives joint momentum/frequency convergence. Strict positivity of the limiting current integral remains an additional condition. This estimate concerns current-accessible amplitudes rather than the entire bath operator norm, so the full-bath obstruction does not automatically rule it out.
@@ -395,6 +418,6 @@ The same note proves that nontrivial strictly local Lindblad jumps cannot simult
 
 A sufficient route is to prove an integrable bound on the projected current correlation uniform for small $k$, together with a strictly positive integral at $k=0$. Another is to prove a finite positive projected-current spectral density near zero, uniformly as $k\to0$. Neither condition is currently established for this Hamiltonian in the work or the inspected sources.
 
-The constructive target still requires a common finite positive limiting primal value. Uniformly vanishing defects have an explicit unrestricted support construction, but its support and generic rank cost are impractical. Graph-metric repair improves the support-twelve tensor pair without increasing rank; its remaining width cannot yet be apportioned between representation and optimization. Analytically, the Euler reduction leaves the full invariant projection unknown. The next source-specific target is the weighted spectral-window bound for $Va_\eta$; the sharp $3/2$ example shows why the initial source estimate alone cannot supply it. Even two controlled corrector levels would need further information to reach the diffusive scale. The charge-tail result still needs decay of the invariant projection, and the Ward route still needs the propagated current-energy sum and higher-order remainder. None of these missing estimates has been established.
+The constructive target still requires a common finite positive limiting primal value. Uniformly vanishing defects have an explicit unrestricted support construction, but its support and generic rank cost are impractical. Graph-metric repair improves the support-twelve tensor pair without increasing rank; its remaining width cannot yet be apportioned between representation and optimization. Analytically, the Euler reduction leaves the full invariant projection unknown. The next source-specific target is the weighted Abel bound for the support-preserving descendant $\mathsf Ta_\eta$ on the boundary-gauge wedge. Even two controlled corrector levels would need further information to reach the diffusive scale. The charge-tail result still needs decay of the invariant projection, and the Ward route still needs the propagated current-energy sum and higher-order remainder. None of these missing estimates has been established.
 
 The partial derivations are recorded with their arguments and computational checks; the target proposition is not being claimed solved. No independent full proof review has been performed.

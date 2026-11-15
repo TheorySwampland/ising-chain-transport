@@ -1,6 +1,6 @@
 # Transfer through a second source corrector
 
-Date: 2026-11-15. Status: conditional theorem and analytic diagnosis of the sharp comparison family. A critical corrector for the source produced by the momentum perturbation extends energy freezing from $o(|k|^{-3/2})$ to $o(|k|^{-7/4})$. The added source-family condition has not been proved for the Ising Hamiltonian.
+Date: 2026-11-15. Status: conditional theorem and analytic diagnosis of comparison families. A critical corrector for the source produced by the momentum perturbation extends energy freezing from $o(|k|^{-3/2})$ to $o(|k|^{-7/4})$. A subsequent [two-channel construction](second-vertex-counterexample.md) proves this new exponent sharp even under the full two-parameter hypothesis. The added source-family condition has not been proved for the Ising Hamiltonian.
 
 ## Two-level hypothesis
 
@@ -281,6 +281,8 @@ Neither (1) as an all-scale bound for the actual current nor the descendant cond
 
 Even if both conditions were proved, (7) would still stop short of the diffusive time scale $s^{-2}$. A further iteration would require new estimates on descendants of the second correctors, with all parameter dependence retained. No hierarchy or diffusion theorem is inferred from the two-level result alone.
 
+This limitation is intrinsic to the assumptions: the [second-vertex counterexample](second-vertex-counterexample.md) satisfies both conditions uniformly for all positive parameters yet has a nontrivial cosine limit precisely at $k^{-7/4}$. The target-channel perturbation responsible for this resonance is invisible to the first descendant's zero-momentum cost. Thus improving the estimates in (3) alone cannot establish a universally later onset.
+
 ## Fixed vertex corollary for the Ising chain
 
 For the actual analytic momentum family, it suffices to control the descendants of the fixed derivative $V=\partial_kL_k|_{k=0}$, rather than every $W_k$. In the [common anchored representation](memory-kernel.md), put
@@ -337,3 +339,5 @@ $$
 Here $\eta^{-1/2}\le\sqrt T$ controls the first endpoint term, $\sqrt\eta\le T^{-1/2}+s^{3/4}$ controls the initial residual, and $\eta^{-1/2}\le s^{-3/4}$ controls the descendant and remainder. Every term vanishes when $T=o(s^{-7/4})$. Thus the same compact-uniform freezing conclusion (7) follows from (17), without assuming the full momentum-uniform condition (2).
 
 Condition (17), or its equivalent weighted spectral-window estimate for $Va_\eta$, is the sufficient next source-specific estimate for this chain. It remains unproved; the deterministic $E_k$ remainder requires no new dynamical assumption.
+
+The subsequent [bounded boundary gauge](boundary-descendant.md) narrows this actual-Ising target further. It replaces the momentum vertex by a support-preserving first-letter operator $\mathsf T$, preserves its descendant after an explicit local change of initial corrector, and needs the weighted Abel estimate only on $\eta^2\le\rho$. Its exact cosine vertex and endpoint-gauge error are retained. The new source estimate is still unproved.
