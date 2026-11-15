@@ -1,0 +1,125 @@
+{
+  "status": "PASS",
+  "g": "7/5",
+  "h": "1809/2000",
+  "chi": "15112481/4000000",
+  "separation": 4,
+  "normalization": "Pair q0 q4 and current-energy sum are unnormalized; divide their overlaps by chi for the packet maps in even-pair-source.md.",
+  "checked": [
+    "direct endpoint W action",
+    "current-energy/derivative/gradient decomposition",
+    "W-pair norm",
+    "actual current-orbit first nonzero coupling at order 14",
+    "thermal fourth derivative -32 g^4 h^2"
+  ],
+  "record": [
+    {
+      "order": 0,
+      "pauli_terms": 2,
+      "W_pair_current_overlap": "0",
+      "current_energy_sum_overlap": "0",
+      "thermal_current_overlap": "0"
+    },
+    {
+      "order": 1,
+      "pauli_terms": 2,
+      "W_pair_current_overlap": "0",
+      "current_energy_sum_overlap": "0",
+      "thermal_current_overlap": "0"
+    },
+    {
+      "order": 2,
+      "pauli_terms": 4,
+      "W_pair_current_overlap": "0",
+      "current_energy_sum_overlap": "0",
+      "thermal_current_overlap": "0"
+    },
+    {
+      "order": 3,
+      "pauli_terms": 6,
+      "W_pair_current_overlap": "0",
+      "current_energy_sum_overlap": "0",
+      "thermal_current_overlap": "0"
+    },
+    {
+      "order": 4,
+      "pauli_terms": 10,
+      "W_pair_current_overlap": "0",
+      "current_energy_sum_overlap": "0",
+      "thermal_current_overlap": "-7857226881/78125000"
+    },
+    {
+      "order": 5,
+      "pauli_terms": 20,
+      "W_pair_current_overlap": "0",
+      "current_energy_sum_overlap": "0"
+    },
+    {
+      "order": 6,
+      "pauli_terms": 34,
+      "W_pair_current_overlap": "0",
+      "current_energy_sum_overlap": "0"
+    },
+    {
+      "order": 7,
+      "pauli_terms": 56,
+      "W_pair_current_overlap": "0",
+      "current_energy_sum_overlap": "0"
+    },
+    {
+      "order": 8,
+      "pauli_terms": 104,
+      "W_pair_current_overlap": "0",
+      "current_energy_sum_overlap": "0"
+    },
+    {
+      "order": 9,
+      "pauli_terms": 160,
+      "W_pair_current_overlap": "0",
+      "current_energy_sum_overlap": "0"
+    },
+    {
+      "order": 10,
+      "pauli_terms": 272,
+      "W_pair_current_overlap": "0",
+      "current_energy_sum_overlap": "0"
+    },
+    {
+      "order": 11,
+      "pauli_terms": 412,
+      "W_pair_current_overlap": "0",
+      "current_energy_sum_overlap": "0"
+    },
+    {
+      "order": 12,
+      "pauli_terms": 698,
+      "W_pair_current_overlap": "0",
+      "current_energy_sum_overlap": "0"
+    },
+    {
+      "order": 13,
+      "pauli_terms": 1046,
+      "W_pair_current_overlap": "0",
+      "current_energy_sum_overlap": "0"
+    },
+    {
+      "order": 14,
+      "pauli_terms": 1720,
+      "W_pair_current_overlap": "10629711112335227136/6103515625",
+      "current_energy_sum_overlap": "-1381234610689629696/6103515625"
+    },
+    {
+      "order": 15,
+      "pauli_terms": 2604,
+      "W_pair_current_overlap": "0",
+      "current_energy_sum_overlap": "0"
+    },
+    {
+      "order": 16,
+      "pauli_terms": 4206,
+      "W_pair_current_overlap": "-115306746781680111701127672/95367431640625",
+      "current_energy_sum_overlap": "-16248879164958537990008844/95367431640625"
+    }
+  ],
+  "meaning": "Exact nonvanishing and algebra checks, not a decay estimate or resummation bound."
+}

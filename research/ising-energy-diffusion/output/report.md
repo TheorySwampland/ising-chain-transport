@@ -1,6 +1,6 @@
 # Ising energy diffusion exploration
 
-Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The work now supplies current-specific propagation bounds, an exact density-gauge identity, and a certified upper bound on persistent current weight. The central gaps are the even composite-energy source at low frequency, propagation beyond the locality time scale, and uniform control of higher momentum terms.
+Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The surviving even source is now an explicit propagated current-energy sum, and a sharp variational principle translates finite positive zero-momentum response into an all-scale corrector problem. Neither that propagation estimate nor the required all-scale construction has been proved; higher momentum control also remains open.
 
 ## Target
 
@@ -110,6 +110,8 @@ At the operator level, the separated-pair subspace has an exact self-energy with
 
 The [odd-source bound](../work/pair-source-control.md) goes beyond static Krylov identities: a normalized smooth pair packet of separation scale $L$ overlaps the full evolved symmetric current by only $O(L^{-1})$, uniformly for all times. It follows from an exact reflection-gradient identity. The physical center-motion vertex, however, changes the current source to reflection even; that source is not covered by the suppression. This identifies the remaining part of the curvature problem more narrowly.
 
+The [even-source decomposition](../work/even-pair-source.md) now separates that source into a current-energy sum, a time derivative, and a relative gradient. The latter two have explicit resolvent bounds. The remaining response is $\mathcal C^\dagger(\eta-iK_0)^{-1}j$, where $\mathcal C$ embeds the sum of the two separated current-energy orientations. An exact commutator calculation finds nonzero overlap with the actual current orbit at order fourteen, ruling out an identically zero-source shortcut. A related thermal current insertion is also nonzero. The transformed second vertex and its local contact correction are retained; these nonzero couplings do not by themselves prove a low-frequency singularity.
+
 The [pair energy inequality](../work/pair-energy-bound.md) gives a uniform gradient-resolvent bound in the complementary bath's own dissipation metric. Locality supplies only a coercivity lower bound of order $\eta$, which leaves an ordinary bound of order $1/\eta$. A passive model with the same gradient structure saturates this order, so positivity alone cannot improve it. Actual time-derivative sources, including the current-gauge difference, enjoy a stronger $O(\eta)$ pair-mediated correction.
 
 The [cluster-propagation comparison](../work/cluster-propagation.md) controls independent, symmetrized packet propagation with error of the form
@@ -204,6 +206,23 @@ This improves the $0.3946732408787138$ bound obtained from the 28 exact Lanczos 
 
 The same correctors bound finite frequency windows. An all-scale construction with primitive norm $O(\eta^{-1/2})$ and residual $O(\eta^{1/2})$ would give a uniform Abel-response upper bound. Such a construction has not been obtained from the finite data.
 
+The [sharp variational principle](../work/corrector-variational.md) strengthens this into matching primal and dual formulas. For the unnormalized current response $f=(\chi/g^2)F_J$,
+
+$$
+f(\eta)=\inf_a\left[\eta\|a\|^2+\eta^{-1}\|j-\delta a\|^2\right].
+$$
+
+If $E(A)$ is the globally optimal residual among primitives of norm at most $A$, then
+
+$$
+f(\eta)\to c\in(0,\infty)
+\quad\Longleftrightarrow\quad A E(A)\to c/2.
+$$
+
+The exact primal-dual gap is a sum of two defect norms. This provides a precise constructive target, but the saved support-limited samples are only upper bounds on $E(A)$, not its graph. Applying the sharper primal bound to those existing samples improves the certified finite-frequency upper endpoint to $F_J(0.3)\le1.130235579752$; it still supplies no zero-frequency limit.
+
+The [ansatz analysis](../work/corrector-ansatz.md) closes two simple constructions: arbitrary two-spin primitives at any separation cannot improve beyond the exact residual fraction $g^2/(g^2+h^2)$, and inverse expansion around the diagonal Hamiltonian encounters an exact resonant component at its first correction. The projected inverse is also unbounded with support. The [finite tensor diagnostic](../work/corrector-structure.md) shows moderate compressibility of the saved multi-spin primitive: rank 128 before symmetry projection nearly retains its certificate, while small ranks lose much of it. This motivates a regularized tensor variational search, not a claim of a fixed-bond or all-support construction.
+
 ## Transfer limitation
 
 Rapid zero-momentum current decay alone remains insufficient. An [exact abstract operator-family example](../work/gaussian-current-counterexample.md) has Gaussian current correlation $e^{-t^2/4}$, a positive Green–Kubo value $\sqrt\pi$, and bounded analytic momentum dependence, yet its joint diffusive scaling limit is unrelaxed. Its bath perturbation opens a gap on scale $|k|$. Two intervening bath perturbations undo the Gaussian phase mixing and create a nonintegrable multitime amplitude. This is a counterexample to an abstract inference, not to the Ising proposition.
@@ -216,6 +235,6 @@ The same note proves that nontrivial strictly local Lindblad jumps cannot simult
 
 A sufficient route is to prove an integrable bound on the projected current correlation uniform for small $k$, together with a strictly positive integral at $k=0$. Another is to prove a finite positive projected-current spectral density near zero, uniformly as $k\to0$. Neither condition is currently established for this Hamiltonian in the work or the inspected sources.
 
-The [momentum-curvature note](../work/momentum-curvature.md) and Ward identity fix the main dynamical target: prove the Abelian current-spreading cancellation above, while controlling the higher-order remainder or the exact even-resolvent resummation. Both momentum vertices must remain. Within the pair route, the even source produced by physical center motion is the specific unresolved endpoint. A complementary constructive route is to prove an all-support corrector estimate, which could settle the necessary zero-atom condition or an Abel upper bound without classifying every invariant. Neither finite residuals nor locality alone supplies those estimates. A Mourre argument remains a distinct conditional route; the excluded full-bath factorization method should not be reused unchanged.
+The [momentum-curvature note](../work/momentum-curvature.md) and Ward identity fix the main dynamical target: prove the Abelian current-spreading cancellation while controlling the higher-order remainder or the exact even-resolvent resummation. Both momentum vertices and their contact terms must remain. Within the pair route, the unresolved object is the propagated current-energy sum isolated above. The constructive alternative is analytic control of the global norm-residual tradeoff, or matching local primal and dual families with vanishing defect gap. Finite tensor compression, decreasing atom bounds, and locality alone do not establish either result. A Mourre argument remains a distinct conditional route; the excluded full-bath factorization method should not be reused unchanged.
 
 The partial derivations are recorded with their arguments and computational checks; the target proposition is not being claimed solved. No independent full proof review has been performed.

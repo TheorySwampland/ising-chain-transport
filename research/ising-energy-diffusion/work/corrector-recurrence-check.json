@@ -1,0 +1,80 @@
+{
+  "g": "7/5",
+  "h": "1809/2000",
+  "diagonal_resonant_vector": {
+    "XY": "1",
+    "YX": "-1",
+    "ZXYZ": "1",
+    "ZYXZ": "-1"
+  },
+  "first_primitive": {
+    "XXZ": "-350/1809",
+    "XZ": "-1000/1809",
+    "YYZ": "-350/1809",
+    "ZX": "1000/1809",
+    "ZXX": "350/1809",
+    "ZYY": "350/1809"
+  },
+  "first_residual": {
+    "XXY": "980/1809",
+    "XY": "1400/1809",
+    "YX": "-1400/1809",
+    "YXX": "-980/1809",
+    "YZZ": "-980/1809",
+    "ZXYZ": "1400/1809",
+    "ZYXZ": "-1400/1809",
+    "ZZY": "980/1809"
+  },
+  "first_residual_norm_squared": "11681600/3272481",
+  "all_distance_two_spin_best_normalized_residual": "7840000/11112481",
+  "diagonal_inverse_first_residual_floor_squared": "7840000/3272481",
+  "single_flip_energy_difference_up_to_sign": [
+    "-2191/1000",
+    "1809/1000",
+    "5809/1000"
+  ],
+  "inverse_neighbor_field_coefficient": {
+    "identity": "9455038000/23024081871",
+    "each_neighbor_Z": "4000000/12727519",
+    "neighbor_ZZ": "-16000000000/23024081871"
+  },
+  "check": {
+    "delta_A": true,
+    "diagonal_delta_C": true,
+    "diagonal_delta_R": true,
+    "diagonal_delta_W": true,
+    "diagonal_resonance": true,
+    "transverse_delta_R": true,
+    "full_resonance_leak": true,
+    "no_zero_energy_single_flip": true,
+    "first_resonant_residual": true,
+    "two_spin_norm_r1": true,
+    "two_spin_target_r1": true,
+    "two_spin_orthogonality_r1": true,
+    "two_spin_norm_r2": true,
+    "two_spin_target_r2": true,
+    "two_spin_orthogonality_r2": true,
+    "two_spin_norm_r3": true,
+    "two_spin_target_r3": true,
+    "two_spin_orthogonality_r3": true,
+    "two_spin_norm_r4": true,
+    "two_spin_target_r4": true,
+    "two_spin_orthogonality_r4": true,
+    "two_spin_norm_r5": true,
+    "two_spin_target_r5": true,
+    "two_spin_orthogonality_r5": true,
+    "two_spin_norm_r6": true,
+    "two_spin_target_r6": true,
+    "two_spin_orthogonality_r6": true,
+    "inverse_neighbor_field": true,
+    "diagonal_odd_primitive_norm_r3": true,
+    "diagonal_odd_transverse_norm_r3": true,
+    "diagonal_odd_primitive_norm_r4": true,
+    "diagonal_odd_transverse_norm_r4": true,
+    "diagonal_odd_primitive_norm_r5": true,
+    "diagonal_odd_transverse_norm_r5": true,
+    "diagonal_odd_primitive_norm_r6": true,
+    "diagonal_odd_transverse_norm_r6": true
+  },
+  "scope": "Finite exact identities; the all-separation, diagonal-resonance, and unbounded-inverse-recursion proofs are in corrector-ansatz.md."
+}

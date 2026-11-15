@@ -1,0 +1,90 @@
+{
+  "span": 10,
+  "result": [
+    {
+      "maximum_tensor_rank": 16,
+      "tensor_rank": [
+        4,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        4
+      ],
+      "relative_coefficient_error": 0.23843244078778014,
+      "primitive_terms": 391682,
+      "optimal_rescaling_exact": "2162985086851073965942426828800/3043944911651849353672161029533",
+      "optimal_rescaling": 0.7105861471314514,
+      "normalized_atom_upper_exact": "7283266322248187317724953543889/15219724558259246768360805147665",
+      "normalized_atom_upper": 0.4785412702029353,
+      "elapsed_seconds": 3.633
+    },
+    {
+      "maximum_tensor_rank": 32,
+      "tensor_rank": [
+        4,
+        16,
+        32,
+        32,
+        32,
+        32,
+        32,
+        16,
+        4
+      ],
+      "relative_coefficient_error": 0.12833759775921794,
+      "primitive_terms": 391682,
+      "optimal_rescaling_exact": "45452284165630910795867593113600/52897828206621226987987281469237",
+      "optimal_rescaling": 0.8592466970116864,
+      "normalized_atom_upper_exact": "97606249268345017499369067372281/264489141033106134939936407346185",
+      "normalized_atom_upper": 0.3690368870611881,
+      "elapsed_seconds": 7.287
+    },
+    {
+      "maximum_tensor_rank": 64,
+      "tensor_rank": [
+        4,
+        16,
+        64,
+        64,
+        64,
+        64,
+        64,
+        16,
+        4
+      ],
+      "relative_coefficient_error": 0.057421453724909255,
+      "primitive_terms": 391682,
+      "optimal_rescaling_exact": "18940427663506798838059892736000/19742845471552794991049343776989",
+      "optimal_rescaling": 0.9593565269402433,
+      "normalized_atom_upper_exact": "23332142966000349956343996204913/78971381886211179964197375107956",
+      "normalized_atom_upper": 0.29545061019217483,
+      "elapsed_seconds": 11.097
+    },
+    {
+      "maximum_tensor_rank": 128,
+      "tensor_rank": [
+        4,
+        16,
+        64,
+        128,
+        128,
+        128,
+        64,
+        16,
+        4
+      ],
+      "relative_coefficient_error": 0.021228731430782823,
+      "primitive_terms": 391682,
+      "optimal_rescaling_exact": "9470329531122731503451111424000/9544793102795809203145388033693",
+      "optimal_rescaling": 0.992198513800025,
+      "normalized_atom_upper_exact": "2589718297990608770841213830789/9544793102795809203145388033693",
+      "normalized_atom_upper": 0.2713226227221251,
+      "elapsed_seconds": 14.964
+    }
+  ],
+  "scope": "Finite tensor-train diagnostic followed by symmetry projection and exact rational residual bound; no all-support MPO claim."
+}
