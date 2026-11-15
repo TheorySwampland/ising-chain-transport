@@ -1,0 +1,266 @@
+{
+  "span": 8,
+  "eta": "1",
+  "rho": "1",
+  "weight": "1",
+  "source": "physical j=(7/5)(YZ-ZY)",
+  "vertex": "C=(T_L-T_R)/2",
+  "normalization": "unscaled J_lambda; no susceptibility or finite-momentum memory prefactor",
+  "energy_projection": false,
+  "dyadic_bits": 44,
+  "sector": {
+    "a": {
+      "even_Y": true,
+      "reflection": -1
+    },
+    "b": {
+      "even_Y": true,
+      "reflection": 1
+    },
+    "x": {
+      "even_Y": false,
+      "reflection": -1
+    },
+    "y": {
+      "even_Y": false,
+      "reflection": 1
+    }
+  },
+  "domain_dimension": {
+    "a": 12097,
+    "b": 12543,
+    "x": 12224,
+    "y": 12288
+  },
+  "output_dimension": {
+    "a": 48705,
+    "b": 49727,
+    "x": 48960,
+    "y": 49216
+  },
+  "matrix_nonzero": {
+    "A": 156832,
+    "B": 159808,
+    "X": 156896,
+    "Y": 159808,
+    "Ca": 16087,
+    "Cy": 16087
+  },
+  "sparse_matrix_bytes": 9164356,
+  "build_seconds": 1.685,
+  "numerical_seconds": 2.223,
+  "solver": {
+    "initial_only": {
+      "label": "initial-only a0",
+      "status": 0,
+      "iterations": 218,
+      "timed_out": false,
+      "normal_residual_norm": 6.902135545181128e-11,
+      "relative_normal_residual": 1.9270894924845166e-11,
+      "mass_scaled_trial_error_upper_estimate": 6.902135545181128e-11,
+      "quadratic_cost_error_upper_estimate": 4.763947508405279e-21,
+      "coercivity": "mass-scaled normal operator >= I; estimates use floating residuals",
+      "elapsed_seconds": 0.073
+    },
+    "posthoc_descendant": {
+      "label": "posthoc b0 for selected a0",
+      "status": 0,
+      "iterations": 235,
+      "timed_out": false,
+      "normal_residual_norm": 1.3022974886725915e-10,
+      "relative_normal_residual": 1.8963358160956194e-11,
+      "mass_scaled_trial_error_upper_estimate": 1.3022974886725915e-10,
+      "quadratic_cost_error_upper_estimate": 1.6959787490029385e-20,
+      "coercivity": "mass-scaled normal operator >= I; estimates use floating residuals",
+      "elapsed_seconds": 0.077
+    },
+    "joint_primal": {
+      "label": "joint a,b",
+      "status": 0,
+      "iterations": 258,
+      "timed_out": false,
+      "normal_residual_norm": 7.054349634608793e-11,
+      "relative_normal_residual": 1.9695879584193018e-11,
+      "mass_scaled_trial_error_upper_estimate": 7.054349634608793e-11,
+      "quadratic_cost_error_upper_estimate": 4.976384876730522e-21,
+      "coercivity": "mass-scaled normal operator >= I; estimates use floating residuals",
+      "elapsed_seconds": 0.191
+    },
+    "independent_dual": {
+      "label": "independent x,y",
+      "status": 0,
+      "iterations": 260,
+      "timed_out": false,
+      "normal_residual_norm": 3.797959320820912e-11,
+      "relative_normal_residual": 1.9182591360165155e-11,
+      "mass_scaled_trial_error_upper_estimate": 3.797959320820912e-11,
+      "quadratic_cost_error_upper_estimate": 1.4424495002610444e-21,
+      "coercivity": "mass-scaled normal operator >= I; estimates use floating residuals",
+      "elapsed_seconds": 0.19
+    }
+  },
+  "focused_check": {},
+  "seed_npz": "research/ising-energy-diffusion/work/joint-descendant-span-six-unit.npz",
+  "numerical_archive": "research/ising-energy-diffusion/work/joint-descendant-span-eight-unit.npz",
+  "joint_adaptation_gain_exact": "1512019029744875089037175166819/154742504910672534362390528000000",
+  "joint_adaptation_gain": 0.009771193962626564,
+  "initial_cost_increase_exact": "75031709381735108687351695717/9671406556917033397649408000000",
+  "weighted_descendant_cost_decrease_exact": "2712526379852636828034802298291/154742504910672534362390528000000",
+  "comparison_scope": "Exact selected-cost comparison; floating coercive residual estimates do not certify globally optimal sequential cost.",
+  "certificate": {
+    "joint": {
+      "observable": "full-space joint descendant variational minimum J_min",
+      "eta": "1",
+      "rho": "1",
+      "weight": "1",
+      "source": "physical j = g(YZ-ZY)",
+      "vertex": "T_- = (T_L-T_R)/2",
+      "g_exact": "7/5",
+      "source_norm_squared_exact": "98/25",
+      "joint_primal_exact": "135441706117427846315841104665469/61897001964269013744956211200000",
+      "joint_dual_exact": "667980196086567818476011396275527/309485009821345068724781056000000",
+      "joint_lower_exact": "667980196086567818476011396275527/309485009821345068724781056000000",
+      "joint_upper_exact": "135441706117427846315841104665469/61897001964269013744956211200000",
+      "joint_gap_exact": "4614167250285706551597063525909/154742504910672534362390528000000",
+      "joint_lower": 2.1583604209850726,
+      "joint_upper": 2.1881787779578348,
+      "joint_gap_upper": 0.029818356972761334,
+      "initial_primal_exact": "81853707855001064587698253525601/38685626227668133590597632000000",
+      "selected_descendant_primal_exact": "22378867747130714877619495122537/309485009821345068724781056000000",
+      "eta_selected_descendant_primal_exact": "22378867747130714877619495122537/309485009821345068724781056000000",
+      "eta_selected_descendant_dual_exact": "21334703642122658163167519646731/309485009821345068724781056000000",
+      "eta_selected_descendant_lower_exact": "21334703642122658163167519646731/309485009821345068724781056000000",
+      "eta_selected_descendant_upper_exact": "22378867747130714877619495122537/309485009821345068724781056000000",
+      "eta_selected_descendant_pair_gap_exact": "522082052504028357225987737903/154742504910672534362390528000000",
+      "weighted_descendant_contribution_exact": "22378867747130714877619495122537/309485009821345068724781056000000",
+      "selected_descendant_source_norm_squared_exact": "190149429923122967913955353/193428131138340667952988160",
+      "initial_residual_norm_squared_exact": "65746999705614905389270257025601/38685626227668133590597632000000",
+      "descendant_residual_norm_squared_exact": "5230077583876299892849493122537/309485009821345068724781056000000",
+      "trial_norm_squared_exact": {
+        "a": "32213416298772318396855993/77371252455336267181195264",
+        "b": "8574395081627207492385001/154742504910672534362390528",
+        "x": "248673750001531009381994025/154742504910672534362390528",
+        "y": "4345810551783376071181063/309485009821345068724781056"
+      },
+      "defect_norm_squared_exact": {
+        "a_stationarity": "983387040044001710055999474801/77371252455336267181195264000000",
+        "b_stationarity": "663250034551529146019070151269/309485009821345068724781056000000",
+        "initial_source": "531327779423418693564769209601/38685626227668133590597632000000",
+        "descendant_source": "380914070456527568432905324537/309485009821345068724781056000000"
+      },
+      "defect_contribution_exact": {
+        "a_stationarity": "983387040044001710055999474801/77371252455336267181195264000000",
+        "b_stationarity": "663250034551529146019070151269/309485009821345068724781056000000",
+        "initial_source": "531327779423418693564769209601/38685626227668133590597632000000",
+        "descendant_source": "380914070456527568432905324537/309485009821345068724781056000000"
+      },
+      "input_span": 8,
+      "full_residual_span": 9,
+      "full_residual_span_bound": 9,
+      "residual_spans": {
+        "initial": 9,
+        "descendant": 9,
+        "a_stationarity": 9,
+        "b_stationarity": 9,
+        "initial_source": 9,
+        "descendant_source": 9
+      },
+      "trial_terms": {
+        "a": 24194,
+        "b": 24640,
+        "x": 24448,
+        "y": 24512
+      },
+      "gap_identity": true,
+      "scope": "J_min enclosure and selected costs; no memory, diffusion, or canonical-descendant identification."
+    },
+    "sequential": {
+      "observable": "full-space joint descendant variational minimum J_min",
+      "eta": "1",
+      "rho": "1",
+      "weight": "1",
+      "source": "physical j = g(YZ-ZY)",
+      "vertex": "T_- = (T_L-T_R)/2",
+      "g_exact": "7/5",
+      "source_norm_squared_exact": "98/25",
+      "joint_primal_exact": "680232568646628981757279873660983/309485009821345068724781056000000",
+      "joint_dual_exact": "667980196086567818476011396275527/309485009821345068724781056000000",
+      "joint_lower_exact": "667980196086567818476011396275527/309485009821345068724781056000000",
+      "joint_upper_exact": "680232568646628981757279873660983/309485009821345068724781056000000",
+      "joint_gap_exact": "765773285003822705079279836591/19342813113834066795298816000000",
+      "joint_lower": 2.1583604209850726,
+      "joint_upper": 2.1979499719204614,
+      "joint_gap_upper": 0.0395895509353879,
+      "initial_primal_exact": "81553581017474124152948846742733/38685626227668133590597632000000",
+      "selected_descendant_primal_exact": "27803920506835988533689099719119/309485009821345068724781056000000",
+      "eta_selected_descendant_primal_exact": "27803920506835988533689099719119/309485009821345068724781056000000",
+      "eta_selected_descendant_dual_exact": "25873194270074663625588167646731/309485009821345068724781056000000",
+      "eta_selected_descendant_lower_exact": "25873194270074663625588167646731/309485009821345068724781056000000",
+      "eta_selected_descendant_upper_exact": "27803920506835988533689099719119/309485009821345068724781056000000",
+      "eta_selected_descendant_pair_gap_exact": "482681559190331227025233018097/77371252455336267181195264000000",
+      "weighted_descendant_contribution_exact": "27803920506835988533689099719119/309485009821345068724781056000000",
+      "selected_descendant_source_norm_squared_exact": "549577690237521317739856657/483570327845851669882470400",
+      "initial_residual_norm_squared_exact": "63025997556221867905509074992733/38685626227668133590597632000000",
+      "descendant_residual_norm_squared_exact": "7508269759004296690509442719119/309485009821345068724781056000000",
+      "trial_norm_squared_exact": {
+        "a": "74110333845009024989759087/154742504910672534362390528",
+        "b": "20295650747831691843179657/309485009821345068724781056",
+        "x": "248673750001531009381994025/154742504910672534362390528",
+        "y": "4345810551783376071181063/309485009821345068724781056"
+      },
+      "defect_norm_squared_exact": {
+        "a_stationarity": "926580679343650400569023483801/77371252455336267181195264000000",
+        "b_stationarity": "742119795653872473570063949269/309485009821345068724781056000000",
+        "initial_source": "826915450740654596361431422233/38685626227668133590597632000000",
+        "descendant_source": "1188606441107452434530868123119/309485009821345068724781056000000"
+      },
+      "defect_contribution_exact": {
+        "a_stationarity": "926580679343650400569023483801/77371252455336267181195264000000",
+        "b_stationarity": "742119795653872473570063949269/309485009821345068724781056000000",
+        "initial_source": "826915450740654596361431422233/38685626227668133590597632000000",
+        "descendant_source": "1188606441107452434530868123119/309485009821345068724781056000000"
+      },
+      "input_span": 8,
+      "full_residual_span": 9,
+      "full_residual_span_bound": 9,
+      "residual_spans": {
+        "initial": 9,
+        "descendant": 9,
+        "a_stationarity": 9,
+        "b_stationarity": 9,
+        "initial_source": 9,
+        "descendant_source": 9
+      },
+      "trial_terms": {
+        "a": 24194,
+        "b": 24640,
+        "x": 24448,
+        "y": 24512
+      },
+      "gap_identity": true,
+      "scope": "J_min enclosure and selected costs; no memory, diffusion, or canonical-descendant identification."
+    }
+  },
+  "exact_archive": "research/ising-energy-diffusion/work/joint-descendant-span-eight-unit-trial.json.gz",
+  "verification": {
+    "archive": "research/ising-energy-diffusion/work/joint-descendant-span-eight-unit-trial.json.gz",
+    "exact": true,
+    "decoded_trial_count": 6,
+    "verified_case": [
+      {
+        "case": "joint",
+        "joint_lower": 2.1583604209850726,
+        "joint_upper": 2.1881787779578348,
+        "full_residual_span": 9
+      },
+      {
+        "case": "sequential",
+        "joint_lower": 2.1583604209850726,
+        "joint_upper": 2.1979499719204614,
+        "full_residual_span": 9
+      }
+    ],
+    "elapsed_seconds": 1.5229637501761317
+  },
+  "elapsed_seconds": 6.336
+}

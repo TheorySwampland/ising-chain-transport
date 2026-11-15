@@ -1,6 +1,6 @@
 # Ising energy diffusion exploration
 
-Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The Euler-scale energy law is expressed unconditionally through the unknown full invariant subspace. Source-corrector estimates give conditional time exponents $3/2$ and $7/4$, both sharp in their abstract classes. An exact balanced Ising gauge now removes an unnecessary descendant component and retains the physical current as a fixed source. New slow vectors rule out a uniform channel bound even in the remaining symmetry sector, while an exact joint certificate isolates a constructive source-specific target. None of the required all-scale dynamical estimates is proved.
+Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. An unconditional bounded Abel response is now proved for each separated relative-current source, with explicit local correctors. The full current descendant is not yet controlled. The joint-corrector route has been reduced to one frequency curve and implemented with exact certificates at three finite cases. Source-corrector estimates still give only conditional time exponents $3/2$ and $7/4$, both sharp in their abstract classes; none proves the requested diffusion limit.
 
 ## Target
 
@@ -437,7 +437,42 @@ J_\lambda(a,b)=\eta\|a\|^2+\eta^{-1}\|j-\delta_0a\|^2
 +\lambda\eta\left[\rho\|b\|^2+\rho^{-1}\|Ca-\delta_0b\|^2\right].
 $$
 
-It has a matching dual and an exact gap of four first-order defect squares, retaining every exterior commutator term. Pointwise transfer permits selecting both trials anew at each parameter pair, so this approach avoids approximating a prescribed canonical first corrector. A separate three-pair stationary certificate handles that canonical question and removes linear first-corrector error. Retained small-frequency current enclosures have overly broad conservative error budgets for the latter method near $\rho=\eta^2$, and no new descendant solve was launched. A uniform bound on selected $J_\lambda$ remains an unproved source-specific target.
+It has a matching dual and an exact gap of four first-order defect squares, retaining every exterior commutator term. Pointwise transfer permits selecting both trials anew at each parameter pair, so this approach avoids approximating a prescribed canonical first corrector. A separate three-pair stationary certificate handles that canonical question and removes linear first-corrector error. Retained small-frequency current enclosures have overly broad conservative error budgets for the latter method near $\rho=\eta^2$, so the subsequent implementation uses the flexible joint problem. A uniform bound on selected $J_\lambda$ remains an unproved source-specific target.
+
+The [single-curve estimate](../work/joint-transfer-curve.md) removes another unnecessary uniformity requirement. With $s=2|\sin(k/2)|$, it suffices to bound
+
+$$
+K(s)=\inf_{a,b}J_1(a,b)\big|_{\eta=s^{3/2},\ \rho=s}.
+$$
+
+This one bound also supplies initial current criticality. The exact displacement estimate is
+
+$$
+\sup_{|t|\le T}\|(e^{it\widehat L_k}-I)E_k\|^2
+\le K(s)\left[s^{1/2}(2+gs^2T)^2
++s^{3/2}(2+4gsT)^2+2s^{7/2}T^2\right].
+$$
+
+Hence bounded $K(s)$ would give freezing for $T=o(s^{-7/4})$, with no bound required elsewhere in the two-frequency wedge. It remains weaker than diffusion. A [positive Schur formula](../work/joint-source-schur.md) identifies the exact adjustment of the canonical first vector. Using the local identity $\delta j=2hC(XY+YX)$, uniform joint cost becomes an $O(\eta)$ stability condition for one fixed local-source matrix element under a positive penalty. Its scalar coefficient tends to zero, but its resolvent is singular; ordinary perturbation norms do not prove that stability.
+
+The [complete sparse implementation](../work/joint-descendant.md) now certifies this joint minimum with independently selected primal and dual trials. At support eight, with outward-rounded endpoints,
+
+| $(\eta,\rho)$ | Certified joint minimum $\mathcal J_1$ |
+| --- | --- |
+| $(1,1)$ | $[2.158360420985,2.188178777958]$ |
+| $(8/27,4/9)$ | $[2.551900156215,4.712320362025]$ |
+
+The second point lies exactly on $\rho=\eta^{2/3}$. A support-six unit-point reference is also retained. Every case saves and exactly reloads all four joint trials and the two sequential comparison trials, with full exterior residuals. These quantities are joint variational costs, not memory values or diffusion coefficients. Joint selection modestly improves all three same-support sequential pairs. At the unit point it also certifiably reduces the response of the selected descendant source, rather than merely its numerical upper bound. Comparison with the existing current certificate proves an unrestricted extra joint cost in $[0.062433581775,0.101996691864]$. The Schur secant inequality then gives a separate canonical descendant enclosure $H_{\rm can}(1,1)\in[0.062433581775,0.901650756076]$, without another source solve. At the smaller point, the selected upper cost splits into $4.63933494648$ from the initial corrector and $0.07298541554$ from its weighted descendant; its broad enclosure does not demonstrate descendant divergence.
+
+There is now a positive analytic result for part of that descendant sector. For $r\ge4$, let $P_r=e_0e_r$ and $\mathcal D_r=j_0e_r-e_0j_{r+1}$. Their exact continuity difference is $\delta_0P_r=\mathcal D_r-\mathcal D_{r-1}$. The [relative-current theorem](../work/relative-current-bound.md) proves
+
+$$
+\boxed{\sup_{\rho>0}m_{\mathcal D_r}(\rho)\le2g\chi^{3/2}.}
+$$
+
+Exact static Gram bounds control the two packet maps by $\chi$ and $2g\sqrt\chi$. Applying a discrete trace inequality to $\langle\mathcal D_{r+n},w\rangle$ yields the homogeneous source inequality needed for the displayed Abel bound. Each fixed $\mathcal D_r$ therefore has zero invariant weight, linearly bounded low-frequency spectral mass, and integrated norm squared at most $10g\chi^{3/2}T$. A triangular sum of the local $P_r$ gives explicit critical correctors with support of order $1/\rho$. No transport or mixing assumption enters these results.
+
+The same bound controls packets by $2g\chi^{3/2}\|f\|_1^2$, and a zero-sum packet is an exact time derivative with Abel cost at most $\rho\chi^2\|F\|_2^2$, where $F$ is its discrete primitive. The forced bounded local $XY+YX$ component of $Ca_\eta$ contributes only $O(\eta^{1/3})$ to the weighted cost on the single curve, without any assumption on its invariant part. What remains is a uniform decomposition of the actual descendant into these controlled pieces and a controlled remainder. Neither an $\ell^1$ coefficient estimate nor that remainder bound has been proved.
 
 The $7/4$ exponent is itself sharp under the abstract second-source hypotheses. A [two-channel Gaussian construction](../work/second-vertex-counterexample.md) obeys both critical corrector bounds for every positive pair $(\eta,\rho)$, including the full invariant component. Its perturbation first transfers the source corrector into higher target frequencies with just enough suppression to satisfy the descendant estimate. Its next action shifts the target channel into resonance, producing bath source mass $w_n\sim c_*k_n^{3/2}$ at zero. An explicit bound on the entire complementary response then proves
 
@@ -460,6 +495,6 @@ The same note proves that nontrivial strictly local Lindblad jumps cannot simult
 
 A sufficient route is to prove an integrable bound on the projected current correlation uniform for small $k$, together with a strictly positive integral at $k=0$. Another is to prove a finite positive projected-current spectral density near zero, uniformly as $k\to0$. Neither condition is currently established for this Hamiltonian in the work or the inspected sources.
 
-The constructive target still requires a common finite positive limiting primal value. Uniformly vanishing defects have an explicit unrestricted support construction, but its support and generic rank cost are impractical. Graph-metric repair improves the support-twelve tensor pair without increasing rank; its remaining width cannot yet be apportioned between representation and optimization. Analytically, the Euler reduction leaves the full invariant projection unknown. The narrower source target is now the balanced descendant $Ca_\eta^j$ on the frequency wedge, or a uniformly bounded selected joint corrector cost. The new slow vectors and kernel witness show why source information cannot be dropped. Even two controlled corrector levels would need further information to reach diffusion. The charge-tail and propagated Ward remainder estimates also remain unproved.
+The constructive diffusion target still requires a common finite positive limiting primal value. Its unrestricted defect construction has impractical support and generic rank cost. The narrower current-corrector target now requires uniform joint cost only on $\rho=\eta^{2/3}$, and three finite certificates do not establish it. The relative-current theorem supplies controlled pieces, but their coefficients and the rest of the actual descendant remain unknown. Slow-vector and kernel obstructions show why the selected source equations cannot be discarded. Even a bounded joint cost would stop at the conditional $7/4$ scale. The invariant-current, charge-tail, and propagated Ward remainder estimates also remain unresolved.
 
 The partial derivations are recorded with their arguments and computational checks; the target proposition is not being claimed solved. No independent full proof review has been performed.
