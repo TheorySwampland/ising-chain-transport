@@ -130,3 +130,5 @@ The scalar-only summary can be regenerated without another solve:
 ```sh
 uv run research/ising-energy-diffusion/work/relative_remainder_solver.py --summarize-existing
 ```
+
+The later [local source extension](local-remainder-response.md) jointly projects out the full relative-current channel and the five controlled local sources, including $YYY$. It uses the same first trials and preserves these earlier source definitions and archives. The enlarged source has a provably smaller response at the unit point; at the curve point the two certified intervals overlap.

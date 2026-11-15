@@ -1,0 +1,49 @@
+{
+  "g": "7/5",
+  "h": "1809/2000",
+  "check": {
+    "expanded_equals_compact_inverse": true,
+    "delta_inverse_equals_YYY": true,
+    "base_cancellation_identity": true,
+    "span_three_obstruction_identity": true,
+    "vertex_primitive_derivative": true
+  },
+  "inverse": {
+    "Z": "-1549173/27440000",
+    "XX": "1809/28000",
+    "XZ": "-1549173/39200000",
+    "YY": "2370827/50652000",
+    "ZX": "-1549173/39200000",
+    "ZZ": "-4914204456071/66185280000000",
+    "XXZ": "1/14",
+    "YXY": "-200/1809",
+    "YYZ": "1/7",
+    "ZXX": "1/14",
+    "ZXZ": "-2370827/17728200",
+    "ZYY": "1/7",
+    "ZZZ": "1/7",
+    "ZXXZ": "1000/12663"
+  },
+  "inverse_norm_squared_exact": "4965942536542745337375133369/39424421598105600000000000000",
+  "inverse_norm_squared": 0.12596107527374265,
+  "vertex_primitive": {
+    "Z": "14952481/29400000",
+    "XX": "1809/10000",
+    "XZ": "14952481/42000000",
+    "YY": "-32087519/54270000",
+    "ZX": "14952481/42000000",
+    "ZZ": "-18450404168213/70912800000000",
+    "XXZ": "1/5",
+    "YXY": "-560/1809",
+    "YYZ": "2/5",
+    "ZXX": "1/5",
+    "ZXZ": "2687519/18994500",
+    "ZYY": "2/5",
+    "ZZZ": "2/5",
+    "ZXXZ": "400/1809"
+  },
+  "vertex_primitive_norm_squared_exact": "76344940654691448941503400321/45257626834560000000000000000",
+  "five_source_right_inverse_norm_squared_upper_exact": "27388169726883551977375133369/39424421598105600000000000000",
+  "five_source_right_inverse_norm_squared_upper": 0.6947006098422911,
+  "scope": "Exact finite Pauli identities. Minimal span is proved analytically in the note; no larger-support invertibility claim."
+}

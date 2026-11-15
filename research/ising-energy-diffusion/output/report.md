@@ -1,6 +1,6 @@
 # Ising energy diffusion exploration
 
-Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. Explicit three-site inverses now control the previously unresolved local sources $XY+YX$ and $ZYZ$. The remaining source after the relative-current projection has certified finite-frequency responses at two saved points, with its infinite tail retained. A grading theorem shows that every fixed Pauli-weight subtraction leaves a slow bath, while the actual corrector equation restricts the forcing into that bath. These results still do not provide the uniform selected-source bound, and the joint-corrector route reaches only a conditional $7/4$ time scale.
+Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. A new finite dual witness excludes current correctors containing at most four occupied sites, regardless of separation. Exact local inverses now include $YYY$, and the enlarged controlled source block yields smaller certified remainder-response bounds at two saved points, retaining the infinite tail. The weight-four/five interface has an exact singular gap; its actual incoming forcing has a conditional vanishing weighted response, but subsequent propagation remains unknown. A separate sharp residual floor excludes every spatial averaging of the oriented triple-energy ansatz. The uniform selected-source bound is still missing, and the joint-corrector route reaches only a conditional $7/4$ time scale.
 
 ## Target
 
@@ -517,6 +517,28 @@ $$
 
 The known relation between $v$ and $ZYZ$ then gives an exact span-three primitive for the latter as well. Their primitive norm squares are about $0.328636011070$ and $0.213094998422$. Both sources have zero invariant weight, Abel response $O(\rho)$, and bounded integrated evolution. The identities hold algebraically for nonzero $g,h$; five rational checks retain every exterior term, and a six-word elimination proves that span two cannot suffice. Together with the elementary inverses of $Y$ and $YZ+ZY$, this gives a bounded right inverse on a four-dimensional local block. Its projected descendant cost is $O(\rho)$ under the first critical norm bound, even when the contact coefficients grow.
 
+The [three-$Y$ extension](../work/yyy-source-inverse.md) adds an exact primitive of minimal span four. Put $c=g^2+h^2-1$, $d=g^2+2h^2-2$, and
+
+$$
+A=ZXXZ-gYXY+h(XXZ+ZXX)+2h(YYZ+ZYY)+2hZZZ.
+$$
+
+Then
+
+$$
+\boxed{a_{YYY}=\frac{A-c(YY+ZZ)+h^2XX+4gh\,a_z+2hd\,a_v}{10gh},
+\qquad \delta a_{YYY}=YYY.}
+$$
+
+Its squared norm is about $0.125961075274$. The formula holds for every nonzero $g,h$; an exterior-row argument proves that no span-three primitive suffices. It also resolves the actual local vertex image $C(YYZ-ZYY)=2g(YYY-ZYZ)$. The five-dimensional block $\mathcal F_5=\operatorname{span}\{Y,YZ+ZY,v,ZYZ,YYY\}$ has a right inverse $R_5$ with $\|R_5\|^2\le0.694700609843$. Thus, if $\eta\|a_\eta\|^2\le C_1$,
+
+$$
+\eta m_{P_{\mathcal F_5}Ca_\eta}(\rho)
+\le4g^2C_1\|R_5\|^2\rho.
+$$
+
+This entire finite block can be removed by a bounded finite-rank derivative correction. The statement does not control arbitrary low-weight words with large separation.
+
 The [fixed-source remainder calculation](../work/relative-remainder-response.md) addresses spectral response directly. For the saved joint first trials, let $w=(I-\Pi_{\rm all}-P_v)Ca$. Complete support-eight response trials give
 
 | Fixed first trial | Certified $\eta m_w(\rho)$ |
@@ -524,16 +546,64 @@ The [fixed-source remainder calculation](../work/relative-remainder-response.md)
 | Unit point | $[0.0307544195074011,0.0328112435088977]$ |
 | Curve point $(8/27,4/9)$ | $[0.0308968976085820,0.0555871429080468]$ |
 
-The source is nonlocal: its geometric tail has nonzero norm beyond the numerical right-side support. The exact certificate uses its full quadratic-field norm and an inner-product oracle, so no source cutoff or derivative of the source is needed. Four response pairs, including a variant retaining $v$, passed self-contained source-oracle and trial readback. The original first trials were unchanged. These are two fixed-source responses, not a bound for their small-frequency family. The newly controlled local block can still occupy part of this specifically defined $w$.
+The source is nonlocal: its geometric tail has nonzero norm beyond the numerical right-side support. The exact certificate uses its full quadratic-field norm and an inner-product oracle, so no source cutoff or derivative of the source is needed. Four response pairs, including a variant retaining $v$, passed self-contained source-oracle and trial readback. The original first trials were unchanged. These are two fixed-source responses, not a bound for their small-frequency family.
+
+The [enlarged projection](../work/local-remainder-response.md) removes the local block jointly with the entire relative-current channel: $w_F=(I-\Pi_{\mathcal D_{\rm all}+\mathcal F_5})Ca$. The contact directions and local sources overlap, so sequential orthogonal subtractions would give the wrong source. The exact finite Schur block now has rank nine, coupled to the same infinite half-line tail. With the same two first trials and support-eight response spaces,
+
+| Fixed first trial | Certified $\eta m_{w_F}(\rho)$ | Squared remainder norm |
+| --- | --- | --- |
+| Unit point | $[0.0153543051293863,0.0170460461690964]$ | $0.1778114555$ |
+| Curve point $(8/27,4/9)$ | $[0.0234766342022648,0.0475625310850116]$ | $1.0528312945$ |
+
+The larger controlled space captures about 60% and 45% of the old remainder's squared norm. At the unit point its response upper bound is below the old lower bound, proving a strict response decrease. At the curve point the intervals overlap; only the certified upper bound improves. Both new exact source oracles and response pairs passed archive readback, retaining their infinite tails. Hilbert orthogonality does not eliminate dynamical cross terms, and no limiting statement follows from these two points.
 
 The [Pauli-weight theorem](../work/remainder-weight-obstruction.md) distinguishes this remaining problem from a uniform bath estimate. All modifications in $W-C$ act at weight at most four, so $W=C$ on every word with at least five occupied sites. Separated slow packets can be placed entirely above any fixed weight cutoff, including after applying the generator. They preserve the $c_*^2/\rho$ operator-norm obstruction for every modification confined below that cutoff, both in the full bath and its high-weight compression. Actual current correctors obey a stricter equation,
 
 $$
 \delta_{>4}a_{\rm high}=-r_{\rm high}-J_{45}a_{\rm low},
-\qquad \|J_{45}\|\le4\sqrt{20},\qquad J_{45}Q=0.
+\qquad J_{45}=P_5\delta P_4,\qquad J_{45}Q=0.
 $$
 
-Their high-weight source must therefore arise from a particular bounded interface. The escaping bath vectors have not been shown to arise from that forcing. Moreover, the saved $w$ has only about 7% and 16% of its squared norm above weight four at the two points; high weight is not the only part left to control. These static fractions do not split its Abel response.
+Their high-weight source must therefore arise from a particular bounded interface. The escaping bath vectors have not been shown to arise from that forcing. After the local extension, the saved $w_F$ has about 18% and 29% of its squared norm above weight four at the two points; high weight is not the only part left to control. These static fractions do not split its Abel response.
+
+The [exact interface calculation](../work/weight-interface-coercivity.md) resolves its static spectrum at every separation:
+
+$$
+\sigma(J_{45}^\dagger J_{45}|_{P_4})
+=\{0,8,16,24,32,40,48,56,16\pm8\sqrt3\}.
+$$
+
+Consequently $\|J_{45}\|=2\sqrt{14}$ and its sharp nonzero singular gap is $\kappa_{45}=2(\sqrt3-1)$. The kernel projection is the rational polynomial $(1-X/2+X^2/64)\prod_{n=1}^7(1-X/(8n))$ in $X=J_{45}^\dagger J_{45}$ on weight four. Extending it by identity below weight four gives $\Gamma$. For any weight-at-most-four trial $a$, the projected trial $\Gamma a$ has no weight-five leakage, no larger norm, and full residual at most $\sqrt{1+(B_4/\kappa_{45})^2}\|j-\delta a\|$, where $B_4\le8(g+h+2)$. Thus critical families within this bounded-weight ansatz exist exactly when they exist within the explicit interface kernel, up to fixed constants. The finite dual result below excludes both possibilities.
+
+The [dual witness](../work/weight-four-current-obstruction.md) is a real, odd-$Y$, reflection-odd vector $w$ with 58 nonzero anchored coefficients and span five. Its full exact commutator satisfies
+
+$$
+\langle w,j_0\rangle=2,\qquad P_{\le4}\delta w=0,
+\qquad \|w\|^2=\frac{7438166422970773643248450664292856160297929}
+{429732375218014154493870298599040000000000}.
+$$
+
+For every primitive supported on Pauli weight at most four, $\langle w,\delta a\rangle=0$. Cauchy–Schwarz therefore proves the all-separation bound
+
+$$
+\boxed{\|j_0-\delta a\|^2\ge\frac4{\|w\|^2}
+>0.2310958646426094.}
+$$
+
+The normalized residual floor is about $0.1155479323$; for the physical current the unnormalized floor is about $0.4529478947$. Exact finite coefficients prove the theorem over the entire bounded-weight Hilbert space, not just the span used to find the witness. No optimality of this floor is claimed. For a general vanishing-residual family, $\delta w$ has weight five or six and forces a nonzero higher-weight component; it does not force the critical cost to diverge. In particular this floor does not bound the unrestricted invariant current weight or disprove diffusion.
+
+The [boundary-forcing consequence](../work/weight-four-boundary-forcing.md) locates that necessary component more precisely. With $u=P_{\le4}w$, $y=P_5w$, and physical-current residual $r$, the exact relation is $\langle y,J_{45}a_{\rm low}\rangle+\langle J_{45}u,a_{\rm high}\rangle=-2g+\langle u,r_{\rm low}\rangle$. Both test vectors have weight five and finite span; the second term cannot be dropped. For the canonical resolvent this becomes a propagated-forcing matrix element tending to $2g$ under first criticality. Its associated dissipation lower bound is only of order $\eta$, compatible with the incoming-source upper bound below. The present witness cannot be continued by appending only higher-weight terms: a nonzero weight-five force lies in $\ker J_{56}$ and requires retuning existing layers.
+
+For unrestricted first-critical correctors the actual incoming source $f_\eta=J_{45}a_{\eta,\rm low}$ obeys a stronger source restriction. The high equation supplies the trial primitive $-a_{\eta,\rm high}$, yielding
+
+$$
+\boxed{m^H_{f_\eta}(\eta)\le C_J,\qquad
+\eta m^H_{f_\eta}(\rho)\le C_J\max\{\rho,\eta^2/\rho\},\qquad
+\eta\|\mathbf1_{[-\lambda,\lambda]}(L_H)f_\eta\|^2
+\le C_J(\lambda^2+\eta^2).}
+$$
+
+Its weighted response is therefore $O(\eta^{2/3})$ on the transfer curve. The canonical low Schur equation also gives the positive identity $m_j(\eta)=\eta\|b_{\rm low}\|^2+m^H_{J_{45}b_{\rm low}}(\eta)$ for $b=(\eta-\delta)^{-1}j$. Neither identity controls the source obtained after bath propagation followed by $C$. The static interface gap does not provide a dynamical gap.
 
 Finally, [spectral-window localization](../work/corrector-frequency-window.md) extracts another consequence of the first equation. Under an all-scale first critical bound $C_J$,
 
@@ -562,10 +632,25 @@ The [transport-criterion note](../work/transport-criterion-literature.md) proves
 
 The same note proves that nontrivial strictly local Lindblad jumps cannot simultaneously preserve this Hamiltonian exactly and leave the tracial state stationary, under the stated finite-range periodic formulation. The fixed-point identity forces every jump to commute with $H$, and a boundary Pauli argument forces each finitely supported commuting jump to be scalar. Nonlocal noise and approximate energy conservation are outside this result; both introduce a separate limit-control problem.
 
+## Oriented triple-energy obstruction
+
+A different constructive attempt averages oriented products of three energy densities over their two relative separations. The [complete ansatz](../work/three-energy-current-obstruction.md) can now be excluded exactly. With full Hermitian symmetrization, set $P_{r,s}=\operatorname{Sym}(e_0,e_r,e_{r+s})-\operatorname{Sym}(e_0,e_s,e_{r+s})$, and let $\mathcal T_-$ be their Hilbert closure, including all overlapping contacts. For the unit current $j_0=YZ-ZY$,
+
+$$
+\boxed{\inf_{a\in\mathcal T_-\cap D(\delta)}
+\frac{\|j_0-\delta a\|^2}{2}
+=\frac{g^2}{g^2+h^2}
+=\frac{7840000}{11112481}\simeq0.7055130173.}
+$$
+
+The two-site witness $w=j_0+(h/g)(XY-YX)$ has $\delta w=(2h/g)(XXZ-ZXX+YYZ-ZYY)$. Every oriented triple is orthogonal to this derivative: an all-separation support lemma reduces the proof to six contact expansions. The continuous pairing extends to the Hilbert closure, without a graph-density assumption. Cauchy–Schwarz then gives the displayed floor, attained by $a_*=-h(XZ-ZX)/[2(g^2+h^2)]$. The formulas remain regular at $h=0$, where the current is conserved. Thirty-eight exact symbolic checks retain the contacts and continuity identities.
+
+The relative two-dimensional continuity complex and favorable bulk packet norms still hold, but any current-isolating corner leaves a compensating contact detected by $w$. No choice of spatial coefficients or primitive norm growth removes it. This closes this entire averaging ansatz, not general first correctors, higher-degree products, or the diffusion proposition. In particular, the floor is not a lower bound on the actual current's invariant weight.
+
 ## Remaining step
 
 A sufficient route is to prove an integrable bound on the projected current correlation uniform for small $k$, together with a strictly positive integral at $k=0$. Another is to prove a finite positive projected-current spectral density near zero, uniformly as $k\to0$. Neither condition is currently established for this Hamiltonian in the work or the inspected sources.
 
-The constructive diffusion target still requires a common finite positive limiting primal value. Its unrestricted defect construction has impractical support and generic rank cost. The narrower current-corrector target requires uniform joint cost only on $\rho=\eta^{2/3}$; neither the joint certificates nor two fixed remainder-response intervals establish it. Exact local and relative-current primitives remove controlled source pieces, but the selected combined response remains unknown. The high-weight interface equation and double-frequency-window reduction specify where source information can matter beyond the failed uniform bath estimates. Even a bounded joint cost would stop at the conditional $7/4$ scale. The invariant-current, charge-tail, and propagated Ward remainder estimates also remain unresolved.
+The constructive diffusion target still requires a common finite positive limiting primal value. Its unrestricted defect construction has impractical support and generic rank cost. The narrower current-corrector target requires uniform joint cost only on $\rho=\eta^{2/3}$; neither the joint certificates nor the enlarged fixed remainder-response intervals establish it. Exact local and relative-current primitives remove controlled source pieces, but the selected combined response remains unknown. The high-weight forcing is now controlled before propagation. Both the weight-at-most-four and oriented triple-energy ansatzes are excluded as first critical families. Bath propagation followed by the vertex and the shrinking low-frequency block remain the central gaps; whether any larger fixed weight cutoff suffices is also open. Even a bounded joint cost would stop at the conditional $7/4$ scale. The invariant-current, charge-tail, and propagated Ward remainder estimates remain unresolved.
 
 The partial derivations are recorded with their arguments and computational checks; the target proposition is not being claimed solved. No independent full proof review has been performed.

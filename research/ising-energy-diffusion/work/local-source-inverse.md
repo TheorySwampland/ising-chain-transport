@@ -295,4 +295,6 @@ Reproduce from the repository root:
 uv run --no-project python -B research/ising-energy-diffusion/work/check_local_source_inverse.py --output research/ising-energy-diffusion/work/local-source-inverse-check.json
 ```
 
-The proof is the displayed local cancellation, valid symbolically for nonzero $g,h$; the rational check verifies its implementation at the requested Hamiltonian. No conserved-charge classification, large finite-rank search, finite-ring spectral assumption, or hypothesis about the current response enters. What remains is the genuinely larger descendant source outside the controlled local and relative-current channels.
+The proof is the displayed local cancellation, valid symbolically for nonzero $g,h$; the rational check verifies its implementation at the requested Hamiltonian. No conserved-charge classification, large finite-rank search, finite-ring spectral assumption, or hypothesis about the current response enters. What remains is the larger descendant source outside the controlled local and relative-current channels.
+
+The subsequent [three-$Y$ inverse](yyy-source-inverse.md) extends this block by $YYY$, using an exact span-four primitive. It gives a five-dimensional right inverse of squared norm at most $0.694700609843$; the derivative and compression arguments above apply to the extended block. The [joint relative-current/local projection](local-remainder-response.md) retains contact overlaps and evaluates the resulting remainder response for the two saved first trials. The four-dimensional results here remain valid unchanged.
