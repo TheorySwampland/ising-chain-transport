@@ -1,6 +1,6 @@
 # Ising energy diffusion exploration
 
-Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. Exact primal-dual certificates now address the actual nonzero-momentum scaling problem as well as the zero-momentum current response. Their widening intervals at small momentum expose the missing all-scale approximation; no uniform trial family or low-frequency current-energy propagation estimate has been proved.
+Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. Exact tensor action and contraction now remove full Pauli-basis enumeration from finite-support certification. Useful small-momentum tensor trials have not yet been constructed, and an adaptive sparse search did not improve the strongest existing interval. The missing all-scale approximation and low-frequency propagation estimate remain explicit.
 
 ## Target
 
@@ -76,6 +76,14 @@ The [implemented joint certificate](../work/joint-memory-certificate.md) uses ra
 | $1/10$ | $[0.128966436532,8.012702633800]$ |
 
 All endpoints improve over support six, but the smallest-momentum width remains about $7.88$. Exact trial archives passed readback, gap-identity, and nonzero-momentum commutator checks. These are bounds on the actual memory function; the finite samples do not establish a limit or a diffusion coefficient. At positive frequency this $M_q$ is distinct from the symmetric-current $F_J$ quoted elsewhere.
+
+## Tensor evaluation
+
+The [tensor commutator](../work/tensor-operator.md) implements the complete anchored-word generator with a rank-four local MPO, exact canonical boundary shifts, rational momentum phases, and the fixed energy projection. The [tensor certificate](../work/tensor-certificate.md) evaluates both primal-dual defects through Gaussian-integer contractions. No tensor truncation or Pauli-coefficient enumeration enters the certificate path.
+
+The action agrees with the previous sparse implementation on small complex inputs, including both exterior boundaries and negative momentum. An unoptimized support-64, bond-two trial pair was certified with its full support-65 output in about 1.26 seconds; its exact archive passed readback. This is a representation and arithmetic benchmark, not a transport estimate. Costs are polynomial in support at fixed bond and summand count, while integer precision and bond growth remain material limitations. A useful optimizer and an all-scale rank/error bound are still missing.
+
+An independent [adaptive sparse search](../work/adaptive-current-pair.md) adds directions from the full normal residual. Its largest run reaches span fourteen using 102209 primal and 102336 dual coordinates and certifies $F_J(0.1)\in[0.39511522920170,2.868906722256]$. This is slightly wider than the previous complete span-ten interval, despite the larger maximum span. The spaces are not nested. The retained experiment therefore does not improve the best physical bound and does not establish convergence of the selection rule; it helps identify coherent tensor optimization as the next computational route.
 
 ## Slow composite sector
 
@@ -253,6 +261,6 @@ The same note proves that nontrivial strictly local Lindblad jumps cannot simult
 
 A sufficient route is to prove an integrable bound on the projected current correlation uniform for small $k$, together with a strictly positive integral at $k=0$. Another is to prove a finite positive projected-current spectral density near zero, uniformly as $k\to0$. Neither condition is currently established for this Hamiltonian in the work or the inspected sources.
 
-The constructive target is now concrete: projected local primal and dual families on the joint scale must have a common positive limiting value and defects $o(|k|)$ uniformly over scaled frequency. A tensor search could reduce the exponential trial-space cost, but its full exterior residuals and small-momentum rate must remain controlled. Analytically, the Ward route still needs the propagated current-energy sum and the higher-order remainder; the separate contact contribution is subcritical once zero invariant current weight is established. Finite tensor compression, decreasing bounds, and locality alone prove neither requirement. A Mourre argument remains a distinct conditional route; the excluded full-bath factorization and exact finite-pole inverse ansätze should not be reused unchanged.
+The constructive target is unchanged: projected local primal and dual families on the joint scale must have a common positive limiting value and defects $o(|k|)$ uniformly over scaled frequency. The exact tensor certificate is now available; the next computational step is a regularized tensor optimizer tested against known finite-support optima, followed by larger-support trials whose rounded cores are recertified. A random bounded-bond benchmark does not provide those trials or their small-momentum rate. Analytically, the Ward route still needs the propagated current-energy sum and the higher-order remainder; the separate contact contribution is subcritical once zero invariant current weight is established. A Mourre argument remains distinct from the excluded full-bath factorization and exact finite-pole inverse ansätze.
 
 The partial derivations are recorded with their arguments and computational checks; the target proposition is not being claimed solved. No independent full proof review has been performed.

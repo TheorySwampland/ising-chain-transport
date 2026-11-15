@@ -1,0 +1,151 @@
+{
+  "check": [
+    {
+      "span": 2,
+      "t": "1/2",
+      "raw_max_error": 7.850462293418876e-17,
+      "projected_max_error": 6.546139416680338e-17,
+      "output_span": 3,
+      "terms": 15,
+      "stored_entries": 1400
+    },
+    {
+      "span": 2,
+      "t": "1/7",
+      "raw_max_error": 5.594315114139762e-17,
+      "projected_max_error": 5.594315114139762e-17,
+      "output_span": 3,
+      "terms": 15,
+      "stored_entries": 1400
+    },
+    {
+      "span": 2,
+      "t": "-2/5",
+      "raw_max_error": 1.1102230246251565e-16,
+      "projected_max_error": 5.551115123125783e-17,
+      "output_span": 3,
+      "terms": 15,
+      "stored_entries": 1400
+    },
+    {
+      "span": 3,
+      "t": "1/2",
+      "raw_max_error": 5.594315114139762e-17,
+      "projected_max_error": 5.721958498152797e-17,
+      "output_span": 4,
+      "terms": 15,
+      "stored_entries": 3048
+    },
+    {
+      "span": 3,
+      "t": "1/7",
+      "raw_max_error": 5.594315114139762e-17,
+      "projected_max_error": 5.594315114139762e-17,
+      "output_span": 4,
+      "terms": 15,
+      "stored_entries": 3048
+    },
+    {
+      "span": 3,
+      "t": "-2/5",
+      "raw_max_error": 5.594315114139762e-17,
+      "projected_max_error": 5.721958498152797e-17,
+      "output_span": 4,
+      "terms": 15,
+      "stored_entries": 3048
+    },
+    {
+      "span": 4,
+      "t": "1/2",
+      "raw_max_error": 2.0888836804026045e-17,
+      "projected_max_error": 2.2551405187698492e-17,
+      "output_span": 5,
+      "terms": 15,
+      "stored_entries": 4920
+    },
+    {
+      "span": 4,
+      "t": "1/7",
+      "raw_max_error": 2.0888836804026045e-17,
+      "projected_max_error": 2.28990069656919e-17,
+      "output_span": 5,
+      "terms": 15,
+      "stored_entries": 4920
+    },
+    {
+      "span": 4,
+      "t": "-2/5",
+      "raw_max_error": 2.0816681711721685e-17,
+      "projected_max_error": 2.1942709178604383e-17,
+      "output_span": 5,
+      "terms": 15,
+      "stored_entries": 4920
+    },
+    {
+      "span": 5,
+      "t": "1/2",
+      "raw_max_error": 1.4304896245381992e-17,
+      "projected_max_error": 1.4304896245381992e-17,
+      "output_span": 6,
+      "terms": 15,
+      "stored_entries": 6792
+    },
+    {
+      "span": 5,
+      "t": "1/7",
+      "raw_max_error": 1.4304896245381992e-17,
+      "projected_max_error": 1.3985787785349405e-17,
+      "output_span": 6,
+      "terms": 15,
+      "stored_entries": 6792
+    },
+    {
+      "span": 5,
+      "t": "-2/5",
+      "raw_max_error": 1.4539632184201917e-17,
+      "projected_max_error": 1.3985787785349405e-17,
+      "output_span": 6,
+      "terms": 15,
+      "stored_entries": 6792
+    },
+    {
+      "span": 6,
+      "t": "1/2",
+      "raw_max_error": 7.757919228897728e-18,
+      "projected_max_error": 7.757919228897728e-18,
+      "output_span": 7,
+      "terms": 15,
+      "stored_entries": 8664
+    },
+    {
+      "span": 6,
+      "t": "1/7",
+      "raw_max_error": 7.757919228897728e-18,
+      "projected_max_error": 7.757919228897728e-18,
+      "output_span": 7,
+      "terms": 15,
+      "stored_entries": 8664
+    },
+    {
+      "span": 6,
+      "t": "-2/5",
+      "raw_max_error": 7.757919228897728e-18,
+      "projected_max_error": 7.757919228897728e-18,
+      "output_span": 7,
+      "terms": 15,
+      "stored_entries": 8664
+    }
+  ],
+  "large_support": {
+    "input_span": 64,
+    "output_span": 65,
+    "input_rank": 3,
+    "maximum_output_rank": 12,
+    "terms": 15,
+    "stored_entries": 198776,
+    "exact_nonzero_exterior_probe": "both left and right passed",
+    "dense_basis_size_avoided": "1020847100762815390390123822295304634368"
+  },
+  "elapsed_seconds": 28.142,
+  "scope": "Exact finite-support tensor action; no compression or diffusion limit claim."
+}
