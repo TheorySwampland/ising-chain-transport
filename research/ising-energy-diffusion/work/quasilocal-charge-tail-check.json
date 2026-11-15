@@ -1,0 +1,17 @@
+{
+  "g": "7/5",
+  "h": "1809/2000",
+  "Lambda": "6609/2000",
+  "stage_envelope": {
+    "B_linear": "8609/2800",
+    "D_quadratic": "11409/2800",
+    "E_cubic": "81002081/5065200",
+    "F_quartic": "113645919643/1181880000",
+    "top_quintic": "412086432329/3545640000"
+  },
+  "pruning_sextic_constant_exact": "910190170420787/2363760000000",
+  "pruning_sextic_constant": 385.06031510000463,
+  "pruning_constant_below_512": true,
+  "span_two_base_exact": "1600/603",
+  "scope": "Exact scalar arithmetic for the all-L polynomial envelopes proved in quasilocal-charge-tail.md; no finite-rank or singular-value calculation."
+}

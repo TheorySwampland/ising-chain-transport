@@ -12,3 +12,7 @@ This command regenerates the four seed archives. Final optimized cores and exact
 ## Local quadratic prototype
 
 [tensor_local_cache_probe.py](tensor_local_cache_probe.py) preserves an experimental cached-environment evaluation of a single-core quadratic form. The retained [corewise optimizer](../work/tensor-core-optimizer.md) instead uses a persistent Hessian graph. The prototype is not an execution dependency of the saved physical trials.
+
+## Two-core embedding probe
+
+[tensor_two_core_embedding_probe.py](tensor_two_core_embedding_probe.py) preserves the focused identity-embedding and untruncated SVD-reconstruction checks used to develop the [two-core optimizer](../work/tensor-two-core-optimizer.md). The retained production code also checks selected block objectives and keeps complete accepted-trial histories.

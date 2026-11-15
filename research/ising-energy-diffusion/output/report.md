@@ -1,6 +1,6 @@
 # Ising energy diffusion exploration
 
-Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. An explicit support estimate now constructs local trials with uniformly vanishing joint-scale defects; their common finite positive limiting value and efficient tensor rank remain unproved. Accurate corewise tensor refinement gives only small improvements. A separate quantitative argument excludes translation-current witnesses whose energy degree grows logarithmically with volume. These results narrow the constructive and conserved-witness routes without determining the diffusion coefficient.
+Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. Two-core tensor updates with rank growth now give a stronger finite-momentum enclosure, and exact optimization bounds prove a genuine benefit from added support. An explicit support construction supplies uniformly vanishing joint-scale defects; its common finite positive limiting value and efficient tensor rank remain unproved. Quantitative charge elimination now excludes some rapidly decaying infinite-support conserved vectors, while ordinary exponential quasilocality remains open.
 
 ## Target
 
@@ -106,7 +106,21 @@ The subsequent [corewise optimizer](../work/tensor-core-optimizer.md) removes te
 
 A [final-pair diagnostic](../work/tensor-core-final-diagnostic.json) explicitly accounts for the projected core metric $G=I-ff^\dagger/\chi$. Its smallest nontrivial eigenvalues are about $5.6\times10^{-4}$, and the final gradients are larger than the immediate post-update residuals. The bound $g^\dagger G^+g/(4\eta)$, evaluated numerically, limits the improvement from one core in each trial to about $1.57\%$ of the current interval width. This is a local diagnostic, not an exact certificate of the optimization error or a bound on successive coupled updates.
 
+The [two-core update](../work/tensor-two-core-optimizer.md) tests that remaining distinction. From the identical support-eight, bond-sixteen seed, a cap-sixteen update barely changes the interval, whereas allowing cap 32 narrows it by 37.07%. Extending the selected cap-32 pair to support ten then yields the new strongest retained bound at $t=1/2,z=1$:
+
+$$
+\boxed{M_q(k,\eta)\in[0.595084337909,\ 0.620222588966].}
+$$
+
+Both endpoints improve over the complete support-eight reference. The width is 21.03% smaller than the certified best possible support-eight width under these primal-dual formulas, so improved optimization within the old support cannot account for the gain. The selected pair stores 81,584 real/imaginary core integers, while retaining the complete support-eleven exterior residual through tensor contractions. At $t=1/4$, the support-eight cap-32 pair gives $[0.51115562,1.42811887]$, still broader than the complete same-support result. All four new exact archives passed readback. Truncation is accepted against the full objective, and incomplete CG proposals are not treated as physical evidence or as fixed-rank optima.
+
 An independent [adaptive sparse search](../work/adaptive-current-pair.md) adds directions from the full normal residual. Its largest run reaches span fourteen using 102209 primal and 102336 dual coordinates and certifies $F_J(0.1)\in[0.39511522920170,2.868906722256]$. This is slightly wider than the previous complete span-ten interval, despite the larger maximum span. The spaces are not nested. The retained experiment therefore does not improve the best physical bound and does not establish convergence of the selection rule.
+
+## Finite-support optimization
+
+The [exact normal-residual calculation](../work/tensor-rank-bound.md) now separates finite-support cost from linear-solver error. At support eight and $t=1/2,z=1$, the minimum physical primal-dual width is certified in $[0.03183403022900430,0.03183403022900463]$. At $t=1/4$, it lies in $[0.8482704434244622,0.8482704434244747]$. These are minima over the entire projected trial space, retaining exterior residuals. The broad smaller-momentum interval therefore survives exact coefficient optimization at that support. The selected cap-32 quarter-momentum pair could improve its width by at most about $7.5\%$ without increasing support.
+
+An independent exact Schmidt-tail certificate gives a positive additional rank penalty. It accounts for the energy projection, which can raise the raw train's Schmidt rank by one at the central cut. At $t=1/2$, raw bond caps sixteen and 32 force widths at least $0.03296796$ and $0.03204559$, respectively. These lower bounds use rational normal residuals and dyadic SVD factors whose reconstruction and orthogonality errors are contracted exactly. They remain below the selected fixed-rank widths, so they do not establish a global tensor optimum or identify the remaining difference as solver error. They also do not bound the physical scalar response by themselves or imply an all-scale rank law.
 
 ## Slow composite sector
 
@@ -253,6 +267,8 @@ This improves the $0.3946732408787138$ bound obtained from the 28 exact Lanczos 
 
 The same correctors bound finite frequency windows. An all-scale construction with primitive norm $O(\eta^{-1/2})$ and residual $O(\eta^{1/2})$ would give a uniform Abel-response upper bound. Such a construction has not been obtained from the finite data.
 
+The [quantitative charge-tail argument](../work/quasilocal-charge-tail.md) extends exact local-charge elimination to a specified infinite-support class. In the reflection-odd sector, it proves coefficient coercivity with $K_R=O(512^R[(R+2)!]^6)$. For a conserved vector $v$, the exact shell coupling then bounds any fixed coefficient by $\sqrt2K_R(\|E_Rv\|^2+\|E_{R+1}v\|^2)^{1/2}$. Gaussian support tails, or bounds $CA^R/(R!)^{6+\zeta}$, force every coefficient to vanish. The proof retains and cancels the arbitrary lower-shell coefficients before estimating residuals; it does not assume a uniform singular gap. Ordinary exponential tails are outside the conclusion. Applying it to $v=P_0j$ would prove zero current atom only if the required rapid tail estimate were established, which it has not been.
+
 The [sharp variational principle](../work/corrector-variational.md) strengthens this into matching primal and dual formulas. For the unnormalized current response $f=(\chi/g^2)F_J$,
 
 $$
@@ -300,6 +316,6 @@ The same note proves that nontrivial strictly local Lindblad jumps cannot simult
 
 A sufficient route is to prove an integrable bound on the projected current correlation uniform for small $k$, together with a strictly positive integral at $k=0$. Another is to prove a finite positive projected-current spectral density near zero, uniformly as $k\to0$. Neither condition is currently established for this Hamiltonian in the work or the inspected sources.
 
-The constructive target still requires a common finite positive limiting primal value. Uniformly vanishing defects now have an explicit unrestricted support construction, but its support and generic rank cost are impractical. The tensor route needs control of coupled-core motion or rank growth; tighter single-core linear tolerances are insufficient for the tested seeds. The support-cost example explains why a source-specific argument is needed to improve on generic locality. Analytically, the Ward route still needs the propagated current-energy sum and the higher-order remainder; the separate contact contribution is subcritical once zero invariant current weight is established. A Mourre argument remains distinct from the excluded full-bath factorization and exact inverse ansätze.
+The constructive target still requires a common finite positive limiting primal value. Uniformly vanishing defects have an explicit unrestricted support construction, but its support and generic rank cost are impractical. Two-core rank growth now gives a practical support benefit at one point. The next focused numerical test is a support-ten continuation of the selected $t=1/4$, cap-32 pair: the exact support-eight minimum is already broad, so further same-support coefficient refinement cannot substantially narrow it. The support-cost example explains why an actual-source argument is needed to improve on generic locality. Analytically, the charge-tail result still needs control of the invariant projection's decay, while the Ward route needs the propagated current-energy sum and the higher-order remainder. Neither has been established.
 
 The partial derivations are recorded with their arguments and computational checks; the target proposition is not being claimed solved. No independent full proof review has been performed.

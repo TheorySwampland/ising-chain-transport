@@ -1,6 +1,6 @@
 # Tensor certificate
 
-[tensor_certificate.py](tensor_certificate.py) evaluates the [finite-momentum primal-dual enclosure](finite-momentum-certificate.md) directly on complex tensor trains, using exact integer contractions and rational scalars. Together with [tensor_operator.py](tensor_operator.py), this removes enumeration of the $3\,4^{R-1}$ anchored Pauli coefficients from finite-support certification. Eight initial physically optimized pairs and four subsequent corewise refinements are certified below. These finite samples do not construct an all-scale small-momentum family or prove a diffusion limit.
+[tensor_certificate.py](tensor_certificate.py) evaluates the [finite-momentum primal-dual enclosure](finite-momentum-certificate.md) directly on complex tensor trains, using exact integer contractions and rational scalars. Together with [tensor_operator.py](tensor_operator.py), this removes enumeration of the $3\,4^{R-1}$ anchored Pauli coefficients from finite-support certification. Physically optimized pairs and subsequent single-core and two-core refinements are certified below. These finite samples do not construct an all-scale small-momentum family or prove a diffusion limit.
 
 ## Representation
 
@@ -96,7 +96,7 @@ The [physical certificate index](tensor-physical-certificate.json) lists all exa
 uv run research/ising-energy-diffusion/work/tensor_certificate.py --from-npz <core-archive.npz> --metadata <metadata.json> --bits 28 --output <certificate.json>
 ```
 
-For example, the strongest retained tensor enclosure in this batch can be recomputed directly from [its exact archive](tensor-optimizer-span-ten-bond-sixteen-certificate.trial.json.gz):
+For example, the strongest enclosure in the initial eight-pair batch can be recomputed directly from [its exact archive](tensor-optimizer-span-ten-bond-sixteen-certificate.trial.json.gz):
 
 ```sh
 uv run research/ising-energy-diffusion/work/tensor_certificate.py --verify research/ising-energy-diffusion/work/tensor-optimizer-span-ten-bond-sixteen-certificate.trial.json.gz
@@ -119,4 +119,25 @@ For example, verify the refined support-eight pair with:
 
 ```sh
 uv run research/ising-energy-diffusion/work/tensor_certificate.py --verify research/ising-energy-diffusion/work/tensor-core-optimizer-span-eight-bond-sixteen-certificate.trial.json.gz
+```
+
+## Two-core trial
+
+The [two-core optimizer](tensor-two-core-optimizer.md) next compared bond caps 16 and 32 at support eight, starting both runs from the same final single-core pair at $t=1/2,z=1$. It also selected one support-eight pair at $t=1/4$ and one support-ten continuation at $t=1/2$, both with bond cap 32. The certificate backend rounded each selected pair to 28-bit cores and independently recomputed its exact saved archive. All four readbacks passed. Their results are kept in a [separate two-core index](tensor-two-core-physical-certificate.json), preserving both earlier indices.
+
+| $t$ | Support | Maximum input bond | Certified memory interval | Exact contraction time |
+| --- | --- | --- | --- | --- |
+| $1/2$ | [8](tensor-two-core-optimizer-span-eight-cap-sixteen-certificate.json) | 16 | $[0.5782229512,\ 0.6372399951]$ | 8.02 s |
+| $1/2$ | [8](tensor-two-core-optimizer-span-eight-cap-thirty-two-certificate.json) | 32 | $[0.5891452320,\ 0.6262911397]$ | 26.29 s |
+| $1/4$ | [8](tensor-two-core-optimizer-quarter-span-eight-cap-thirty-two-certificate.json) | 32 | $[0.5111556288,\ 1.4281188645]$ | 26.54 s |
+| $1/2$ | [10](tensor-two-core-optimizer-span-ten-cap-thirty-two-certificate.json) | 32 | $[0.5950843379,\ 0.6202225890]$ | 44.51 s |
+
+Here $z=1$ throughout and displayed endpoints are rounded outward. The largest absolute floating-versus-exact objective difference in this batch is $6.96\times10^{-11}$, attained by the quarter-momentum dual objective. This also bounds the discrepancy across all sixteen physical pairs retained in the three stages above. The exact interval is computed for the selected dyadic cores themselves; numerical rank changes and SVD splitting in the optimizer introduce no unaccounted error into that certificate. The certificate still applies the full untruncated projected generator and retains support $R+1$.
+
+For the selected common seed, allowing bond 32 narrows the support-eight interval substantially, while the cap-16 update changes it very little. The support-ten continuation improves it further and gives the tightest tensor interval retained here. These are finite-support, finite-parameter comparisons: they do not prove a fixed-rank optimum, identify the required rank as momentum vanishes, or provide the common positive limiting value needed for diffusion.
+
+Recompute the support-ten result from [its exact archive](tensor-two-core-optimizer-span-ten-cap-thirty-two-certificate.trial.json.gz) with:
+
+```sh
+uv run research/ising-energy-diffusion/work/tensor_certificate.py --verify research/ising-energy-diffusion/work/tensor-two-core-optimizer-span-ten-cap-thirty-two-certificate.trial.json.gz
 ```
