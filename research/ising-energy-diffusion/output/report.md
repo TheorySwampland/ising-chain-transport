@@ -1,6 +1,6 @@
 # Ising energy diffusion exploration
 
-Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The surviving even source is now an explicit propagated current-energy sum, and a sharp variational principle translates finite positive zero-momentum response into an all-scale corrector problem. Neither that propagation estimate nor the required all-scale construction has been proved; higher momentum control also remains open.
+Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. Exact primal-dual certificates now address the actual nonzero-momentum scaling problem as well as the zero-momentum current response. Their widening intervals at small momentum expose the missing all-scale approximation; no uniform trial family or low-frequency current-energy propagation estimate has been proved.
 
 ## Target
 
@@ -63,6 +63,20 @@ $$
 
 Its absolute value is at most $(g^2+h^2)\sin^2(k/2)$, uniformly at every time. At zero momentum the two Abel current responses differ by a nonnegative quantity bounded by $\eta(g^2+h^2)/(4\chi^2)$. Thus a finite limiting Abel response is the same in both current gauges, with an explicit error. This does not replace the joint momentum estimate.
 
+## Joint-scale certificate
+
+The [finite-momentum theorem](../work/finite-momentum-certificate.md) gives a necessary-and-sufficient local-trial formulation of the target. In the fixed-density projected bath, the primal value must approach one common $D>0$, while both first-order defects are $o(|k|)$ at $\eta=4\sin^2(k/2)z$, uniformly for $z$ in every positive compact interval. The theorem includes exact projection contacts, exterior support, and interpolation over scaled frequency. Existence of local approximants at each fixed parameter does not provide the required uniform rate.
+
+The [implemented joint certificate](../work/joint-memory-certificate.md) uses rational $t=\tan(k/2)$ and $\eta=4t^2/(1+t^2)$ at $z=1$. Complex trials are rounded and projected exactly; every momentum phase and residual norm is rational. At support eight, with outward-rounded endpoints,
+
+| $t$ | Certified interval for $M_q(k,\eta)$ |
+| --- | --- |
+| $1/2$ | $[0.591792906357,0.623626936587]$ |
+| $1/4$ | $[0.534018339467,1.382288782892]$ |
+| $1/10$ | $[0.128966436532,8.012702633800]$ |
+
+All endpoints improve over support six, but the smallest-momentum width remains about $7.88$. Exact trial archives passed readback, gap-identity, and nonzero-momentum commutator checks. These are bounds on the actual memory function; the finite samples do not establish a limit or a diffusion coefficient. At positive frequency this $M_q$ is distinct from the symmetric-current $F_J$ quoted elsewhere.
+
 ## Slow composite sector
 
 Removing the conserved energy vector does not leave a gapped bath. In the anchored Pauli-word Hilbert space, define $q_x=Z_xZ_{x+1}+gX_x+hZ_x$ and
@@ -113,6 +127,8 @@ The [odd-source bound](../work/pair-source-control.md) goes beyond static Krylov
 The [even-source decomposition](../work/even-pair-source.md) now separates that source into a current-energy sum, a time derivative, and a relative gradient. The latter two have explicit resolvent bounds. The remaining response is $\mathcal C^\dagger(\eta-iK_0)^{-1}j$, where $\mathcal C$ embeds the sum of the two separated current-energy orientations. An exact commutator calculation finds nonzero overlap with the actual current orbit at order fourteen, ruling out an identically zero-source shortcut. A related thermal current insertion is also nonzero. The transformed second vertex and its local contact correction are retained; these nonzero couplings do not by themselves prove a low-frequency singularity.
 
 The [pair energy inequality](../work/pair-energy-bound.md) gives a uniform gradient-resolvent bound in the complementary bath's own dissipation metric. Locality supplies only a coercivity lower bound of order $\eta$, which leaves an ordinary bound of order $1/\eta$. A passive model with the same gradient structure saturates this order, so positivity alone cannot improve it. Actual time-derivative sources, including the current-gauge difference, enjoy a stronger $O(\eta)$ pair-mediated correction.
+
+The [contact calculation](../work/thermal-contact-control.md) now shows that the finite-rank second-vertex contact cannot supply a leading $1/\eta$ curvature pole once the necessary zero-current-atom condition holds; bounded Abel response is not required. The bulk current-energy channel remains. A [thermal-insertion obstruction](../work/thermal-insertion-obstruction.md) explains why a scalar temperature derivative cannot control its separation-space norm: the insertion is unbounded even in every fixed Liouvillian graph norm on the actual channel. Detailed balance constrains only a frequency-odd derivative that drops out of the even Abel kernel.
 
 The [cluster-propagation comparison](../work/cluster-propagation.md) controls independent, symmetrized packet propagation with error of the form
 
@@ -219,9 +235,11 @@ f(\eta)\to c\in(0,\infty)
 \quad\Longleftrightarrow\quad A E(A)\to c/2.
 $$
 
-The exact primal-dual gap is a sum of two defect norms. This provides a precise constructive target, but the saved support-limited samples are only upper bounds on $E(A)$, not its graph. Applying the sharper primal bound to those existing samples improves the certified finite-frequency upper endpoint to $F_J(0.3)\le1.130235579752$; it still supplies no zero-frequency limit.
+The exact primal-dual gap is a sum of two defect norms. This provides a precise constructive target, but the saved support-limited samples are only upper bounds on $E(A)$, not its graph. [Independent regularized optimization](../work/regularized-current-pair.md) now gives $F_J(0.3)\in[0.73039083,1.09866972]$ and $F_J(1)\in[0.55217461,0.55475388]$ at support ten. Both full defects and the saved trial pair were checked exactly. At $\eta=0.1$ the interval remains $[0.40665502,2.82478650]$, so the calculation does not identify the zero-frequency response.
 
 The [ansatz analysis](../work/corrector-ansatz.md) closes two simple constructions: arbitrary two-spin primitives at any separation cannot improve beyond the exact residual fraction $g^2/(g^2+h^2)$, and inverse expansion around the diagonal Hamiltonian encounters an exact resonant component at its first correction. The projected inverse is also unbounded with support. The [finite tensor diagnostic](../work/corrector-structure.md) shows moderate compressibility of the saved multi-spin primitive: rank 128 before symmetry projection nearly retains its certificate, while small ranks lose much of it. This motivates a regularized tensor variational search, not a claim of a fixed-bond or all-support construction.
+
+The [resonant effective analysis](../work/resonant-effective.md) makes the second-order diagonal-reference dynamics explicit as constrained adjacent-spin exchange with diagonal shifts. Its isolated one-particle sector obstructs the proposed local exact inverse; the obstruction extends to finite-pole local Laurent constructions around zero transverse field. That sector's tracial weight vanishes exponentially with chain length. The result therefore closes an exact formal ansatz, not the approximate susceptibility-Hilbert construction or the fixed-coupling diffusion proposition.
 
 ## Transfer limitation
 
@@ -235,6 +253,6 @@ The same note proves that nontrivial strictly local Lindblad jumps cannot simult
 
 A sufficient route is to prove an integrable bound on the projected current correlation uniform for small $k$, together with a strictly positive integral at $k=0$. Another is to prove a finite positive projected-current spectral density near zero, uniformly as $k\to0$. Neither condition is currently established for this Hamiltonian in the work or the inspected sources.
 
-The [momentum-curvature note](../work/momentum-curvature.md) and Ward identity fix the main dynamical target: prove the Abelian current-spreading cancellation while controlling the higher-order remainder or the exact even-resolvent resummation. Both momentum vertices and their contact terms must remain. Within the pair route, the unresolved object is the propagated current-energy sum isolated above. The constructive alternative is analytic control of the global norm-residual tradeoff, or matching local primal and dual families with vanishing defect gap. Finite tensor compression, decreasing atom bounds, and locality alone do not establish either result. A Mourre argument remains a distinct conditional route; the excluded full-bath factorization method should not be reused unchanged.
+The constructive target is now concrete: projected local primal and dual families on the joint scale must have a common positive limiting value and defects $o(|k|)$ uniformly over scaled frequency. A tensor search could reduce the exponential trial-space cost, but its full exterior residuals and small-momentum rate must remain controlled. Analytically, the Ward route still needs the propagated current-energy sum and the higher-order remainder; the separate contact contribution is subcritical once zero invariant current weight is established. Finite tensor compression, decreasing bounds, and locality alone prove neither requirement. A Mourre argument remains a distinct conditional route; the excluded full-bath factorization and exact finite-pole inverse ansätze should not be reused unchanged.
 
 The partial derivations are recorded with their arguments and computational checks; the target proposition is not being claimed solved. No independent full proof review has been performed.

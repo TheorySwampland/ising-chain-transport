@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "span": 4,
+  "dimension": 192,
+  "primitive_mass_exact": "11112481000000/228387081975361",
+  "record": [
+    {
+      "eta": 1.0,
+      "direct_contact_curvature": 0.04225886752468909,
+      "formula_contact_curvature": 0.04225886752468908,
+      "f": 0.5454015650265948,
+      "d": 0.037454965054477554
+    },
+    {
+      "eta": 3.0,
+      "direct_contact_curvature": 0.015559270907867446,
+      "formula_contact_curvature": 0.015559270907867438,
+      "f": 0.2813099046636923,
+      "d": 0.024463828030798798
+    },
+    {
+      "eta": 10.0,
+      "direct_contact_curvature": 0.001957597727702031,
+      "formula_contact_curvature": 0.0019575977277020355,
+      "f": 0.10068520571086223,
+      "d": 0.007169080168593009
+    }
+  ],
+  "meaning": "Finite-compression check of an exact algebraic identity; no infinite-volume approximation claim."
+}

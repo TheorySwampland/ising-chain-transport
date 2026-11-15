@@ -322,7 +322,7 @@ P_d\delta_XG_d\delta_XP_db
 \tag{18}
 $$
 
-The maps in (18) act locally on each local input, so this is a manageable second-order resonant operator rather than an unspecified inverse of the full dynamics. Solving it with suitable norm estimates would be a substantive new step. It has not been solved here, and neither convergence of its higher-order continuation nor applicability of a small-$g$ expansion at $g=7/5$ is established.
+The maps in (18) act locally on each local input, so this is a manageable second-order resonant operator rather than an unspecified inverse of the full dynamics. The subsequent [effective-model calculation](resonant-effective.md) derives its constrained exchange Hamiltonian and proves that (18) has no finite-local exact solution. It further excludes every finite-pole Laurent corrector with finite-local coefficients. Approximation in the susceptibility Hilbert norm remains unresolved, and no small-$g$ argument has been extended to $g=7/5$.
 
 The useful outcome is therefore a precise replacement for the naive recursion: retain the resonant source (8), account for the branching in (16), and confront the multiplicity growth (17). Merely moving to larger support or observing a decreasing finite residual does not resolve any of these requirements.
 

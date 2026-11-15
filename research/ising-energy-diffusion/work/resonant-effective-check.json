@@ -1,0 +1,38 @@
+{
+  "h": "1809/2000",
+  "finite_ring_size": 8,
+  "effective_density": {
+    "XX": "-1000000/12727519",
+    "XXZ": "4000000000/23024081871",
+    "YY": "-1000000/12727519",
+    "YYZ": "4000000000/23024081871",
+    "Z": "4727519000/23024081871",
+    "ZXX": "4000000000/23024081871",
+    "ZXXZ": "-1000000/12727519",
+    "ZYY": "4000000000/23024081871",
+    "ZYYZ": "-1000000/12727519",
+    "ZZ": "4000000/12727519",
+    "ZZZ": "-8000000000/23024081871"
+  },
+  "one_down_hopping": "4000000/10508481",
+  "one_down_diagonal": "18854000/10508481",
+  "one_down_source_squared_trace": 256,
+  "one_down_conserved_norm_per_site": "1/8",
+  "full_effective_source_force_terms": 26,
+  "full_effective_source_force_norm_squared": "2676316352000000000000/530108346002510860641",
+  "effective_sign_test_nonzero_entries": 64,
+  "full_current_eigenbranch_linear_coefficient_at_q_pi_over_two": "8000/1809",
+  "check": {
+    "virtual_paths_equal_local_formula": true,
+    "local_formula_equal_pauli_density": true,
+    "effective_sign_on_nonzero_test": true,
+    "diagonal_energy_conservation": true,
+    "magnetization_conservation": true,
+    "bond_energy_conservation": true,
+    "one_down_energy_isolated": true,
+    "one_down_effective_hamiltonian": true,
+    "one_down_source": true,
+    "one_down_unprojected_exchange_current": true
+  },
+  "scope": "Exact finite checks of the local effective Hamiltonian and conventions; all-size/local-primitive obstruction is proved in resonant-effective.md."
+}

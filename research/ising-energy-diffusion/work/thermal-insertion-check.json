@@ -1,0 +1,117 @@
+{
+  "status": "PASS",
+  "g": "7/5",
+  "h": "1809/2000",
+  "chi": "15112481/4000000",
+  "channel": [
+    {
+      "separation": 4,
+      "norm_squared": "62720000/15112481",
+      "thermal_insertion": "196/25"
+    },
+    {
+      "separation": 5,
+      "norm_squared": "62720000/15112481",
+      "thermal_insertion": "196/25"
+    },
+    {
+      "separation": 6,
+      "norm_squared": "62720000/15112481",
+      "thermal_insertion": "196/25"
+    },
+    {
+      "separation": 7,
+      "norm_squared": "62720000/15112481",
+      "thermal_insertion": "196/25"
+    },
+    {
+      "separation": 8,
+      "norm_squared": "62720000/15112481",
+      "thermal_insertion": "196/25"
+    }
+  ],
+  "ring": [
+    {
+      "size": 6,
+      "sector_norm_squared": [
+        48,
+        48,
+        36
+      ],
+      "physical_insertion_norm_squared": "8405084121/25000000"
+    },
+    {
+      "size": 7,
+      "sector_norm_squared": [
+        70,
+        70,
+        56
+      ],
+      "physical_insertion_norm_squared": "6198860983/12500000"
+    },
+    {
+      "size": 8,
+      "sector_norm_squared": [
+        96,
+        96,
+        80
+      ],
+      "physical_insertion_norm_squared": "856543569/1250000"
+    },
+    {
+      "size": 9,
+      "sector_norm_squared": [
+        126,
+        126,
+        108
+      ],
+      "physical_insertion_norm_squared": "22604532363/25000000"
+    },
+    {
+      "size": 10,
+      "sector_norm_squared": [
+        160,
+        160,
+        140
+      ],
+      "physical_insertion_norm_squared": "5763740983/5000000"
+    },
+    {
+      "size": 11,
+      "sector_norm_squared": [
+        198,
+        198,
+        176
+      ],
+      "physical_insertion_norm_squared": "8943347259/6250000"
+    },
+    {
+      "size": 12,
+      "sector_norm_squared": [
+        240,
+        240,
+        216
+      ],
+      "physical_insertion_norm_squared": "21734292363/12500000"
+    },
+    {
+      "size": 13,
+      "sector_norm_squared": [
+        286,
+        286,
+        260
+      ],
+      "physical_insertion_norm_squared": "10380858397/5000000"
+    },
+    {
+      "size": 14,
+      "sector_norm_squared": [
+        336,
+        336,
+        308
+      ],
+      "physical_insertion_norm_squared": "61080510813/25000000"
+    }
+  ],
+  "meaning": "Exact algebra checks for thermal-insertion-obstruction.md; no long-time or low-frequency transport claim."
+}
