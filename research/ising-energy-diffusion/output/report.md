@@ -1,6 +1,6 @@
 # Ising energy diffusion exploration
 
-Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. A new exact matrix certificate bounds invariant weight by $0.0111032$ in every normalized combination of the two output sources; it does not prove absence of that weight. A source-specific stability theorem now connects suitable zero-momentum input/output response bounds to the physical dressed criterion. The output atom also has an exact finite-ring shrinking-window characterization. These results identify stronger concrete targets, while the required asymptotic source estimates and baseline joint memory limit remain unproved.
+Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. An exact matrix certificate bounds invariant weight by $0.0111032$ in every normalized combination of the two output sources; it does not prove absence of that weight. The latest stability analysis identifies a weaker selected-corrector condition and proves, by a fixed-operator comparison, that bounded atomless source responses alone are insufficient. Exact copy transfer and endpoint closure further narrow the available source routes. The required asymptotic estimates and baseline joint memory limit remain unproved.
 
 ## Target
 
@@ -743,7 +743,20 @@ W\preceq M^{-1},\qquad
 M=\begin{pmatrix}g^2+2+2h^2&3h\\3h&g^2+3+h^2\end{pmatrix}.
 $$
 
-This is an unconditional constraint on arbitrary Hilbert invariants. An infinite orthogonal-copy hierarchy with diverging source Gram would prove zero atom. To infer Abel regularity as well, its primitive Gram must be controlled: frame growth $M_N\succeq cN^bI$ and primitive cost $G_{X,N}\preceq CN^aI$ would give $\mu_V(\eta)=O(\eta^{(b-a)/(a+b)})$. No such hierarchy is constructed. A separate odd-$Y$, even-reflection row elimination improves the factorial tail constraint, but its reciprocal-square shell constants remain summable and do not exclude general Hilbert tails.
+This is an unconditional constraint on arbitrary Hilbert invariants. An infinite orthogonal-copy hierarchy with diverging source Gram would prove zero atom. To infer Abel regularity as well, its primitive Gram must be controlled: frame growth $M_N\succeq cN^bI$ and primitive cost $G_{X,N}\preceq CN^aI$ would give $\mu_V(\eta)=O(\eta^{(b-a)/(a+b)})$. No hierarchy with these growth bounds is established. A separate odd-$Y$, even-reflection row elimination improves the factorial tail constraint, but its reciprocal-square shell constants remain summable and do not exclude general Hilbert tails.
+
+The subsequent [copy-transfer construction](../work/output-copy-transfer.md) closes an exact hierarchy through block Lanczos on the whitened two-column frame residual. Linear $Y$ parity removes every diagonal block. With positive nondeflated off-diagonal blocks $B_n$, its even steps obey
+
+$$
+A_0=I_2,\qquad A_n=A_{n-1}B_{2n-1}B_{2n}^{-1},\qquad
+H_N=\sum_{n=0}^N A_nA_n^\dagger,
+$$
+
+$$
+\boxed{W=M^{-1/2}\left(\lim_{N\to\infty}H_N^{-1}\right)M^{-1/2}.}
+$$
+
+The note also retains rank-loss constraints and explicit finite primitives, including their cross Grams. Thus closure itself is now available; the unproved step is growth of these paired transfer products. Locality bounds the size of individual blocks but does not provide the required lower growth. Multiplying the original source identities by a distant energy block transports a decorated input rather than the original source, and nested prefixes have correlated Grams that prevent the proposed accumulation of independent information.
 
 The [finite-ring window theorem](../work/output-window-criterion.md) gives another exact route to the atom. Let $V_n$ contain the normalized translated source sums on an $n$-site ring. For every $r_n\to0$ with $nr_n\to\infty$,
 
@@ -753,6 +766,14 @@ $$
 $$
 
 in two-dimensional operator norm. Bounded span hopping gives a compact-time locality bridge, and positive Fejér filters give the shrinking-window sandwich. This includes all invariant vectors visible to the sources, not only finite conserved densities. A suitable vanishing bound on the source-weighted near-gap matrix elements would therefore exclude the atom; such a bound is not established. Simple finite-ring energy–momentum blocks remove exact diagonals but do not estimate the required near-gap weight.
+
+The [fixed-algebra analysis](../work/odd-invariant-algebra.md) gives a separate quantitative route and prevents a change of Hilbert space from hiding the same gap. If $F_{\rm loc}(T)$ is the ordinary product-trace Gram of the local time-averaged output sources, locality gives
+
+$$
+F_\chi(T)\preceq C_NT F_{\rm loc}(T)+C_NT^{-N}I_2.
+$$
+
+Therefore $T\|F_{\rm loc}(T)\|\to0$ suffices to exclude the output atom, and a rate $F_{\rm loc}(T)=O(T^{-1-\gamma})$ yields susceptibility-window mass $O(r^\gamma)$. Ordinary source ergodicity alone does not pass through the unbounded spatial-sum map. In a real nearest-neighbor free-fermion spin chain, an explicit reflection-even, odd-$Y$ conserved density has integrable local autocorrelation $O(t^{-3})$ and local time-average norm squared $1/(6\pi T)+O(T^{-2})$, yet invariant susceptibility norm squared $3/32$. The actual words $q_1,q_2$ also have invariant matrix $I_2/4$ in a classical Ising comparison. These examples delimit deductions from realness, product trace, locality, and ordinary mixing; they do not describe the prescribed mixed-field chain.
 
 ## Source criterion for dressed stability
 
@@ -775,7 +796,57 @@ The proof uses canonical source trials at the intermediate scale $|s|$, rather t
 
 A finite-Hilbert-norm primitive for $U$, together with no atom in $V$, is a rate-free sufficient corollary. Suitable atomless source-window exponents whose sum exceeds two give another. A weaker alternative requires no input atom and bounded dressed output response, which can in turn follow from bounded zero-momentum output response and bounded ordinary norm of its selected corrector descendant. These hypotheses are unproved. The new finite atom upper bound does not replace a zero-atom conclusion, and the theorem does not establish the baseline joint limit.
 
-The inverse route was explored in a [coupled-string class](../work/coupled-string-closure.md). Even allowing all $Y$ insertions and arbitrary coefficients in eventual $X/Y$ interiors, a finite local derivative forces the tail itself to be finite. Hence this class cannot supply either adjoint input inverse. A separate [local-divergence MPO analysis](../work/product-bulk-divergence-obstruction.md) forces a scalar product bulk to identity; commuting auxiliary tensors can carry only bounded Pauli weight. An explicit [scaled permutation bulk](../work/permutation-bulk-source.md) does solve the noncommuting divergence equation and has transfer spectral radius $|\lambda|^2<1$. Its uniform auxiliary boundary contraction nevertheless fails to produce a finite local source. Endpoint-dependent tensors or additional auxiliary boundary transitions remain possible. Bulk cancellation and norm stability therefore do not complete the inverse construction; no matched Hilbert primitive has been obtained.
+The [anisotropic refinement](../work/anisotropic-source-stability.md) retains the two response matrices $\mathsf U_\epsilon,\mathsf V_\epsilon$ before taking norms. Under bounded baseline current response it suffices that
+
+$$
+\boxed{\|\mathsf V_\epsilon^{1/2}\mathsf U_\epsilon^{1/2}\|^2\to0,}
+$$
+
+equivalently $\operatorname{tr}(\mathsf U_\epsilon\mathsf V_\epsilon)\to0$. A weighted inverse controls the exact Schur terms without requiring a bounded unweighted inverse. This can allow complementary singular directions even when the norm product diverges. The angles are in the contact-label space and must be retained when changing source bases. Orthogonal rank-deficient atoms alone do not suffice: each atom pairs with the other local source's unavoidable $O(\epsilon)$ response, and an explicit finite chiral example has a nonvanishing correction despite orthogonal atom spaces.
+
+For bounded source responses, [a more selective theorem](../work/bounded-source-stability.md) instead requires
+
+$$
+\mu_U(\epsilon),\mu_V(\epsilon)=O(1),\qquad
+\boxed{\epsilon\|CA_\epsilon^X\|^2\to0
+\quad\text{for either }X=U\text{ or }V.}
+$$
+
+Here $A_\epsilon^X$ is the zero-momentum canonical source corrector. The resulting conclusion is relative stability,
+
+$$
+|m-m_*|=o(1+m_*),
+$$
+
+so boundedness of either current-response family transfers to the other, and their finite memory limits agree. The proof chooses a slightly smaller intermediate source regularizer only for the selected pair. This condition allows its descendant norm to diverge as $o(\epsilon^{-1/2})$ and is weaker than requiring bounded descendant norm. Finite-rank vertex terms satisfy it automatically on normalized correctors; the unresolved content is the noncompact endpoint action.
+
+The necessity of additional information is concrete. A fixed bounded-operator comparison has atomless input and output responses both tending to $\pi/2$, positive finite initial current response, exact source annihilation, the balanced symmetries, and the prescribed moving-density identity. Nevertheless, at $\eta=s^2z$ its short contact changes the current response by
+
+$$
+\Delta m\longrightarrow
+-\frac{(J_f^2\pi/8)\Omega^2}{z(z^2+\Omega^2)},
+\qquad \Omega^2=\frac{g^2\pi^2}{8}.
+$$
+
+Hidden bath zero modes acquire source overlap under the remainder, although neither initial source has an atom. In this example both selected quantities $\epsilon\|C_{\rm rem}A_\epsilon^X\|^2$ tend to $\pi/4$, explicitly violating the sufficient condition. This is not an Ising counterexample; it shows why bounded atomless source responses and source annihilation cannot replace selected propagation control.
+
+The first [actual-chain postprocessing of this selected quantity](../work/output-descendant-cost.md) uses the previously saved output trial at $\epsilon=0.1$. Its trial cost matrix has norm $0.06495463828$, but the saved defects and Abel bound certify only
+
+$$
+0\le\chi_V(0.1):=0.1\|CA_{0.1}^V\|^2\le1.125393946336736.
+$$
+
+Thus the finite trial value does not closely identify the canonical cost. The exact endpoint spectrum $\{0,\pm g,\pm2g\}$ gives
+
+$$
+P_{C\ne0}=\frac14\left(\frac{5C^2}{g^2}-\frac{C^4}{g^4}\right),
+$$
+
+so the selected little-$o$ condition is equivalent to vanishing scaled canonical mass outside $\ker C$. Merely escaping every finite support does not imply this. The postprocess applied only the endpoint map and used saved response matrices; no solve or commutator was repeated. No asymptotic rate follows from the one point.
+
+The inverse route was explored in a [coupled-string class](../work/coupled-string-closure.md). Even allowing all $Y$ insertions and arbitrary coefficients in eventual $X/Y$ interiors, a finite local derivative forces the tail itself to be finite. Hence this class cannot supply either adjoint input inverse. A separate [local-divergence MPO analysis](../work/product-bulk-divergence-obstruction.md) forces a scalar product bulk to identity; commuting auxiliary tensors can carry only bounded Pauli weight. An explicit [scaled permutation bulk](../work/permutation-bulk-source.md) does solve the noncommuting divergence equation and has transfer spectral radius $|\lambda|^2<1$, but its source boundary remains restrictive.
+
+The new [endpoint closure theorem](../work/permutation-endpoint-closure.md) covers arbitrary one-letter endcaps and arbitrary span-dependent envelopes: each coefficient may depend on the first letter, last letter, interior length, and ordered interior Pauli product through a general two-by-two table. Two exact polynomial minors have gcd $r^{15}(r-1)^2$. Applied as forward-shift polynomials, their boundary equations force every table to become affine in span; Hilbert summability then forces the tail to terminate. This excludes finite-source inverses throughout that class, including valid infinite geometric mixtures, without another matrix calculation. Wider physical caps have complete finite boundary equations but unresolved kernels. General recurrent endpoint sectors and other noncommuting bulks remain possible; no matched Hilbert primitive has been obtained.
 
 ## Weight interface and propagation
 
@@ -920,6 +991,6 @@ No sharpness is claimed. The general contact-reduction lemma is useful beyond th
 
 A sufficient route is to prove an integrable bound on the projected current correlation uniform for small $k$, together with a strictly positive integral at $k=0$. Another is to prove a finite positive projected-current spectral density near zero, uniformly as $k\to0$. Neither condition is currently established for this Hamiltonian in the work or the inspected sources.
 
-The constructive diffusion target still requires a common finite positive limiting primal value. Its unrestricted defect construction has impractical support and generic rank cost. The narrower current-corrector target requires uniform joint cost on $\rho=\eta^{2/3}$; neither the joint certificates nor the finite physical contact comparison establishes it. The output atom is now quantitatively small but not excluded. Its finite-ring criterion and the zero-momentum source-product stability theorem give concrete routes to the dressed estimates, with unproved asymptotic hypotheses. Neither the baseline joint limit nor the vanishing selected costs is known. Most remaining source norm also lies beyond the short local block. Selected inverse propagation, the full invariant sector, and the propagated Ward remainder remain unresolved; even bounded joint cost would stop at the conditional $7/4$ scale.
+The constructive diffusion target still requires a common finite positive limiting primal value. Its unrestricted defect construction has impractical support and generic rank cost. The narrower current-corrector target requires uniform joint cost on $\rho=\eta^{2/3}$; neither the joint certificates nor the finite physical contact comparison establishes it. The output atom is quantitatively small but not excluded. Exact copy transfer, finite-ring windows, and the local time-average bridge give distinct all-scale routes to its absence. The sharper matrix and selected-descendant criteria give routes to dressed stability, while the fixed bounded-source comparison proves that atomless bounded responses alone leave a propagation gap. None of the required asymptotic estimates is established. Neither the baseline joint limit nor the vanishing selected costs is known. Most remaining source norm also lies beyond the short local block. Selected inverse propagation, the full invariant sector, and the propagated Ward remainder remain unresolved; even bounded joint cost would stop at the conditional $7/4$ scale.
 
 The partial derivations are recorded with their arguments and computational checks; the target proposition is not being claimed solved. No independent full proof review has been performed.
