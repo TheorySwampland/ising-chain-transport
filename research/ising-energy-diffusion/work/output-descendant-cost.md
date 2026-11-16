@@ -159,6 +159,8 @@ If $\mu_c(\epsilon)\to\mu_*>0$ and $\epsilon\mu_c'(\epsilon)\to0$, the total reg
 
 No such concentration, bounded response family, or vanishing $\chi_V$ is established by the selected value at $\epsilon=0.1$. The gap-based canonical comparison is explicitly too loose to identify the canonical value closely even at this point.
 
+Subsequent [endpoint observability](endpoint-kernel-low-frequency.md) proves that a positive finite Abel limit already implies the derivative limit used above, and excludes the proposed concentration in $\ker C$ for the actual couplings. Its ordinary-norm little-$o$ condition is equivalent to vanishing punctured Abel response. The [second-corrector criterion](output-return-stability.md) instead tests low-frequency return. A later [selected adjoint certificate](output-descendant-selected.md) also gives a positive canonical lower bound at this same finite regularizer after a Cayley-center refinement; it leaves the upper bound here and the asymptotic question unchanged.
+
 ## Artifact and reproduction
 
 The small [postprocess script](output_descendant_cost.py) reads the original [exact output archive](output-atom-span-ten.trial.json.gz), uses its saved gap and primitive Gram, and writes [output-descendant-cost.json](output-descendant-cost.json). The source archive is fingerprinted. The endpoint calculation took $1.317$ seconds, with zero commutator evaluations, zero numerical solves, and no old certificate rerun. The Abel cap is scalar matrix arithmetic on the same saved certificate.

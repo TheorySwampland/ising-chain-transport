@@ -157,7 +157,7 @@ The real symmetric remainder has only the edges
 
 \[
 \boxed{C_*:\quad a\leftrightarrow z,\quad
-b\leftrightarrow z,quad t\leftrightarrow w,}
+b\leftrightarrow z,\quad t\leftrightarrow w,}
 \tag{10}
 \]
 
@@ -394,3 +394,7 @@ The remainder maps their respective partner coordinates isometrically to \(z_u,z
 The normalized correctors converge weakly to zero but their images under the noncompact fibre vertex do not converge in norm. Every finite-rank contact sees only a vanishing normalized component. The missing estimate is therefore precisely a selected noncompact action on low-frequency correctors, rather than an atom of the original input or output sources.
 
 This fixed bounded-operator comparison rules out a theorem based only on bounded atomless source responses, source annihilation, the balanced symmetries, and exact moving-density continuity. It does not satisfy the Ising Pauli-word algebra and makes no claim about the actual chain's transport. The one-sided condition (1), or another estimate using that additional algebra, remains a genuine source-specific way to exclude this mechanism.
+
+The subsequent [atomless-bath comparison](atomless-bath-comparison.md) replaces every hidden continuum zero mode by a fixed frequency $\pm x^p$, $p>2$, while retaining the nonzero memory correction. After density embedding its zero-frequency kernel is exactly the prescribed energy direction. Thus exclusion of all additional invariants still does not supply the missing propagation estimate.
+
+For the actual couplings, [endpoint observability](endpoint-kernel-low-frequency.md) now proves that the ordinary-norm condition (1) is equivalent to vanishing punctured source response. Under bounded response it therefore does not extend the vanishing-product route to a positive-Abel regime. The [output-return criterion](output-return-stability.md) retains a second corrector and controls low-frequency return instead of the whole endpoint norm; that distinct sufficient route remains open for the chain.

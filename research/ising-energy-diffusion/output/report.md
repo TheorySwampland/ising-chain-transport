@@ -1,6 +1,6 @@
 # Ising energy diffusion exploration
 
-Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. An exact matrix certificate bounds invariant weight by $0.0111032$ in every normalized combination of the two output sources; it does not prove absence of that weight. The latest stability analysis identifies a weaker selected-corrector condition and proves, by a fixed-operator comparison, that bounded atomless source responses alone are insufficient. Exact copy transfer and endpoint closure further narrow the available source routes. The required asymptotic estimates and baseline joint memory limit remain unproved.
+Updated 2026-11-15. The specified diffusion proposition remains unresolved: this exploration has produced neither a proof nor a counterexample. Numerical evidence supports a diffusion coefficient near $1.45$, but the required simultaneous long-time and long-distance limit is not established. The latest actual-chain endpoint estimate shows that an ordinary descendant-norm condition is too strong to cover a positive source Abel limit. A second-corrector formulation instead targets low-frequency return. A strengthened comparison shows why removing every extra invariant still does not supply that propagation estimate. The output atom remains bounded but not excluded, and a new finite-point calculation certifies positive canonical descendant cost without determining its asymptotic behavior. The baseline joint memory limit remains unproved.
 
 ## Target
 
@@ -758,6 +758,8 @@ $$
 
 The note also retains rank-loss constraints and explicit finite primitives, including their cross Grams. Thus closure itself is now available; the unproved step is growth of these paired transfer products. Locality bounds the size of individual blocks but does not provide the required lower growth. Multiplying the original source identities by a distant energy block transports a decorated input rather than the original source, and nested prefixes have correlated Grams that prevent the proposed accumulation of independent information.
 
+The new [leading-word argument](../work/output-transfer-growth.md) removes the rank-loss uncertainty for the actual $U,V$ pairs and for this five-copy seed. A grading that increases by at most one under each commutator isolates unique outward Pauli paths. Their coefficients prove rank two at every block step and give explicit lower bounds on complete products $B_n\cdots B_1$. They also prove infinite rank of the endpoint map on these cyclic spaces. The alternating ratios $B_{2n-1}B_{2n}^{-1}$ remain uncontrolled; cumulative lower bounds cannot be divided to obtain the needed ratio bound.
+
 The [finite-ring window theorem](../work/output-window-criterion.md) gives another exact route to the atom. Let $V_n$ contain the normalized translated source sums on an $n$-site ring. For every $r_n\to0$ with $nr_n\to\infty$,
 
 $$
@@ -820,6 +822,31 @@ $$
 
 so boundedness of either current-response family transfers to the other, and their finite memory limits agree. The proof chooses a slightly smaller intermediate source regularizer only for the selected pair. This condition allows its descendant norm to diverge as $o(\epsilon^{-1/2})$ and is weaker than requiring bounded descendant norm. Finite-rank vertex terms satisfy it automatically on normalized correctors; the unresolved content is the noncompact endpoint action.
 
+The subsequent [actual endpoint theorem](../work/endpoint-kernel-low-frequency.md) identifies a strict limitation of this ordinary-norm route. At the prescribed $g,h$, five exact endpoint rows give
+
+$$
+\boxed{\|a\|\le K\bigl(\|\delta a\|+\|Ca\|+\|P_{\le3}a\|\bigr).}
+$$
+
+The proof uses the positive gaps $4(g-1)=8/5$ and $\operatorname{dist}(2h,\{-2,-1,0,1,2\})=191/1000$. Every extension, contraction, and short-span contact is retained. A closed-range argument removes the compact term on canonical vectors, without classifying possible localized joint zero modes. Consequently,
+
+$$
+\boxed{\epsilon\|CA_\epsilon^f\|^2\to0
+\quad\Longleftrightarrow\quad m_{f-P_0f}(\epsilon)\to0.}
+$$
+
+If the full source response tends to $D>0$, then $\epsilon\|A_\epsilon^f\|^2\to D/2$ and the endpoint cost has a strictly positive lower limit. The derivative implication needed here follows from the Abel kernel itself. Thus the selected ordinary-norm condition cannot cover the positive-Abel regime of the actual chain. Compact endpoint action on a reducing cyclic subspace would also force a punctured spectral gap near zero. These are restrictions on that sufficient route, not failures of dressed stability: a large ordinary descendant norm can still have little low-frequency return.
+
+The same endpoint frame gives a useful [auxiliary resolvent theorem](../work/endpoint-damping-resolvent.md). The joint estimate is uniform in real frequency after removing at most eighteen eigenmodes annihilated by $C$. Those possible modes are reflection even, while $j,U,V$ are automatically orthogonal to them through $Cq=-j$, $CU=gV$, and $CV=gU$. For every $\gamma>0$,
+
+$$
+\sup_{\omega\in\mathbb R}
+\|(i\omega-\delta+\gamma C^2)^{-1}\|
+\le2K+\frac{K^2(1+\gamma\|C\|)^2}{\gamma}
+$$
+
+on that complement. The proof includes surjectivity, not just a lower operator bound. This auxiliary damping acts on anchored fluctuation vectors; complete positivity or a physical noise realization is not claimed. Its allowed $O(\gamma^{-1})$ divergence does not control the noiseless hydrodynamic limit.
+
 The necessity of additional information is concrete. A fixed bounded-operator comparison has atomless input and output responses both tending to $\pi/2$, positive finite initial current response, exact source annihilation, the balanced symmetries, and the prescribed moving-density identity. Nevertheless, at $\eta=s^2z$ its short contact changes the current response by
 
 $$
@@ -829,6 +856,10 @@ $$
 $$
 
 Hidden bath zero modes acquire source overlap under the remainder, although neither initial source has an atom. In this example both selected quantities $\epsilon\|C_{\rm rem}A_\epsilon^X\|^2$ tend to $\pi/4$, explicitly violating the sufficient condition. This is not an Ising counterexample; it shows why bounded atomless source responses and source annihilation cannot replace selected propagation control.
+
+The [atomless-bath extension](../work/atomless-bath-comparison.md) now replaces each hidden zero direction by a fixed pair of frequencies $\pm x^p$, $p>2$. The continuum bath becomes purely absolutely continuous, and the full density-embedded generator has $\ker L_0=\mathbb Cq$. The same nonzero correction survives. Squared chiral blocks differ by a positive $x^{2p}$ term, so inverse monotonicity supplies a global upper bound; rescaling $x=s\xi$ and a Fatou squeeze supply the matching lower limit with all tails retained. At $x\asymp s$, these nonzero frequencies are still below the bath scale $s^2z$. Thus a unique conserved density and absence of every other zero-frequency atom are insufficient even with bounded source responses, initial positive finite current response, and exact moving-density continuity. The comparison has no claimed Ising Pauli realization.
+
+The further [observable-bath construction](../work/observable-bath-comparison.md) also imposes joint generator/vertex coercivity with explicit constants. It adds gapped auxiliary pairs and a vertex that annihilates $U,V,j$. Eliminating those pairs changes either slow bath resolvent only by positive damping $\eta B_s$, with $0\preceq B_s\preceq s^2I/16$. An exact energy inequality bounds each response change by $(s^2/16)\sqrt{m_{\rm old}m_{\rm new}}$, so both previous bath limits and their nonzero difference survive. The selected ordinary cost tends to $5\pi/16$. Thus the qualitative endpoint-observability property itself is also insufficient; the unresolved return estimate must use additional properties of the actual Pauli dynamics.
 
 The first [actual-chain postprocessing of this selected quantity](../work/output-descendant-cost.md) uses the previously saved output trial at $\epsilon=0.1$. Its trial cost matrix has norm $0.06495463828$, but the saved defects and Abel bound certify only
 
@@ -842,11 +873,51 @@ $$
 P_{C\ne0}=\frac14\left(\frac{5C^2}{g^2}-\frac{C^4}{g^4}\right),
 $$
 
-so the selected little-$o$ condition is equivalent to vanishing scaled canonical mass outside $\ker C$. Merely escaping every finite support does not imply this. The postprocess applied only the endpoint map and used saved response matrices; no solve or commutator was repeated. No asymptotic rate follows from the one point.
+so the selected little-$o$ condition is equivalent to vanishing scaled canonical mass outside $\ker C$. Merely escaping every finite support does not imply this, and the actual endpoint theorem excludes it for a positive Abel limit. That initial postprocess applied only the endpoint map and used saved response matrices.
+
+One subsequent [selected adjoint calculation](../work/output-descendant-selected.md) now gives a positive canonical lower endpoint at the same point:
+
+$$
+\boxed{0.0005489184574045\le\chi_V(0.1)\le1.125393946336736.}
+$$
+
+The short goal source uses $f=Q_0Cw$ and the already saved output resolvent trial. Its first stationary certificate still admitted zero. The [Cayley refinement](../work/canonical-descendant-certificate.md), based on $\|R_\epsilon-I/(2\epsilon)\|\le1/(2\epsilon)$, shifts the center by an exact residual cross term and quarters the error Gram. The corrected separation threshold $1.54219$ exceeds the effective residual parameter $0.96594$, establishing the displayed positive lower bound. The one new adjoint solve took 50 seconds with peak memory below 1.82 GB; the no-solve refinement took 18.8 seconds and retained its exact cross data. No original output-source commutator or certificate was rerun. The interval remains broad and gives no small-frequency rate.
+
+## Output return
+
+The [second-corrector theorem](../work/output-return-stability.md) supplies a more selective route compatible with the endpoint result. With $\eta=s^2z$, $\epsilon=|s|$, define
+
+$$
+\mathcal R_V(s,z)=
+\epsilon\,(Ca_\eta^V)^\dagger
+\frac\epsilon{\epsilon^2+L_0^2}Ca_\eta^V.
+$$
+
+The physical trial $x=Q_ka-is b$, where $\delta a=V-r$ and $\delta b=Ca-d$, cancels the leading endpoint term. It retains both cosine actions, the moving-density correction, and the second application of the remainder vertex. This proves
+
+$$
+Q(k,s^2z)\preceq K_zM_V(s^2z)+L_z\mathcal R_V(s,z)
+$$
+
+with explicit constants bounded on compact positive $z$ intervals. A single-curve joint formulation permits independently selected $a,b$ and uses the four costs
+
+$$
+\mathfrak J_\epsilon(a,b)=
+\epsilon^2a^\dagger a+\epsilon^{-2}(V-\delta a)^\dagger(V-\delta a)
++\epsilon^2b^\dagger b+(Ca-\delta b)^\dagger(Ca-\delta b).
+$$
+
+Here $a$ is even in both symmetries and must satisfy $a\perp q$; $b$ is even in $Y$ and odd in reflection. The energy-complement restriction is substantive because removing an energy component changes the descendant by $Cq=-j$. The note supplies the corresponding exact four-defect dual certificate.
+
+Bounded joint output cost plus $U^\dagger P_0U=0$ implies $|m-m_*|=o(1+m_*)$, without an a priori current bound. Boundedness of either response then transfers and their finite limits agree. A descendant separated from zero frequency can satisfy this return condition despite positive ordinary scaled norm. Both resonance comparisons fail it; the canonical return diverges as $\pi/(4s^2z)$, and their nonvanishing correction also excludes a bounded independently selected joint cost. For the actual chain, the required joint bound, input atom exclusion, and baseline limit remain unproved.
+
+## Input inverse
 
 The inverse route was explored in a [coupled-string class](../work/coupled-string-closure.md). Even allowing all $Y$ insertions and arbitrary coefficients in eventual $X/Y$ interiors, a finite local derivative forces the tail itself to be finite. Hence this class cannot supply either adjoint input inverse. A separate [local-divergence MPO analysis](../work/product-bulk-divergence-obstruction.md) forces a scalar product bulk to identity; commuting auxiliary tensors can carry only bounded Pauli weight. An explicit [scaled permutation bulk](../work/permutation-bulk-source.md) does solve the noncommuting divergence equation and has transfer spectral radius $|\lambda|^2<1$, but its source boundary remains restrictive.
 
 The new [endpoint closure theorem](../work/permutation-endpoint-closure.md) covers arbitrary one-letter endcaps and arbitrary span-dependent envelopes: each coefficient may depend on the first letter, last letter, interior length, and ordered interior Pauli product through a general two-by-two table. Two exact polynomial minors have gcd $r^{15}(r-1)^2$. Applied as forward-shift polynomials, their boundary equations force every table to become affine in span; Hilbert summability then forces the tail to terminate. This excludes finite-source inverses throughout that class, including valid infinite geometric mixtures, without another matrix calculation. Wider physical caps have complete finite boundary equations but unresolved kernels. General recurrent endpoint sectors and other noncommuting bulks remain possible; no matched Hilbert primitive has been obtained.
+
+The [cap-gauge calculation](../work/permutation-cap-peeling.md) now identifies why ordinary width peeling does not extend that theorem. Identity padding and one bulk extension differ by an exact finite contact, $\Psi((E_I-\lambda E_V)F)=[FR]$. Canonicalizing a cap retains this contact and does not reduce its width. An explicit Pauli example also gives nonzero feedback from a discarded wider-cap component into the solved channel. Replacing the complete boundary equation by a homogeneous finite intertwiner would lose those terms. The general wider-cap problem remains open.
 
 ## Weight interface and propagation
 
@@ -991,6 +1062,6 @@ No sharpness is claimed. The general contact-reduction lemma is useful beyond th
 
 A sufficient route is to prove an integrable bound on the projected current correlation uniform for small $k$, together with a strictly positive integral at $k=0$. Another is to prove a finite positive projected-current spectral density near zero, uniformly as $k\to0$. Neither condition is currently established for this Hamiltonian in the work or the inspected sources.
 
-The constructive diffusion target still requires a common finite positive limiting primal value. Its unrestricted defect construction has impractical support and generic rank cost. The narrower current-corrector target requires uniform joint cost on $\rho=\eta^{2/3}$; neither the joint certificates nor the finite physical contact comparison establishes it. The output atom is quantitatively small but not excluded. Exact copy transfer, finite-ring windows, and the local time-average bridge give distinct all-scale routes to its absence. The sharper matrix and selected-descendant criteria give routes to dressed stability, while the fixed bounded-source comparison proves that atomless bounded responses alone leave a propagation gap. None of the required asymptotic estimates is established. Neither the baseline joint limit nor the vanishing selected costs is known. Most remaining source norm also lies beyond the short local block. Selected inverse propagation, the full invariant sector, and the propagated Ward remainder remain unresolved; even bounded joint cost would stop at the conditional $7/4$ scale.
+The constructive diffusion target still requires a common finite positive limiting primal value. Its unrestricted defect construction has impractical support and generic rank cost. The narrower current-corrector target requires uniform joint cost on $\rho=\eta^{2/3}$; neither the joint certificates nor the finite physical contact comparison establishes it. The output atom is quantitatively small but not excluded. Exact nondeflating copy transfer, finite-ring windows, and the local time-average bridge give distinct all-scale routes to its absence. Actual endpoint observability limits the ordinary-norm stability route, while the second-corrector output-return criterion retains a possible path through a positive-Abel regime. The strengthened comparison shows that even a unique invariant density leaves this selected propagation gap. The new positive finite-point canonical certificate supplies no limiting rate. Neither the baseline joint limit nor the required return bound is known. Most remaining source norm also lies beyond the short local block. Selected inverse propagation and the propagated Ward remainder remain unresolved; even bounded joint current cost would stop at the conditional $7/4$ scale.
 
 The partial derivations are recorded with their arguments and computational checks; the target proposition is not being claimed solved. No independent full proof review has been performed.

@@ -301,3 +301,5 @@ Finite direct sums of distinct nonzero geometric parameters cannot cancel each o
 ## Scope
 
 Independent first/last physical letters with completely arbitrary span envelopes have now been fully included and excluded. The exact polynomial certificate forces eventual affine dependence on span, and Hilbert summability forces that tail to terminate. Fixed wider caps and finite acyclic transitions have a complete finite boundary equation, but its general kernel and the remaining source-matching problem are open. No primitive for either adjoint input has been constructed, and no conclusion about arbitrary finite-bond MPS primitives, general Hilbert inverses, output invariant weight, or diffusion follows.
+
+The subsequent [cap-gauge analysis](permutation-cap-peeling.md) identifies exact finite contacts and a nonzero return from discarded cap components. These terms prevent an ordinary homogeneous-intertwiner or orthogonal-projection argument from reducing the unresolved wider-cap equation to the solved one-letter case.
