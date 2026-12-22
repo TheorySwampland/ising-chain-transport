@@ -2,7 +2,7 @@
 
 | 输入 | 来源 | 权威性 |
 | --- | --- | --- |
-| [Physics Atlas #64](64-ising-energy-diffusion.md) | [theoretical-physics-research-atlas](https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/64-ising-energy-diffusion.md)，提交 `c239c9d` | 本次研究目标的依据 |
+| [Physics Atlas #64](64-ising-energy-diffusion.md) | [theoretical-physics--problem-atlas--chimingchang](https://github.com/ACACIA0047/theoretical-physics--problem-atlas--chimingchang/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/64-ising-energy-diffusion.md)，提交 `c239c9d` | 本次研究目标的依据 |
 | [*Prethermalization, shadowing breakdown, and the absence of Trotterization transition in quantum circuits*](arxiv-2505.15521v3/source/shadow-v5.tex) | [arXiv:2505.15521v3](https://arxiv.org/abs/2505.15521v3) | 参考；题面所引文献 |
 | [*Temperature Dependent Energy Diffusion in Chaotic Spin Chains*](arxiv-2012.11601v1/source/main.tex) | [arXiv:2012.11601v1](https://arxiv.org/abs/2012.11601v1) | 参考；题面所引文献；题面未标版本，此为获取时的最新版 |
 | [*Rigorous bound on hydrodynamic diffusion for chaotic open spin chains*](arxiv-2501.07749v3/source/Draft2_JoSP.tex) | [arXiv:2501.07749v3](https://arxiv.org/abs/2501.07749v3) | 参考；题面所引文献 |
