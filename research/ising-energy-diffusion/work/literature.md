@@ -8,7 +8,7 @@ The sources inspected support ordinary energy diffusion for the specified coupli
 
 ## Numerical baseline
 
-The pinned [Žnidarič source](../input/arxiv-2505.15521v3/source/shadow-v5.tex), §III.4.2, studies precisely $J=1$, $h_x=1.4$, $h_z=0.9045$. Its three estimates are:
+The pinned [Žnidarič source](../input/arxiv-2505.15521v3/README.md), §III.4.2, studies precisely $J=1$, $h_x=1.4$, $h_z=0.9045$. Its three estimates are:
 
 | Method | Reported estimate | Relevant limitation |
 | --- | --- | --- |
@@ -83,9 +83,9 @@ These bounds do not supply a pointwise asymptotic expansion for the current Lanc
 
 ## Transfer boundary
 
-The supplied [Ampelogiannis–Doyon source](../input/arxiv-2501.07749v3/source/Draft2_JoSP.tex), §§1 and 5, explicitly distinguishes its Lindbladian spin-diffusion bound from Hamiltonian energy transport. Its fluctuation mechanism requires state-dependent ballistic flux. For a reflection-invariant Hamiltonian Gibbs state, the mean energy current vanishes, so that route supplies no positive lower bound here. This does not itself exclude a current Drude weight: identifying the full invariant subspace is another issue.
+The supplied [Ampelogiannis–Doyon source](../input/arxiv-2501.07749v3/README.md), §§1 and 5, explicitly distinguishes its Lindbladian spin-diffusion bound from Hamiltonian energy transport. Its fluctuation mechanism requires state-dependent ballistic flux. For a reflection-invariant Hamiltonian Gibbs state, the mean energy current vanishes, so that route supplies no positive lower bound here. This does not itself exclude a current Drude weight: identifying the full invariant subspace is another issue.
 
-The supplied [Chalker–Hahn source](../input/arxiv-2510.02198v3/source/ArXivv3.tex), §III.1, derives its master equation in large local dimension and weak coupling, with $\lambda\gg N^{-1}$. The fixed spin-$1/2$ chain has neither limit. Its transition-rate description motivates a memory reduction but cannot be substituted for the exact generator.
+The supplied [Chalker–Hahn source](../input/arxiv-2510.02198v3/README.md), §III.1, derives its master equation in large local dimension and weak coupling, with $\lambda\gg N^{-1}$. The fixed spin-$1/2$ chain has neither limit. Its transition-rate description motivates a memory reduction but cannot be substituted for the exact generator.
 
 ## Next step
 
